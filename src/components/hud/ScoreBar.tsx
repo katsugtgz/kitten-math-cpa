@@ -96,7 +96,7 @@ export function ScoreBar({
       {/* Best Streak (Score already lives in Header — no duplicate score chrome) */}
       <div className="inline-flex items-center gap-1 sm:gap-1.5 text-xs font-semibold text-[var(--color-text-secondary)] shrink-0">
         <span>
-          Best<span className="hidden sm:inline"> streak</span>:
+          Best<span className="sr-only sm:not-sr-only"> streak</span>:
         </span>
         <strong
           className="num-tabular text-xs font-extrabold"

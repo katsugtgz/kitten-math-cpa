@@ -15,7 +15,10 @@ export function MobileChipBar({
   onClear,
 }: MobileChipBarProps): React.JSX.Element {
   return (
-    <div className="flex lg:hidden items-center justify-between gap-2 p-1.5 rounded-[16px] bg-[var(--color-background-subtle)] border border-[var(--color-border)]">
+    <div
+      data-paper-tray="true"
+      className="flex lg:hidden items-center justify-between gap-2 p-1.5 rounded-[16px] bg-[var(--color-background-subtle)] border border-[var(--color-border)]"
+    >
       <div className="flex items-center gap-1.5 flex-1">
         <button
           type="button"

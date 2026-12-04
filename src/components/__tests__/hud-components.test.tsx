@@ -47,17 +47,24 @@ describe('HUD and PWA Components', () => {
       fireEvent.click(screen.getByRole('tab', { name: /pictorial/i }));
       expect(handleModeChange).toHaveBeenCalledWith('pictorial');
 
-      const stage3Btn = screen.getByRole('button', { name: /stage 3/i });
+      const stage3Btn = screen.getByRole('button', { name: 'Stage 3: Teens 11-19' });
+      expect(stage3Btn).toHaveTextContent('3');
+      expect(screen.getByText('11–19')).toBeInTheDocument();
       fireEvent.click(stage3Btn);
       expect(handleStageChange).toHaveBeenCalledWith(3);
     });
   });
 
   describe('ScoreBar', () => {
-    it('renders streak goal meter and best streak stats', () => {
-      render(<ScoreBar score={100} streak={2} bestStreak={5} />);
+    it('renders streak goal meter and best streak stats with screen-reader streak label', () => {
+      const { container } = render(<ScoreBar score={100} streak={2} bestStreak={5} />);
       expect(screen.getByText(/Streak goal: 3/i)).toBeInTheDocument();
       expect(screen.getAllByText('5').length).toBeGreaterThan(0);
+
+      const streakLabel = screen.getByText('streak', { exact: true });
+      expect(streakLabel).toHaveClass('sr-only', 'sm:not-sr-only');
+      expect(streakLabel).not.toHaveClass('hidden');
+      expect(container.textContent).toContain('Best streak:');
     });
   });
 
@@ -90,6 +97,27 @@ describe('HUD and PWA Components', () => {
 
       const continueBtn = screen.getByRole('button', { name: /continue playing/i });
       fireEvent.click(continueBtn);
+      expect(handleDismiss).toHaveBeenCalledTimes(1);
+    });
+
+    it('uses a non-interactive, non-focusable backdrop element that dismisses on click', () => {
+      const handleDismiss = vi.fn();
+      const { container } = render(
+        <CelebrationModal
+          isOpen={true}
+          streak={3}
+          milestone={3}
+          onDismiss={handleDismiss}
+        />
+      );
+
+      expect(container.querySelector('button[aria-hidden="true"]')).toBeNull();
+      const backdrop = screen.getByTestId('celebration-backdrop');
+      expect(backdrop.tagName).toBe('DIV');
+      expect(backdrop).toHaveAttribute('aria-hidden', 'true');
+      expect(backdrop).not.toHaveAttribute('tabindex');
+
+      fireEvent.click(backdrop);
       expect(handleDismiss).toHaveBeenCalledTimes(1);
     });
   });

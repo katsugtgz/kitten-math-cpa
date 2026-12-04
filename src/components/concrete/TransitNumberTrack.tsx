@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useId } from 'react';
 import type { FrameCapacity } from '../../domain/types';
 
 export interface TransitNumberTrackProps {
@@ -12,6 +12,7 @@ export function TransitNumberTrack({
   capacity,
   className = '',
 }: TransitNumberTrackProps): React.JSX.Element {
+  const statusId = useId();
   const rowCount = capacity / 5;
   const trackRows = Array.from({ length: rowCount }, (_, rowIdx) =>
     Array.from({ length: 5 }, (_, colIdx) => rowIdx * 5 + colIdx + 1)
@@ -30,10 +31,15 @@ export function TransitNumberTrack({
         </span>
       </div>
 
+      <div id={statusId} role="status" aria-live="polite" className="sr-only">
+        Count: {currentCount} of {capacity}
+      </div>
+
       <div
         className="flex flex-col py-1.5 my-auto"
         role="group"
         aria-label="Number Track Strip"
+        aria-describedby={statusId}
       >
         {trackRows.map((row, rowIdx) => {
           const rowStart = row[0];
@@ -68,6 +74,8 @@ export function TransitNumberTrack({
                   return (
                     <div key={`num-track-${num}`} className="relative z-10 flex justify-center">
                       <div
+                        aria-current={isCurrent ? 'step' : undefined}
+                        data-track-state={isCurrent ? 'current' : isFilled ? 'filled' : 'empty'}
                         className={`w-9 h-9 rounded-full flex items-center justify-center num-tabular text-xs font-extrabold transition-[background-color,border-color,color,transform] duration-150 ${
                           isCurrent
                             ? 'shadow-med scale-105'
@@ -91,7 +99,12 @@ export function TransitNumberTrack({
                               : undefined
                         }
                       >
-                        {num}
+                        <span>{num}</span>
+                        {isCurrent ? (
+                          <span className="sr-only"> (current)</span>
+                        ) : isFilled ? (
+                          <span className="sr-only"> (filled)</span>
+                        ) : null}
                       </div>
                     </div>
                   );

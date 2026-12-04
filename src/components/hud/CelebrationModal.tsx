@@ -22,6 +22,7 @@ export function CelebrationModal({
 }: CelebrationModalProps): React.JSX.Element | null {
   const closeBtnRef = useRef<HTMLButtonElement | null>(null);
   const continueBtnRef = useRef<HTMLButtonElement | null>(null);
+  const backdropRef = useRef<HTMLDivElement | null>(null);
   const previousFocusRef = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
@@ -30,6 +31,12 @@ export function CelebrationModal({
     previousFocusRef.current = document.activeElement as HTMLElement | null;
     soundService.playCelebrationFanfare();
     continueBtnRef.current?.focus();
+
+    const backdropEl = backdropRef.current;
+    const handleBackdropClick = (): void => {
+      onDismiss();
+    };
+    backdropEl?.addEventListener('click', handleBackdropClick);
 
     const handleGlobalKeyDown = (e: KeyboardEvent): void => {
       if (e.key === 'Escape') {
@@ -53,6 +60,7 @@ export function CelebrationModal({
 
     window.addEventListener('keydown', handleGlobalKeyDown);
     return () => {
+      backdropEl?.removeEventListener('click', handleBackdropClick);
       window.removeEventListener('keydown', handleGlobalKeyDown);
       const prev = previousFocusRef.current;
       if (
@@ -99,12 +107,11 @@ export function CelebrationModal({
       data-testid="celebration-modal"
       className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[var(--color-overlay)] backdrop-blur-sm animate-fade-in w-full h-full border-none max-w-none max-h-none m-0"
     >
-      {/* Backdrop Dismiss Layer (aria-hidden so AT sees only explicit Close & Continue controls) */}
-      <button
-        type="button"
-        tabIndex={-1}
+      {/* Backdrop Dismiss Layer (non-interactive element so AT/keyboard see only explicit Close & Continue controls) */}
+      <div
+        ref={backdropRef}
         aria-hidden="true"
-        onClick={onDismiss}
+        data-testid="celebration-backdrop"
         className="fixed inset-0 w-full h-full bg-transparent cursor-default"
       />
 

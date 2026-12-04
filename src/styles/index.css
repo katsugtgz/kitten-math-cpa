@@ -109,10 +109,10 @@
 @keyframes station-pulse {
   0%,
   100% {
-    box-shadow: 0 0 0 0 var(--station-pulse-ring);
+    box-shadow: var(--shadow-med), 0 0 0 0 var(--station-pulse-ring);
   }
   50% {
-    box-shadow: 0 0 0 6px transparent;
+    box-shadow: var(--shadow-med), 0 0 0 6px transparent;
   }
 }
 

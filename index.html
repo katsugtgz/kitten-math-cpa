@@ -8,8 +8,20 @@
       name="description"
       content="Early mathematics Singapore CPA learning game featuring interactive ten-frames, adorable kitten mascots, and number bonds."
     />
-    <meta name="theme-color" content="#f1f3f5" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#0f1216" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#f1f3f5" />
+    <script>
+      try {
+        var storedTheme = window.localStorage.getItem('kitten_math_theme');
+        var initialTheme = storedTheme === 'dark' ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', initialTheme);
+        var themeMeta = document.querySelector('meta[name="theme-color"]');
+        if (themeMeta) {
+          themeMeta.setAttribute('content', initialTheme === 'dark' ? '#0f1216' : '#f1f3f5');
+        }
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'light');
+      }
+    </script>
 
     <link rel="icon" type="image/x-icon" href="/favicon.ico" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />

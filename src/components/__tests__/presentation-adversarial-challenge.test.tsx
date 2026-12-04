@@ -1,5 +1,5 @@
 import { describe, it, expect, vi } from 'vitest';
-import { render, screen, fireEvent, act } from '@testing-library/react';
+import { render, screen, fireEvent, act, within } from '@testing-library/react';
 import { KittenMascot } from '../common/KittenMascot';
 import { TenFrameGrid } from '../concrete/TenFrameGrid';
 import { PaperTray } from '../concrete/PaperTray';
@@ -59,7 +59,7 @@ describe('Adversarial Challenger: Presentation Components Edge Cases', () => {
       expect(bubble.textContent).toContain('alert("xss")');
     });
 
-    it('empirically reveals that KittenMascot fires mouse clicks even when interactive=false (DEFECT)', () => {
+    it('ignores mouse clicks and keyboard events when interactive=false', () => {
       const handleClick = vi.fn();
       render(
         <KittenMascot interactive={false} onMascotClick={handleClick} />
@@ -67,16 +67,9 @@ describe('Adversarial Challenger: Presentation Components Edge Cases', () => {
 
       const svg = screen.getByRole('img');
       fireEvent.click(svg);
-
-      // DEFECT CONFIRMATION:
-      // KittenMascot.tsx line 57 binds onClick={onMascotClick} unconditionally,
-      // ignoring the `interactive` prop (unlike onKeyDown which checks `interactive`).
-      expect(handleClick).toHaveBeenCalledTimes(1);
-
-      // However, keyboard navigation correctly blocks activation when interactive=false:
       fireEvent.keyDown(svg, { key: 'Enter' });
       fireEvent.keyDown(svg, { key: ' ' });
-      expect(handleClick).toHaveBeenCalledTimes(1);
+      expect(handleClick).not.toHaveBeenCalled();
     });
 
     it('handles keyboard navigation and clicks when interactive=true', () => {
@@ -84,7 +77,20 @@ describe('Adversarial Challenger: Presentation Components Edge Cases', () => {
       render(<KittenMascot interactive={true} onMascotClick={handleClick} />);
 
       const mascotBtn = screen.getByRole('button', { name: /kitten mascot/i });
+      expect(mascotBtn).toBeInstanceOf(HTMLButtonElement);
+      expect(mascotBtn).toHaveAttribute('type', 'button');
+      expect(mascotBtn).not.toBeDisabled();
+
+      mascotBtn.focus();
+      expect(mascotBtn).toHaveFocus();
+      expect(mascotBtn.querySelector('svg')).toHaveAttribute('aria-hidden', 'true');
+
       fireEvent.click(mascotBtn);
+      expect(handleClick).toHaveBeenCalledTimes(1);
+
+      // Non-activation keys should not trigger click
+      fireEvent.keyDown(mascotBtn, { key: 'Escape' });
+      fireEvent.keyDown(mascotBtn, { key: 'ArrowDown' });
       expect(handleClick).toHaveBeenCalledTimes(1);
     });
   });
@@ -332,6 +338,23 @@ describe('Adversarial Challenger: Presentation Components Edge Cases', () => {
       );
 
       expect(screen.getByText('1–10 number track')).toBeInTheDocument();
+      expect(screen.getByText('Count: 4 of 10')).toBeInTheDocument();
+
+      const track = screen.getByRole('group', { name: 'Number Track Strip' });
+      const activeStep4 = track.querySelector('[aria-current="step"]');
+      expect(activeStep4).not.toBeNull();
+      expect(activeStep4).toHaveAttribute('data-track-state', 'current');
+      expect(activeStep4?.textContent).toContain('4');
+      expect(activeStep4?.textContent).toContain('(current)');
+
+      for (let n = 1; n <= 3; n++) {
+        const filledStation = within(track).getByText(String(n), { exact: true }).closest('[data-track-state]');
+        expect(filledStation).toHaveAttribute('data-track-state', 'filled');
+      }
+      for (let n = 5; n <= 10; n++) {
+        const emptyStation = within(track).getByText(String(n), { exact: true }).closest('[data-track-state]');
+        expect(emptyStation).toHaveAttribute('data-track-state', 'empty');
+      }
 
       // Click Add Red Chip
       const redBtn = screen.getByRole('button', { name: /Select and Add Red Counter/i });
@@ -369,6 +392,17 @@ describe('Adversarial Challenger: Presentation Components Edge Cases', () => {
         />
       );
       expect(screen.getByText('1–20 number track')).toBeInTheDocument();
+      expect(screen.getByText('Count: 14 of 20')).toBeInTheDocument();
+
+      const updatedTrack = screen.getByRole('group', { name: 'Number Track Strip' });
+      const activeStep14 = updatedTrack.querySelector('[aria-current="step"]');
+      expect(activeStep14).not.toBeNull();
+      expect(activeStep14).toHaveAttribute('data-track-state', 'current');
+      expect(activeStep14?.textContent).toContain('14');
+      expect(activeStep14?.textContent).toContain('(current)');
+
+      const station4 = within(updatedTrack).getByText('4', { exact: true }).closest('[data-track-state]');
+      expect(station4).toHaveAttribute('data-track-state', 'filled');
     });
   });
 

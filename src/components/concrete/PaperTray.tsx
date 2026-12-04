@@ -39,7 +39,7 @@ export function PaperTray({
 }: PaperTrayProps): React.JSX.Element {
   const isDraggingRef = React.useRef(false);
 
-  const handleBasinDrop = (e: React.DragEvent<HTMLDivElement>): void => {
+  const handleBasinDrop = (e: React.DragEvent<HTMLElement>): void => {
     e.preventDefault();
     const plainText = e.dataTransfer.getData('text/plain');
     const sourceIndexStr = e.dataTransfer.getData('source-index');
@@ -60,6 +60,12 @@ export function PaperTray({
   return (
     <section
       aria-label="Origami Paper Tray Bank and Number Track"
+      data-paper-tray="true"
+      onDragOver={(e) => {
+        e.preventDefault();
+        e.dataTransfer.dropEffect = 'move';
+      }}
+      onDrop={handleBasinDrop}
       className="relative w-full h-full astryx-card-elevated p-4 sm:p-5 flex flex-col justify-between gap-4 overflow-hidden"
     >
       <div className="flex-1 flex flex-col gap-4">
@@ -100,12 +106,6 @@ export function PaperTray({
           {/* Bay 1: Manipulative Token Basin (hidden below lg where MobileChipBar owns color selection) */}
           <div
             data-testid="paper-tray-basin"
-            data-paper-tray="true"
-            onDragOver={(e) => {
-              e.preventDefault();
-              e.dataTransfer.dropEffect = 'move';
-            }}
-            onDrop={handleBasinDrop}
             className="hidden lg:flex astryx-well p-3.5 flex-col justify-between gap-2.5"
           >
             <div className="flex items-center justify-between">
@@ -216,7 +216,7 @@ export function PaperTray({
 
       {/* AstryX Action Controls (all >= 44px touch height) */}
       <div className="flex flex-col gap-2.5 pt-2.5 border-t border-[var(--color-border)]">
-        <div className="grid grid-cols-3 gap-2">
+        <div className="grid grid-cols-2 lg:grid-cols-3 gap-2">
           {onFillFive && (
             <button
               type="button"
@@ -238,7 +238,7 @@ export function PaperTray({
           <button
             type="button"
             onClick={onClearFrame}
-            className="min-h-[44px] py-2 px-3 bg-[var(--color-error-subtle)] hover:opacity-90 active:scale-95 text-[var(--color-error-text)] text-xs font-bold rounded-[10px] border border-[var(--color-error-border)] inline-flex items-center justify-center gap-1.5 transition-[opacity,transform] duration-150"
+            className="hidden lg:inline-flex min-h-[44px] py-2 px-3 bg-[var(--color-error-subtle)] hover:opacity-90 active:scale-95 text-[var(--color-error-text)] text-xs font-bold rounded-[10px] border border-[var(--color-error-border)] items-center justify-center gap-1.5 transition-[opacity,transform] duration-150"
           >
             <RotateCcw className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
             <span>Clear all</span>

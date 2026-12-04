@@ -34,7 +34,7 @@ describe('subitize generator', () => {
   });
 
   describe('generatePerceptualProblem (1-4)', () => {
-    it('always generates targetCount within 1..4 in single frame layout', () => {
+    it('always generates targetCount within 1..4 in single frame layout with options in 1..5', () => {
       for (let i = 0; i < 20; i++) {
         const prob = generatePerceptualProblem();
         expect(prob.targetCount).toBeGreaterThanOrEqual(1);
@@ -43,7 +43,41 @@ describe('subitize generator', () => {
         expect(prob.grid?.capacity).toBe(10);
         expect(prob.grid?.totalCount).toBe(prob.targetCount);
         expect(prob.options).toContain(prob.targetCount);
+        expect(prob.options).toHaveLength(4);
+        expect(new Set(prob.options).size).toBe(4);
+        prob.options.forEach((opt) => {
+          expect(opt).toBeGreaterThanOrEqual(1);
+          expect(opt).toBeLessThanOrEqual(5);
+        });
       }
+    });
+
+    it('preserves 4 unique options when perceptual range is combined with double layout or higher targetCount', () => {
+      for (let i = 0; i < 20; i++) {
+        const doubleProb = generateSubitizeProblem(undefined, {
+          range: 'perceptual',
+          layout: 'double',
+        });
+        expect(doubleProb.layout).toBe('double');
+        expect(doubleProb.options).toHaveLength(4);
+        expect(new Set(doubleProb.options).size).toBe(4);
+        expect(doubleProb.options).toContain(doubleProb.targetCount);
+        doubleProb.options
+          .filter((opt) => opt !== doubleProb.targetCount)
+          .forEach((opt) => {
+            expect(opt).toBeGreaterThanOrEqual(10);
+            expect(opt).toBeLessThanOrEqual(20);
+          });
+      }
+
+      const singleHighTarget = generateSubitizeProblem(12, { range: 'perceptual' });
+      expect(singleHighTarget.options).toHaveLength(4);
+      expect(new Set(singleHighTarget.options).size).toBe(4);
+      expect(singleHighTarget.options).toContain(12);
+      singleHighTarget.options.forEach((opt) => {
+        expect(opt).toBeGreaterThanOrEqual(10);
+        expect(opt).toBeLessThanOrEqual(20);
+      });
     });
   });
 

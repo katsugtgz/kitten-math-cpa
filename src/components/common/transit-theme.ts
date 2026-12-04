@@ -72,6 +72,6 @@ export interface TransitStationSpec {
 export const TRANSIT_STATIONS: readonly TransitStationSpec[] = [
   { level: 1, label: '1', desc: 'Numbers 1-5', range: '1–5' },
   { level: 2, label: '2', desc: 'Numbers 1-10', range: '1–10' },
-  { level: 3, label: '3', desc: 'Teens 10-20', range: '10–20' },
+  { level: 3, label: '3', desc: 'Teens 11-19', range: '11–19' },
   { level: 4, label: '4', desc: 'Mastery 1-20', range: '1–20' },
 ] as const;

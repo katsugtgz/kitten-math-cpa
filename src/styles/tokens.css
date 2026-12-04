@@ -23,8 +23,8 @@
   --color-on-solid: #ffffff;
 
   /* Hairline & WCAG 1.4.11 (>= 3:1) UI borders */
-  --color-border: rgba(10, 19, 23, 0.12);
-  --color-border-strong: rgba(10, 19, 23, 0.26);
+  --color-border: #768696;
+  --color-border-strong: #647586;
   --color-border-frame: #243342;
   --color-slot-border: #738393;
 
@@ -162,8 +162,8 @@
   /* Dark-mode solid fills use high-contrast dark ink per AstryX INV11 (7:1–11:1) */
   --color-on-solid: #0a1317;
 
-  --color-border: rgba(255, 255, 255, 0.12);
-  --color-border-strong: rgba(255, 255, 255, 0.24);
+  --color-border: #718095;
+  --color-border-strong: #8696ac;
   --color-border-frame: #64748b;
   --color-slot-border: #738297;
 

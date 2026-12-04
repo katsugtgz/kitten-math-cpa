@@ -227,12 +227,12 @@ export function TenFrameGrid({
             {indices.slice(0, 5).map((slotId) => renderSlotButton(slotId))}
           </div>
 
-          <div aria-hidden="true" className="flex items-center gap-2 px-1">
-            <div className="flex-1 h-px bg-[var(--color-border-strong)]" />
+          <div className="flex items-center gap-2 px-1">
+            <div aria-hidden="true" className="flex-1 h-px bg-[var(--color-border-strong)]" />
             <span className="text-xs font-semibold text-[var(--color-text-secondary)]">
               Five-group
             </span>
-            <div className="flex-1 h-px bg-[var(--color-border-strong)]" />
+            <div aria-hidden="true" className="flex-1 h-px bg-[var(--color-border-strong)]" />
           </div>
 
           <div className="grid grid-cols-5 gap-2">
@@ -253,15 +253,18 @@ export function TenFrameGrid({
 
       {grid.capacity === 20 && (
         <>
-          <div
-            aria-hidden="true"
-            className="flex items-center gap-2 text-xs font-semibold text-[var(--color-text-secondary)]"
-          >
-            <span className="w-8 h-[2px] rounded-full bg-[var(--color-rail-inactive)]" />
+          <div className="flex items-center gap-2 text-xs font-semibold text-[var(--color-text-secondary)]">
+            <span
+              aria-hidden="true"
+              className="w-8 h-[2px] rounded-full bg-[var(--color-rail-inactive)]"
+            />
             <span className="px-2.5 py-0.5 rounded-full bg-[var(--color-background-subtle)] border border-[var(--color-border)] num-tabular">
               10 + more ones
             </span>
-            <span className="w-8 h-[2px] rounded-full bg-[var(--color-rail-inactive)]" />
+            <span
+              aria-hidden="true"
+              className="w-8 h-[2px] rounded-full bg-[var(--color-rail-inactive)]"
+            />
           </div>
           {renderFrame(frame2Indices, 'Frame 2 (11–20)')}
         </>

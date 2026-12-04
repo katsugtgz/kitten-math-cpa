@@ -95,24 +95,22 @@ export function useTouchCounterDrag({
     sourceIndex?: number
   ): void => {
     if (isTouchDragging.current) {
+      e.preventDefault();
       const touch = e.changedTouches[0];
-      const elem = document.elementFromPoint(touch.clientX, touch.clientY);
-      const slotBtn = elem?.closest('[data-slot-index]');
+      if (touch) {
+        const elem = document.elementFromPoint(touch.clientX, touch.clientY);
+        const slotBtn = elem?.closest('[data-slot-index]');
 
-      if (slotBtn) {
-        const targetSlot = Number(slotBtn.getAttribute('data-slot-index'));
-        if (sourceIndex !== undefined && sourceIndex === targetSlot) {
-          e.preventDefault();
-        } else if (sourceIndex !== undefined && sourceIndex !== targetSlot) {
-          e.preventDefault();
-          onMoveCounter(sourceIndex, targetSlot);
-        } else {
-          e.preventDefault();
-          onDropCounter(targetSlot, color);
+        if (slotBtn) {
+          const targetSlot = Number(slotBtn.getAttribute('data-slot-index'));
+          if (sourceIndex !== undefined && sourceIndex !== targetSlot) {
+            onMoveCounter(sourceIndex, targetSlot);
+          } else if (sourceIndex === undefined) {
+            onDropCounter(targetSlot, color);
+          }
+        } else if (elem?.closest('[data-paper-tray]') && sourceIndex !== undefined) {
+          onRemoveFromTrayDrop(sourceIndex);
         }
-      } else if (elem?.closest('[data-paper-tray]') && sourceIndex !== undefined) {
-        e.preventDefault();
-        onRemoveFromTrayDrop(sourceIndex);
       }
     }
 

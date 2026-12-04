@@ -1,5 +1,4 @@
 import React from 'react';
-import type { FrameCapacity } from '../../domain/types';
 import type { GameMode, StageLevel } from '../../state/types';
 import { soundService } from '../../services/sound-service';
 import {
@@ -11,8 +10,6 @@ import {
 export interface StageSelectorProps {
   readonly mode: GameMode;
   readonly stage: StageLevel;
-  readonly capacity?: FrameCapacity;
-  readonly counterCount?: number;
   readonly onModeChange: (m: GameMode) => void;
   readonly onStageChange: (s: StageLevel) => void;
 }
@@ -20,26 +17,11 @@ export interface StageSelectorProps {
 export function StageSelector({
   mode,
   stage,
-  capacity,
-  counterCount = 0,
   onModeChange,
   onStageChange,
 }: StageSelectorProps): React.JSX.Element {
   const activeLine = TRANSIT_LINE_BY_MODE[mode];
-
-  // Keep Concrete stage indicator aligned with active ten-frame capacity & built count
-  let displayStage: StageLevel = stage;
-  if (mode === 'concrete' && capacity !== undefined) {
-    if (capacity === 20 && stage < 3) {
-      displayStage = 3;
-    } else if (capacity === 10 && stage >= 3) {
-      displayStage = 2;
-    } else if (capacity === 10 && stage === 1 && counterCount > 5) {
-      displayStage = 2;
-    }
-  }
-
-  const routeFillRatio = (displayStage - 1) / (TRANSIT_STATIONS.length - 1);
+  const routeFillRatio = (stage - 1) / (TRANSIT_STATIONS.length - 1);
 
   const handleMode = (m: GameMode): void => {
     soundService.playButtonClick();
@@ -96,7 +78,7 @@ export function StageSelector({
                   id={`tab-${line.id}`}
                   role="tab"
                   aria-selected={isActive}
-                  aria-controls={`panel-${line.id}`}
+                  aria-controls={isActive ? `panel-${line.id}` : undefined}
                   tabIndex={isActive ? 0 : -1}
                   type="button"
                   onClick={() => handleMode(line.id)}
@@ -169,8 +151,8 @@ export function StageSelector({
           />
 
           {TRANSIT_STATIONS.map((station) => {
-            const isActive = displayStage === station.level;
-            const isPassed = station.level < displayStage;
+            const isActive = stage === station.level;
+            const isPassed = station.level < stage;
             return (
               <div
                 key={`stage-stop-${station.level}`}

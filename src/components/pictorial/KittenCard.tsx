@@ -117,12 +117,12 @@ export function KittenCard({
     >
       {/* Subtle Transit Card Header */}
       <div
-        aria-hidden="true"
         className="w-full flex items-center justify-between pb-1.5 sm:pb-2 mb-1.5 sm:mb-2 border-b text-xs font-semibold text-[var(--line-pictorial-text)]"
         style={{ borderColor: 'var(--color-kitten-card-divider)' }}
       >
         <span className="inline-flex items-center gap-1.5">
           <span
+            aria-hidden="true"
             className="w-2 h-2 rounded-full"
             style={{ backgroundColor: 'var(--line-pictorial-solid)' }}
           />

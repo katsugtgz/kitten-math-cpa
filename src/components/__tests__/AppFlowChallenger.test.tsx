@@ -84,6 +84,29 @@ describe('AppFlowChallenger: End-to-End User Flow & Adversarial Stress Verificat
       fireEvent.click(screen.getByRole('tab', { name: /abstract/i }));
       expect(screen.getByRole('button', { name: /stage 3/i })).toHaveAttribute('aria-pressed', 'true');
     });
+
+    it('synchronizes stage across Concrete capacity toggles and keeps it consistent across modes', () => {
+      render(<App />);
+
+      expect(screen.getByRole('button', { name: /stage 1/i })).toHaveAttribute('aria-pressed', 'true');
+
+      // Toggle Concrete capacity to double (20) -> Stage advances to Stage 3
+      fireEvent.click(screen.getByRole('button', { name: /Switch to double \(20\)/i }));
+      expect(screen.getByRole('button', { name: /stage 3/i })).toHaveAttribute('aria-pressed', 'true');
+
+      // Switching to Pictorial retains Stage 3 without silently jumping
+      fireEvent.click(screen.getByRole('tab', { name: /pictorial/i }));
+      expect(screen.getByRole('button', { name: /stage 3/i })).toHaveAttribute('aria-pressed', 'true');
+
+      // Back to Concrete and switch to single (10) -> Stage updates to Stage 2
+      fireEvent.click(screen.getByRole('tab', { name: /concrete/i }));
+      fireEvent.click(screen.getByRole('button', { name: /Switch to single \(10\)/i }));
+      expect(screen.getByRole('button', { name: /stage 2/i })).toHaveAttribute('aria-pressed', 'true');
+
+      // Switching to Abstract retains Stage 2
+      fireEvent.click(screen.getByRole('tab', { name: /abstract/i }));
+      expect(screen.getByRole('button', { name: /stage 2/i })).toHaveAttribute('aria-pressed', 'true');
+    });
   });
 
   describe('2. Answer Submissions, Streaks and Celebratory Modals at 3, 5, 10', () => {

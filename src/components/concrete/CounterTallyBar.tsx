@@ -12,6 +12,7 @@ export function CounterTallyBar({
   redCount,
   blackCount,
   totalCount,
+  capacity,
 }: CounterTallyBarProps): React.JSX.Element {
   return (
     <div className="flex items-center gap-1.5 sm:gap-2 flex-wrap">
@@ -59,6 +60,9 @@ export function CounterTallyBar({
           <strong className="num-tabular font-extrabold">
             <AnimatedNumber value={totalCount} />
           </strong>
+          {capacity !== undefined && (
+            <span className="num-tabular font-semibold"> / {capacity}</span>
+          )}
         </span>
       </div>
     </div>

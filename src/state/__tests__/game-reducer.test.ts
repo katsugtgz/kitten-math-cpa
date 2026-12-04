@@ -164,6 +164,26 @@ describe('Game Reducer State Machine (src/state/game-reducer.ts)', () => {
       const state = createInitialState();
       expect(gameReducer(state, { type: 'SET_CAPACITY', capacity: 10 })).toBe(state);
     });
+
+    it('synchronizes stage with capacity changes in Concrete mode and preserves stage in scored modes', () => {
+      let concreteState = createInitialState({ mode: 'concrete', stage: 1 });
+      concreteState = gameReducer(concreteState, { type: 'SET_CAPACITY', capacity: 20 });
+      expect(concreteState.grid.capacity).toBe(20);
+      expect(concreteState.stage).toBe(3);
+
+      concreteState = gameReducer(concreteState, { type: 'SET_CAPACITY', capacity: 10 });
+      expect(concreteState.grid.capacity).toBe(10);
+      expect(concreteState.stage).toBe(2);
+
+      const stage4Concrete = createInitialState({ mode: 'concrete', stage: 4 });
+      const shrunkStage4 = gameReducer(stage4Concrete, { type: 'SET_CAPACITY', capacity: 10 });
+      expect(shrunkStage4.stage).toBe(2);
+
+      const pictorialState = createInitialState({ mode: 'pictorial', stage: 1 });
+      const resizedPictorial = gameReducer(pictorialState, { type: 'SET_CAPACITY', capacity: 20 });
+      expect(resizedPictorial.grid.capacity).toBe(20);
+      expect(resizedPictorial.stage).toBe(1);
+    });
   });
 
   describe('Answer Submission & Progression Scoring', () => {

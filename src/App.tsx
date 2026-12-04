@@ -69,7 +69,8 @@ export default function App(): React.JSX.Element {
 
       <main
         id="main-workspace"
-        className="flex-1 max-w-5xl w-full mx-auto px-3 sm:px-6 py-2 sm:py-4 flex flex-col gap-2 sm:gap-3"
+        tabIndex={-1}
+        className="flex-1 max-w-5xl w-full mx-auto px-3 sm:px-6 py-2 sm:py-4 flex flex-col gap-2 sm:gap-3 scroll-mt-16 focus:outline-none"
       >
         <InstallBanner />
 
@@ -78,8 +79,6 @@ export default function App(): React.JSX.Element {
           <StageSelector
             mode={state.mode}
             stage={state.stage}
-            capacity={state.grid.capacity}
-            counterCount={state.grid.totalCount}
             onModeChange={handleModeChange}
             onStageChange={handleStageChange}
           />

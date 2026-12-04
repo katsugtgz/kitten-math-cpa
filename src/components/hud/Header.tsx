@@ -22,7 +22,7 @@ export function Header({
   onToggleTheme,
 }: HeaderProps): React.JSX.Element {
   return (
-    <header className="relative z-20 bg-[var(--color-background-surface)] border-b border-[var(--color-border)]">
+    <header className="sticky top-0 z-30 bg-[var(--color-background-surface)] border-b border-[var(--color-border)]">
       {/* Vignelli 3-Line CPA Transit Top Ribbon */}
       <div aria-hidden="true" className="h-[3px] w-full transit-tri-ribbon" />
 

@@ -138,9 +138,9 @@ export function PictorialModeView({
 
       {/* Symmetrically Centered 2-Column Workspace (Zero CLS across Default, Correct & Wrong+Hint) */}
       <div className="px-3.5 sm:px-6 py-3.5 sm:py-6">
-        <div className="flex flex-col md:flex-row items-center md:items-start justify-center gap-4 sm:gap-6 md:gap-10">
+        <div className="flex flex-col lg:flex-row items-center lg:items-start justify-center gap-4 sm:gap-6 lg:gap-10">
           {/* Left: Kitten Flash Card (top-aligned cleanly with answer deck) */}
-          <div className="w-full md:w-[320px] flex justify-center shrink-0">
+          <div className="w-full lg:w-[320px] flex justify-center shrink-0">
             <KittenCard
               grid={activeProblem?.grid ?? state.grid}
               coat="calico"
@@ -150,7 +150,7 @@ export function PictorialModeView({
           </div>
 
           {/* Right: Top-Aligned Answer Deck with Single Unified Zero-CLS Feedback Slot */}
-          <div className="w-full max-w-[348px] md:w-[348px] flex flex-col gap-3 shrink-0">
+          <div className="w-full max-w-[348px] lg:w-[348px] flex flex-col gap-3 shrink-0">
             <div className="flex items-center justify-between">
               <span className="text-xs sm:text-sm font-bold text-[var(--color-text-primary)]">
                 Choose the count
@@ -188,7 +188,7 @@ export function PictorialModeView({
             )}
 
             {/* Reserved Fixed-Height Feedback & CTA Container (Zero CLS across 03, 07b, 07d) */}
-            <div className="min-h-[40px] sm:min-h-[144px] flex flex-col justify-start gap-2.5">
+            <div className="min-h-[180px] sm:min-h-[156px] flex flex-col justify-start gap-2.5">
               {isFeedbackVisible ? (
                 <div className="flex flex-col gap-2.5 animate-fade-in">
                   {isCorrect ? (

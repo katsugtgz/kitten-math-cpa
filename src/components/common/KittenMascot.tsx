@@ -289,8 +289,6 @@ export function KittenMascot({
           role="img"
           aria-label={ariaLabel}
           className={sizeClass}
-          onClick={onMascotClick}
-          onKeyDown={() => undefined}
         >
           {svgContent}
         </svg>
