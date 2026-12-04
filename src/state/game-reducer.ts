@@ -215,8 +215,18 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
       }
 
       const newGrid = setGridCapacity(state.grid, capacity);
+      let nextStage = state.stage;
+      if (state.mode === 'concrete') {
+        if (capacity === 20 && state.stage < 3) {
+          nextStage = 3;
+        } else if (capacity === 10 && state.stage >= 3) {
+          nextStage = 2;
+        }
+      }
+
       return Object.freeze({
         ...state,
+        stage: nextStage,
         grid: newGrid,
       });
     }
@@ -315,13 +325,15 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
 
     case 'SET_STAGE': {
       const { stage, problem } = action;
+      const newCapacity = getStageCapacity(stage);
+      const concreteNeedsReset =
+        state.mode === 'concrete' && state.grid.capacity !== newCapacity;
 
-      // If switching to the exact same stage and no new problem fixture provided
-      if (state.stage === stage && problem === undefined) {
+      // If switching to the exact same stage and no new problem fixture or concrete capacity reset needed
+      if (state.stage === stage && problem === undefined && !concreteNeedsReset) {
         return state;
       }
 
-      const newCapacity = getStageCapacity(stage);
       const newGrid =
         state.grid.capacity === newCapacity
           ? clearGrid(state.grid)

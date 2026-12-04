@@ -84,6 +84,29 @@ describe('AppFlowChallenger: End-to-End User Flow & Adversarial Stress Verificat
       fireEvent.click(screen.getByRole('tab', { name: /abstract/i }));
       expect(screen.getByRole('button', { name: /stage 3/i })).toHaveAttribute('aria-pressed', 'true');
     });
+
+    it('synchronizes stage across Concrete capacity toggles and keeps it consistent across modes', () => {
+      render(<App />);
+
+      expect(screen.getByRole('button', { name: /stage 1/i })).toHaveAttribute('aria-pressed', 'true');
+
+      // Toggle Concrete capacity to double (20) -> Stage advances to Stage 3
+      fireEvent.click(screen.getByRole('button', { name: /Switch to double \(20\)/i }));
+      expect(screen.getByRole('button', { name: /stage 3/i })).toHaveAttribute('aria-pressed', 'true');
+
+      // Switching to Pictorial retains Stage 3 without silently jumping
+      fireEvent.click(screen.getByRole('tab', { name: /pictorial/i }));
+      expect(screen.getByRole('button', { name: /stage 3/i })).toHaveAttribute('aria-pressed', 'true');
+
+      // Back to Concrete and switch to single (10) -> Stage updates to Stage 2
+      fireEvent.click(screen.getByRole('tab', { name: /concrete/i }));
+      fireEvent.click(screen.getByRole('button', { name: /Switch to single \(10\)/i }));
+      expect(screen.getByRole('button', { name: /stage 2/i })).toHaveAttribute('aria-pressed', 'true');
+
+      // Switching to Abstract retains Stage 2
+      fireEvent.click(screen.getByRole('tab', { name: /abstract/i }));
+      expect(screen.getByRole('button', { name: /stage 2/i })).toHaveAttribute('aria-pressed', 'true');
+    });
   });
 
   describe('2. Answer Submissions, Streaks and Celebratory Modals at 3, 5, 10', () => {
@@ -125,12 +148,12 @@ describe('AppFlowChallenger: End-to-End User Flow & Adversarial Stress Verificat
         // Check if modal triggered at milestones 3, 5, 10
         if (expectedStreak === 3) {
           expect(screen.getByTestId('celebration-modal')).toBeInTheDocument();
-          expect(screen.getByText(/3-in-a-Row/i)).toBeInTheDocument();
+          expect(screen.getByText(/3 in a row/i)).toBeInTheDocument();
           fireEvent.click(screen.getByRole('button', { name: /Continue Playing/i }));
           expect(screen.queryByTestId('celebration-modal')).not.toBeInTheDocument();
         } else if (expectedStreak === 5) {
           expect(screen.getByTestId('celebration-modal')).toBeInTheDocument();
-          expect(screen.getByText(/5-in-a-Row/i)).toBeInTheDocument();
+          expect(screen.getByText(/5 in a row/i)).toBeInTheDocument();
           fireEvent.click(screen.getByRole('button', { name: /Continue Playing/i }));
           expect(screen.queryByTestId('celebration-modal')).not.toBeInTheDocument();
         } else if (expectedStreak === 10) {
@@ -166,7 +189,7 @@ describe('AppFlowChallenger: End-to-End User Flow & Adversarial Stress Verificat
       // First error feedback shown
       expect(screen.getByText(/Try reviewing the parts of the number/i)).toBeInTheDocument();
       // Scaffolding is false after 1 error
-      expect(screen.queryByText(/Hint: Think of making ten/i)).not.toBeInTheDocument();
+      expect(screen.queryByText(/Hint:/i)).not.toBeInTheDocument();
 
       // Retry: Type impossible answer '99' again on the current problem
       fireEvent.click(screen.getByRole('button', { name: 'Digit 9' }));
@@ -174,11 +197,11 @@ describe('AppFlowChallenger: End-to-End User Flow & Adversarial Stress Verificat
       fireEvent.click(screen.getByRole('button', { name: 'Submit Answer' }));
 
       // Dynamic scaffolding activates after 2 consecutive errors on the current problem
-      expect(screen.getByText(/Hint: Think of making ten/i)).toBeInTheDocument();
+      expect(screen.getByText(/Hint:/i)).toBeInTheDocument();
 
       // Advancing to the next problem resets errors and dismisses scaffolding cleanly
       fireEvent.click(screen.getByRole('button', { name: /Next Problem/i }));
-      expect(screen.queryByText(/Hint: Think of making ten/i)).not.toBeInTheDocument();
+      expect(screen.queryByText(/Hint:/i)).not.toBeInTheDocument();
     });
 
     it('proves that incorrect answers never result in negative scores', () => {
@@ -195,8 +218,8 @@ describe('AppFlowChallenger: End-to-End User Flow & Adversarial Stress Verificat
       }
 
       // Verify points display is 0, never negative
-      const pointsEl = screen.getByText('Total Points:').parentElement;
-      expect(pointsEl).toHaveTextContent('0');
+      const scoreEl = screen.getByTestId('header-score-pill');
+      expect(scoreEl).toHaveTextContent('0');
     });
   });
 
@@ -238,11 +261,13 @@ describe('AppFlowChallenger: End-to-End User Flow & Adversarial Stress Verificat
     it('provides accessible ARIA attributes across navigation tabs, buttons, and status regions', () => {
       render(<App />);
 
-      expect(screen.getByRole('application')).toHaveAttribute('aria-label', 'Kitten Math CPA Learning Application');
+      expect(screen.getByRole('main')).toBeInTheDocument();
       expect(screen.getByRole('tablist', { name: /Game Modes/i })).toBeInTheDocument();
-      expect(screen.getByRole('region', { name: /Player Progress and Streak Meter/i })).toBeInTheDocument();
       expect(screen.getByRole('region', { name: /Interactive Ten-Frame Grid/i })).toBeInTheDocument();
       expect(screen.getByRole('button', { name: /Mute audio/i })).toBeInTheDocument();
+
+      fireEvent.click(screen.getByRole('tab', { name: /Pictorial/i }));
+      expect(screen.getByRole('region', { name: /Player Progress and Streak Meter/i })).toBeInTheDocument();
     });
   });
 
@@ -314,17 +339,17 @@ describe('AppFlowChallenger: End-to-End User Flow & Adversarial Stress Verificat
       // First incorrect attempt: select 1
       fireEvent.click(screen.getByRole('button', { name: 'Select 1 counters' }));
       expect(screen.getByText(/Not quite! Look closely at the pattern/i)).toBeInTheDocument();
-      expect(screen.queryByText(/Hint: Think of making ten/i)).not.toBeInTheDocument();
+      expect(screen.queryByText(/Hint:/i)).not.toBeInTheDocument();
 
       // Retry: second incorrect attempt: select 2
       fireEvent.click(screen.getByRole('button', { name: 'Select 2 counters' }));
       // Consecutive errors is now 2 -> triggers scaffoldActive!
-      expect(screen.getByText(/Hint: Think of making ten/i)).toBeInTheDocument();
+      expect(screen.getByText(/Hint:/i)).toBeInTheDocument();
 
       // Third attempt: correct answer: select 3
       fireEvent.click(screen.getByRole('button', { name: 'Select 3 counters' }));
       expect(screen.getByText(/Excellent! Count is 3!/i)).toBeInTheDocument();
-      expect(screen.queryByText(/Hint: Think of making ten/i)).not.toBeInTheDocument();
+      expect(screen.queryByText(/Hint:/i)).not.toBeInTheDocument();
     });
   });
 });

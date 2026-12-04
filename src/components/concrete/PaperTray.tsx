@@ -1,6 +1,8 @@
 import React from 'react';
+import { Layers, Package, RotateCcw } from 'lucide-react';
 import type { CounterColor, FrameCapacity } from '../../domain/types';
 import { TactileCounter } from '../common/TactileCounter';
+import { TransitNumberTrack } from './TransitNumberTrack';
 
 export interface PaperTrayProps {
   readonly selectedColor: CounterColor;
@@ -16,6 +18,7 @@ export interface PaperTrayProps {
   readonly onTouchStartCounter?: (e: React.TouchEvent, color: CounterColor) => void;
   readonly onTouchMoveCounter?: (e: React.TouchEvent, color: CounterColor) => void;
   readonly onTouchEndCounter?: (e: React.TouchEvent, color: CounterColor) => void;
+  readonly onTouchCancelCounter?: () => void;
 }
 
 export function PaperTray({
@@ -32,225 +35,193 @@ export function PaperTray({
   onTouchStartCounter,
   onTouchMoveCounter,
   onTouchEndCounter,
+  onTouchCancelCounter,
 }: PaperTrayProps): React.JSX.Element {
   const isDraggingRef = React.useRef(false);
-  const numberTrackLength = capacity;
-  const numbers = Array.from({ length: numberTrackLength }, (_, i) => i + 1);
+
+  const handleBasinDrop = (e: React.DragEvent<HTMLElement>): void => {
+    e.preventDefault();
+    const plainText = e.dataTransfer.getData('text/plain');
+    const sourceIndexStr = e.dataTransfer.getData('source-index');
+
+    let sourceIndex: number | undefined;
+    if (plainText.startsWith('counter:')) {
+      const parts = plainText.split(':');
+      sourceIndex = parseInt(parts[2], 10);
+    } else if (sourceIndexStr !== '') {
+      sourceIndex = parseInt(sourceIndexStr, 10);
+    }
+
+    if (sourceIndex !== undefined && !isNaN(sourceIndex) && onRemoveCounter) {
+      onRemoveCounter(sourceIndex);
+    }
+  };
 
   return (
     <section
       aria-label="Origami Paper Tray Bank and Number Track"
-      className="relative w-full max-w-2xl bg-white border-2 border-slate-300 rounded-3xl p-4 sm:p-5 shadow-md flex flex-col gap-4 overflow-hidden"
-      style={{
-        boxShadow:
-          '0 8px 16px -2px rgba(15, 23, 42, 0.08), inset 0 2px 4px rgba(255, 255, 255, 0.8), inset 0 -2px 4px rgba(15, 23, 42, 0.05)',
+      data-paper-tray="true"
+      onDragOver={(e) => {
+        e.preventDefault();
+        e.dataTransfer.dropEffect = 'move';
       }}
+      onDrop={handleBasinDrop}
+      className="relative w-full h-full astryx-card-elevated p-4 sm:p-5 flex flex-col justify-between gap-4 overflow-hidden"
     >
-      {/* Origami Box Diagonal Corner Fold Creases */}
-      <div
-        aria-hidden="true"
-        className="absolute top-0 left-0 w-8 h-8 border-r border-b border-slate-200 pointer-events-none -rotate-45 -translate-x-4 -translate-y-4"
-      />
-      <div
-        aria-hidden="true"
-        className="absolute top-0 right-0 w-8 h-8 border-l border-b border-slate-200 pointer-events-none rotate-45 translate-x-4 -translate-y-4"
-      />
-
-      {/* Header with Title and Mode Indicator */}
-      <div className="flex items-center justify-between border-b border-slate-200 pb-2">
-        <div className="flex items-center gap-2">
-          <span className="text-xs uppercase tracking-wider font-extrabold text-slate-500">
-            📦 Paper Tray Manipulatives
-          </span>
-          <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">
-            Origami Bank
-          </span>
-        </div>
-        <div className="text-xs font-bold text-slate-500">
-          Capacity: <span className="text-indigo-600 font-mono">{capacity}</span>
-        </div>
-      </div>
-
-      {/* Two-Bay Compartment (Manipulative Basin & Number Track Strip) */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        {/* Bay 1: Manipulative Basin (Loose Red & Black Counters) */}
-        <div
-          data-testid="paper-tray-basin"
-          data-paper-tray="true"
-          onDragOver={(e) => {
-            e.preventDefault();
-            e.dataTransfer.dropEffect = 'move';
-          }}
-          onDrop={(e) => {
-            e.preventDefault();
-            const plainText = e.dataTransfer.getData('text/plain');
-            const sourceIndexStr = e.dataTransfer.getData('source-index');
-
-            let sourceIndex: number | undefined;
-            if (plainText.startsWith('counter:')) {
-              const parts = plainText.split(':');
-              sourceIndex = parseInt(parts[2], 10);
-            } else if (sourceIndexStr !== '') {
-              sourceIndex = parseInt(sourceIndexStr, 10);
-            }
-
-            if (sourceIndex !== undefined && !isNaN(sourceIndex) && onRemoveCounter) {
-              onRemoveCounter(sourceIndex);
-            }
-          }}
-          className="bg-slate-50 border-2 border-slate-200 rounded-2xl p-3 flex flex-col justify-between relative shadow-inner"
-          style={{ minHeight: '120px' }}
-        >
-          <div className="flex items-center justify-between mb-2">
-            <span className="text-[11px] font-bold text-slate-600 uppercase tracking-wide">
-              Token Basin
-            </span>
-            <span className="text-[11px] text-slate-400">
-              Active: <strong className="capitalize text-slate-700">{selectedColor}</strong>
-            </span>
-          </div>
-
-          {/* Interactive Chips Selector & Stack */}
-          <div className="flex items-center justify-around py-2">
-            <button
-              type="button"
-              aria-label="Select and Add Red Counter"
-              onClick={() => {
-                if (isDraggingRef.current) return;
-                onSelectColor('red');
-                onAddCounter?.('red');
-              }}
-              className={`flex flex-col items-center gap-1.5 p-2 rounded-2xl transition-transform ${
-                selectedColor === 'red'
-                  ? 'bg-rose-100/70 ring-2 ring-rose-500 scale-105'
-                  : 'hover:bg-slate-200/50'
-              }`}
+      <div className="flex-1 flex flex-col gap-4">
+        {/* Crisp Single-Line Header with Vector Icon */}
+        <div className="flex items-center justify-between gap-2 border-b border-[var(--color-border)] pb-3">
+          <div className="flex items-center gap-2 min-w-0">
+            <span
+              aria-hidden="true"
+              className="w-8 h-8 rounded-[10px] bg-[var(--line-concrete-subtle)] border border-[var(--line-concrete-border)] text-[var(--line-concrete-text)] inline-flex items-center justify-center shrink-0"
             >
-              <div
-                onTouchStart={(e) => onTouchStartCounter?.(e, 'red')}
-                onTouchMove={(e) => onTouchMoveCounter?.(e, 'red')}
-                onTouchEnd={(e) => onTouchEndCounter?.(e, 'red')}
-              >
-                <TactileCounter
-                  color="red"
-                  size="md"
-                  interactive
-                  draggable
-                  onDragStart={(e) => {
-                    isDraggingRef.current = true;
-                    e.dataTransfer.setData('text/plain', 'red');
-                    e.dataTransfer.effectAllowed = 'copy';
-                  }}
-                  onDragEnd={() => {
-                    setTimeout(() => {
-                      isDraggingRef.current = false;
-                    }, 100);
-                  }}
-                />
-              </div>
-              <span className="text-xs font-bold text-rose-600">Red Chip</span>
-            </button>
-
-            {/* Center Origami Rib Divider */}
-            <div className="w-[2px] h-14 bg-slate-300 rounded-full" />
-
-            <button
-              type="button"
-              aria-label="Select and Add Black Counter"
-              onClick={() => {
-                if (isDraggingRef.current) return;
-                onSelectColor('black');
-                onAddCounter?.('black');
-              }}
-              className={`flex flex-col items-center gap-1.5 p-2 rounded-2xl transition-transform ${
-                selectedColor === 'black'
-                  ? 'bg-slate-200/80 ring-2 ring-slate-700 scale-105'
-                  : 'hover:bg-slate-200/50'
-              }`}
-            >
-              <div
-                onTouchStart={(e) => onTouchStartCounter?.(e, 'black')}
-                onTouchMove={(e) => onTouchMoveCounter?.(e, 'black')}
-                onTouchEnd={(e) => onTouchEndCounter?.(e, 'black')}
-              >
-                <TactileCounter
-                  color="black"
-                  size="md"
-                  interactive
-                  draggable
-                  onDragStart={(e) => {
-                    isDraggingRef.current = true;
-                    e.dataTransfer.setData('text/plain', 'black');
-                    e.dataTransfer.effectAllowed = 'copy';
-                  }}
-                  onDragEnd={() => {
-                    setTimeout(() => {
-                      isDraggingRef.current = false;
-                    }, 100);
-                  }}
-                />
-              </div>
-              <span className="text-xs font-bold text-slate-800">Black Chip</span>
-            </button>
-          </div>
-
-          <div className="text-center text-[10px] text-slate-400 font-medium">
-            Tap or drag to place onto the ten-frame grid
-          </div>
-        </div>
-
-        {/* Bay 2: Number Track Strip (1-10 or 1-20) */}
-        <div className="bg-slate-50 border-2 border-slate-200 rounded-2xl p-3 flex flex-col justify-between shadow-inner">
-          <div className="flex items-center justify-between mb-1.5">
-            <span className="text-[11px] font-bold text-slate-600 uppercase tracking-wide">
-              1-{capacity} Number Track
+              <Package className="w-4 h-4" />
             </span>
-            <span className="text-[11px] font-bold text-indigo-600 font-mono">
-              Count: {currentCount}
-            </span>
+            <div className="min-w-0">
+              <h3 className="text-sm font-extrabold text-[var(--color-text-primary)] leading-tight truncate">
+                <span className="hidden lg:inline">Counter tray</span>
+                <span className="lg:hidden">Number track &amp; tools</span>
+              </h3>
+              <p className="text-xs font-medium text-[var(--color-text-secondary)] truncate">
+                <span className="hidden lg:inline">Tap or drag counters</span>
+                <span className="lg:hidden">Quick fill &amp; frame size</span>
+              </p>
+            </div>
           </div>
-
-          {/* Rolled/Folded Track Strip */}
           <div
-            className="flex items-center gap-1 overflow-x-auto py-2 px-1 scrollbar-thin"
-            role="group"
-            aria-label="Number Track Strip"
+            className="text-xs font-semibold px-2.5 py-1 rounded-full border whitespace-nowrap shrink-0 num-tabular"
+            style={{
+              backgroundColor: 'var(--line-concrete-subtle)',
+              borderColor: 'var(--line-concrete-border)',
+              color: 'var(--line-concrete-text)',
+            }}
           >
-            {numbers.map((num) => {
-              const isFilled = num <= currentCount;
-              const isCurrent = num === currentCount;
-              return (
+            Capacity: <strong className="font-extrabold">{capacity}</strong>
+          </div>
+        </div>
+
+        {/* Compartments */}
+        <div className="flex-1 flex flex-col gap-3.5">
+          {/* Bay 1: Manipulative Token Basin (hidden below lg where MobileChipBar owns color selection) */}
+          <div
+            data-testid="paper-tray-basin"
+            className="hidden lg:flex astryx-well p-3.5 flex-col justify-between gap-2.5"
+          >
+            <div className="flex items-center justify-between">
+              <span className="text-xs font-bold text-[var(--color-text-primary)]">
+                Counter chips
+              </span>
+              <span className="text-xs font-medium text-[var(--color-text-secondary)]">
+                Active:{' '}
+                <strong className="capitalize text-[var(--color-text-primary)] font-bold">
+                  {selectedColor}
+                </strong>
+              </span>
+            </div>
+
+            <div className="grid grid-cols-2 gap-2.5">
+              <button
+                type="button"
+                aria-label="Select and Add Red Counter"
+                aria-pressed={selectedColor === 'red'}
+                onClick={() => {
+                  if (isDraggingRef.current) return;
+                  onSelectColor('red');
+                  onAddCounter?.('red');
+                }}
+                className={`min-h-[92px] flex flex-col items-center justify-center gap-2 py-3 px-2 rounded-[10px] border transition-[background-color,border-color,transform] duration-150 active:scale-[0.98] ${
+                  selectedColor === 'red'
+                    ? 'bg-[var(--color-error-subtle)] border-[var(--color-error-solid)] shadow-low'
+                    : 'bg-[var(--color-background-surface)] border-[var(--color-border-strong)] hover:border-[var(--color-error-border)]'
+                }`}
+              >
                 <div
-                  key={`num-track-${num}`}
-                  className={`flex-shrink-0 w-7 h-9 rounded-lg flex flex-col items-center justify-center font-mono font-extrabold text-xs transition-colors ${
-                    isCurrent
-                      ? 'bg-indigo-600 text-white shadow-md scale-110 ring-2 ring-indigo-300'
-                      : isFilled
-                        ? 'bg-sky-200 text-sky-900 border border-sky-300'
-                        : 'bg-white text-slate-400 border border-slate-200'
-                  }`}
+                  className="touch-none"
+                  onTouchStart={(e) => onTouchStartCounter?.(e, 'red')}
+                  onTouchMove={(e) => onTouchMoveCounter?.(e, 'red')}
+                  onTouchEnd={(e) => onTouchEndCounter?.(e, 'red')}
+                  onTouchCancel={() => onTouchCancelCounter?.()}
                 >
-                  <span>{num}</span>
-                  {isFilled && <span className="w-1.5 h-1.5 rounded-full bg-current" />}
+                  <TactileCounter
+                    color="red"
+                    size="md"
+                    interactive={false}
+                    animated={false}
+                    draggable
+                    onDragStart={(e) => {
+                      isDraggingRef.current = true;
+                      e.dataTransfer.setData('text/plain', 'red');
+                      e.dataTransfer.effectAllowed = 'copy';
+                    }}
+                    onDragEnd={() => {
+                      setTimeout(() => {
+                        isDraggingRef.current = false;
+                      }, 100);
+                    }}
+                  />
                 </div>
-              );
-            })}
+                <span className="text-xs font-bold text-[var(--color-error-text)]">Red counter</span>
+              </button>
+
+              <button
+                type="button"
+                aria-label="Select and Add Black Counter"
+                aria-pressed={selectedColor === 'black'}
+                onClick={() => {
+                  if (isDraggingRef.current) return;
+                  onSelectColor('black');
+                  onAddCounter?.('black');
+                }}
+                className={`min-h-[92px] flex flex-col items-center justify-center gap-2 py-3 px-2 rounded-[10px] border transition-[background-color,border-color,transform] duration-150 active:scale-[0.98] ${
+                  selectedColor === 'black'
+                    ? 'bg-[var(--color-background-elevated)] border-[var(--color-counter-black-rim)] shadow-low ring-1 ring-[var(--color-counter-black-rim)]'
+                    : 'bg-[var(--color-background-surface)] border-[var(--color-border-strong)] hover:border-[var(--color-counter-black-rim)]'
+                }`}
+              >
+                <div
+                  className="touch-none"
+                  onTouchStart={(e) => onTouchStartCounter?.(e, 'black')}
+                  onTouchMove={(e) => onTouchMoveCounter?.(e, 'black')}
+                  onTouchEnd={(e) => onTouchEndCounter?.(e, 'black')}
+                  onTouchCancel={() => onTouchCancelCounter?.()}
+                >
+                  <TactileCounter
+                    color="black"
+                    size="md"
+                    interactive={false}
+                    animated={false}
+                    draggable
+                    onDragStart={(e) => {
+                      isDraggingRef.current = true;
+                      e.dataTransfer.setData('text/plain', 'black');
+                      e.dataTransfer.effectAllowed = 'copy';
+                    }}
+                    onDragEnd={() => {
+                      setTimeout(() => {
+                        isDraggingRef.current = false;
+                      }, 100);
+                    }}
+                  />
+                </div>
+                <span className="text-xs font-bold text-[var(--color-text-primary)]">Black counter</span>
+              </button>
+            </div>
           </div>
 
-          <div className="text-center text-[10px] text-slate-400 font-medium mt-1">
-            Tracks total counters in frame in real-time
-          </div>
+          {/* Bay 2: Connected 5-per-row Transit Number Track */}
+          <TransitNumberTrack currentCount={currentCount} capacity={capacity} className="flex-1" />
         </div>
       </div>
 
-      {/* Origami Box Shelf Actions */}
-      <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100">
-        <div className="flex items-center gap-2">
+      {/* AstryX Action Controls (all >= 44px touch height) */}
+      <div className="flex flex-col gap-2.5 pt-2.5 border-t border-[var(--color-border)]">
+        <div className="grid grid-cols-2 lg:grid-cols-3 gap-2">
           {onFillFive && (
             <button
               type="button"
               onClick={onFillFive}
-              className="px-3 py-1.5 bg-slate-100 hover:bg-slate-200 active:scale-95 text-slate-700 text-xs font-bold rounded-xl border border-slate-200 transition-colors"
+              className="min-h-[44px] py-2 px-3 bg-[var(--color-background-surface)] hover:bg-[var(--color-overlay-hover)] active:scale-95 text-[var(--color-text-primary)] text-xs font-bold rounded-[10px] border border-[var(--color-border-strong)] shadow-low transition-[background-color,transform] duration-150"
             >
               Fill 5
             </button>
@@ -259,7 +230,7 @@ export function PaperTray({
             <button
               type="button"
               onClick={onFillTen}
-              className="px-3 py-1.5 bg-slate-100 hover:bg-slate-200 active:scale-95 text-slate-700 text-xs font-bold rounded-xl border border-slate-200 transition-colors"
+              className="min-h-[44px] py-2 px-3 bg-[var(--color-background-surface)] hover:bg-[var(--color-overlay-hover)] active:scale-95 text-[var(--color-text-primary)] text-xs font-bold rounded-[10px] border border-[var(--color-border-strong)] shadow-low transition-[background-color,transform] duration-150"
             >
               Fill 10
             </button>
@@ -267,9 +238,10 @@ export function PaperTray({
           <button
             type="button"
             onClick={onClearFrame}
-            className="px-3 py-1.5 bg-rose-50 hover:bg-rose-100 active:scale-95 text-rose-700 text-xs font-bold rounded-xl border border-rose-200 transition-colors"
+            className="hidden lg:inline-flex min-h-[44px] py-2 px-3 bg-[var(--color-error-subtle)] hover:opacity-90 active:scale-95 text-[var(--color-error-text)] text-xs font-bold rounded-[10px] border border-[var(--color-error-border)] items-center justify-center gap-1.5 transition-[opacity,transform] duration-150"
           >
-            Clear All
+            <RotateCcw className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+            <span>Clear all</span>
           </button>
         </div>
 
@@ -277,9 +249,15 @@ export function PaperTray({
           <button
             type="button"
             onClick={onToggleCapacity}
-            className="px-3 py-1.5 bg-indigo-50 hover:bg-indigo-100 active:scale-95 text-indigo-700 text-xs font-bold rounded-xl border border-indigo-200 transition-colors"
+            className="w-full min-h-[44px] py-2.5 px-4 rounded-full text-xs sm:text-sm font-bold inline-flex items-center justify-center gap-2 border transition-[opacity,transform] duration-150 hover:opacity-90 active:scale-[0.98]"
+            style={{
+              backgroundColor: 'var(--line-concrete-subtle)',
+              borderColor: 'var(--line-concrete-border)',
+              color: 'var(--line-concrete-text)',
+            }}
           >
-            Switch to {capacity === 10 ? 'Double (20)' : 'Single (10)'}
+            <Layers className="w-4 h-4" aria-hidden="true" />
+            <span>Switch to {capacity === 10 ? 'double (20)' : 'single (10)'}</span>
           </button>
         )}
       </div>

@@ -11,7 +11,7 @@ test.describe('Pictorial Mode: Visual Subitizing & Kitten Flash Cards', () => {
     const pictorialView = page.getByTestId('pictorial-mode-view');
     await expect(pictorialView).toBeVisible();
 
-    await expect(page.getByText('Pictorial Mode: Flash Card Challenge')).toBeVisible();
+    await expect(page.getByText('Line P · Pictorial flash cards')).toBeVisible();
     await expect(page.getByText('How many counters does the kitten see?')).toBeVisible();
 
     // Kitten card is rendered
@@ -87,9 +87,9 @@ test.describe('Pictorial Mode: Visual Subitizing & Kitten Flash Cards', () => {
       'true'
     );
 
-    // Switch to Stage 3 (Teens 10-20)
-    await page.getByRole('button', { name: 'Stage 3: Teens 10-20' }).click();
-    await expect(page.getByRole('button', { name: 'Stage 3: Teens 10-20' })).toHaveAttribute(
+    // Switch to Stage 3 (Teens 11-19)
+    await page.getByRole('button', { name: 'Stage 3: Teens 11-19' }).click();
+    await expect(page.getByRole('button', { name: 'Stage 3: Teens 11-19' })).toHaveAttribute(
       'aria-pressed',
       'true'
     );

@@ -84,8 +84,8 @@ test.describe('Concrete Mode: Physical Manipulatives & Ten-Frames', () => {
       await expect(page.getByRole('button', { name: new RegExp(`Slot ${i}: (red|black)`) })).toBeVisible();
     }
 
-    // Click Clear All
-    const clearBtn = page.getByRole('button', { name: 'Clear All' });
+    // Click Clear all
+    const clearBtn = page.getByRole('button', { name: /Clear all/i });
     await clearBtn.click();
 
     // Slot 1 should be empty again
@@ -97,8 +97,8 @@ test.describe('Concrete Mode: Physical Manipulatives & Ten-Frames', () => {
     await toggleBtn.click();
 
     // Should now show Frame 1 and Frame 2
-    await expect(page.getByText('Frame 1 (1-10)')).toBeVisible();
-    await expect(page.getByText('Frame 2 (11-20)')).toBeVisible();
+    await expect(page.getByText('Frame 1 (1–10)')).toBeVisible();
+    await expect(page.getByText('Frame 2 (11–20)')).toBeVisible();
     await expect(page.getByText('Capacity: 20')).toBeVisible();
 
     // Button should now offer to switch back to Single (10)

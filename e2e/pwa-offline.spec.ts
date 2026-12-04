@@ -8,6 +8,8 @@ test.describe('PWA & Offline Readiness', () => {
     const manifest = await response.json();
     expect(manifest.name).toBe('Kitten Math: CPA Ten-Frame Adventure');
     expect(manifest.short_name).toBe('KittenMath');
+    expect(manifest.theme_color).toBe('#f1f3f5');
+    expect(manifest.background_color).toBe('#f1f3f5');
     expect(manifest.display).toBe('standalone');
     expect(manifest.start_url).toBe('/');
     expect(Array.isArray(manifest.icons)).toBe(true);

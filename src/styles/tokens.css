@@ -1,29 +1,240 @@
 :root {
-  /* transitions.dev CSS Motion & Spring Easing Tokens */
-  --ease-spring-pop: cubic-bezier(0.34, 1.45, 0.64, 1);
-  --ease-spring-ease: cubic-bezier(0.22, 1, 0.36, 1);
-  --ease-spring-hover: cubic-bezier(0.34, 3.85, 0.64, 1);
-  --ease-spring-close: cubic-bezier(0.4, 0, 0.2, 1);
-  --ease-bounce: cubic-bezier(0.68, -0.6, 0.32, 1.6);
-  --ease-snappy: cubic-bezier(0.16, 1, 0.3, 1);
+  color-scheme: light;
 
-  /* Animation Durations */
-  --duration-fast: 150ms;
-  --duration-normal: 250ms;
-  --duration-gentle: 400ms;
-  --duration-celebrate: 600ms;
+  /* =========================================================================
+   * AstryX-Inspired Semantic Surface & Text Tokens (Light — Daylight Transit)
+   * ========================================================================= */
+  --color-background-body: #f1f3f5;
+  --color-background-surface: #ffffff;
+  --color-background-card: #ffffff;
+  --color-background-elevated: #ffffff;
+  --color-background-muted: #e6ebf0;
+  --color-background-subtle: #f6f8fa;
+  --color-background-inverted: #0a1317;
+  --color-overlay: rgba(10, 19, 23, 0.52);
+  --color-overlay-hover: rgba(10, 19, 23, 0.045);
+  --color-overlay-pressed: rgba(10, 19, 23, 0.09);
 
-  /* Theme & CPA Accent Colors */
-  --color-game-bg: #fdfdfd;
-  --color-game-surface: #ffffff;
+  /* Text roles (verified >= 4.5:1 AA on surface, subtle, and muted fills) */
+  --color-text-primary: #0a1317;
+  --color-text-secondary: #3f505f;
+  --color-text-muted: #516272;
+  --color-text-on-inverted: #ffffff;
+  --color-on-solid: #ffffff;
+
+  /* Hairline & WCAG 1.4.11 (>= 3:1) UI borders */
+  --color-border: #768696;
+  --color-border-strong: #647586;
+  --color-border-frame: #243342;
+  --color-slot-border: #738393;
+
+  /* Transit Map Grid Texture & Rails (>= 3.2:1 inactive rail contrast on white & subtle) */
+  --color-map-dot: rgba(10, 19, 23, 0.07);
+  --color-rail-inactive: #7c8b9a;
+
+  /* =========================================================================
+   * Transit Line Accents — AstryX INV11 Contrast-Paired Solid & Subtle Fills
+   * Every --line-*-solid paired with --color-on-solid clears >= 5.4:1 AA/AAA
+   * ========================================================================= */
+  --line-concrete: #097240;
+  --line-concrete-solid: #097240;
+  --line-concrete-subtle: #e3f6ec;
+  --line-concrete-node: #e3f6ec;
+  --line-concrete-border: #59bd8b;
+  --line-concrete-text: #064e2b;
+
+  --line-pictorial: #0058c7;
+  --line-pictorial-solid: #0058c7;
+  --line-pictorial-subtle: #e5f0ff;
+  --line-pictorial-border: #6aa7ff;
+  --line-pictorial-text: #003a87;
+
+  --line-abstract: #6422c9;
+  --line-abstract-solid: #6422c9;
+  --line-abstract-subtle: #f0e9ff;
+  --line-abstract-border: #aa8cff;
+  --line-abstract-text: #44158f;
+
+  --line-express: #a65100;
+  --line-express-solid: #a65100;
+  --line-express-subtle: #fef3dc;
+  --line-express-border: #e5a93c;
+  --line-express-text: #6e3500;
+
+  /* Semantic Status Tokens */
+  --color-success: #0c7a23;
+  --color-success-solid: #0c7a23;
+  --color-success-subtle: #e4f6e8;
+  --color-success-border: #66bf7c;
+  --color-success-text: #074c15;
+
+  --color-error: #c81734;
+  --color-error-solid: #c81734;
+  --color-error-subtle: #fde8ec;
+  --color-error-border: #ec8295;
+  --color-error-text: #840b1f;
+
+  --color-warning: #b45309;
+  --color-warning-subtle: #fef5e2;
+  --color-warning-border: #e2ad4f;
+  --color-warning-text: #6d3a04;
+
+  /* Kitten Card Ticket Surface (Daylight Transit Pass) */
+  --color-kitten-card-bg: #dceeff;
+  --color-kitten-card-border: rgba(0, 88, 199, 0.30);
+  --color-kitten-card-divider: rgba(10, 19, 23, 0.12);
+  --color-kitten-cell-bg: #ffffff;
+  --color-kitten-cell-border: #647b96;
+
+  /* Counter Chip Rim & Selection */
   --color-counter-red: #ef4444;
   --color-counter-black: #1e293b;
-  --color-cpa-concrete: #10b981;
-  --color-cpa-pictorial: #3b82f6;
-  --color-cpa-abstract: #8b5cf6;
+  --color-counter-black-rim: #334155;
+  --color-counter-black-swatch: #1e293b;
+  --color-selection-bg: #dbeafe;
+  --color-selection-text: #0a1317;
+  --station-pulse-ring: rgba(100, 34, 201, 0.30);
+
+  /* =========================================================================
+   * AstryX Focus Ring, 4-Token Radius Scale, Elevation & Motion Tokens
+   * ========================================================================= */
+  --focus-outline-color: #0058c7;
+  --focus-outline-width: 2px;
+  --focus-outline-offset: 3px;
+
+  --radius-inner: 6px;
+  --radius-element: 10px;
+  --radius-container: 16px;
+  --radius-page: 20px;
+  --radius-full: 9999px;
+
+  --shadow-low:
+    0 1px 2px rgba(10, 19, 23, 0.06),
+    0 2px 6px rgba(10, 19, 23, 0.04);
+  --shadow-med:
+    0 2px 4px rgba(10, 19, 23, 0.07),
+    0 8px 20px -4px rgba(10, 19, 23, 0.08);
+  --shadow-high:
+    0 4px 10px rgba(10, 19, 23, 0.12),
+    0 20px 40px -10px rgba(10, 19, 23, 0.16);
+
+  --ease-standard: cubic-bezier(0.24, 1, 0.4, 1);
+  --ease-exit: cubic-bezier(0.3, 0, 0.6, 0.6);
+  --ease-spring-pop: cubic-bezier(0.34, 1.45, 0.64, 1);
+  --ease-spring-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring-close: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-snappy: cubic-bezier(0.16, 1, 0.3, 1);
+
+  --duration-fast: 140ms;
+  --duration-normal: 260ms;
+  --duration-gentle: 380ms;
+  --duration-celebrate: 600ms;
+
+  /* Compatibility aliases */
+  --color-game-bg: var(--color-background-body);
+  --color-game-surface: var(--color-background-surface);
+  --color-cpa-concrete: var(--line-concrete);
+  --color-cpa-pictorial: var(--line-pictorial);
+  --color-cpa-abstract: var(--line-abstract);
 }
 
 [data-theme='dark'] {
-  --color-game-bg: #121212;
-  --color-game-surface: #1e1e1e;
+  color-scheme: dark;
+
+  /* Strictly monotonic AstryX dark elevation ladder (higher = lighter):
+   * body (#0f1216) < subtle (#14181f) < muted (#171b23) < card (#1c212b)
+   * < surface (#242b38) < elevated (#2d3544) */
+  --color-background-body: #0f1216;
+  --color-background-subtle: #14181f;
+  --color-background-muted: #171b23;
+  --color-background-card: #1c212b;
+  --color-background-surface: #242b38;
+  --color-background-elevated: #2d3544;
+  --color-background-inverted: #f1f3f5;
+  --color-overlay: rgba(6, 8, 12, 0.72);
+  --color-overlay-hover: rgba(255, 255, 255, 0.07);
+  --color-overlay-pressed: rgba(255, 255, 255, 0.12);
+
+  --color-text-primary: #f2f4f7;
+  --color-text-secondary: #b7c0cb;
+  --color-text-muted: #98a2b0;
+  --color-text-on-inverted: #0a1317;
+  /* Dark-mode solid fills use high-contrast dark ink per AstryX INV11 (7:1–11:1) */
+  --color-on-solid: #0a1317;
+
+  --color-border: #718095;
+  --color-border-strong: #8696ac;
+  --color-border-frame: #64748b;
+  --color-slot-border: #738297;
+
+  --color-map-dot: rgba(255, 255, 255, 0.06);
+  --color-rail-inactive: #6c7b8f;
+
+  --line-concrete: #34d38a;
+  --line-concrete-solid: #34d38a;
+  --line-concrete-subtle: rgba(52, 211, 138, 0.15);
+  --line-concrete-node: #162e26;
+  --line-concrete-border: rgba(52, 211, 138, 0.45);
+  --line-concrete-text: #8cf2c0;
+
+  --line-pictorial: #60a8ff;
+  --line-pictorial-solid: #60a8ff;
+  --line-pictorial-subtle: rgba(96, 168, 255, 0.16);
+  --line-pictorial-border: rgba(96, 168, 255, 0.45);
+  --line-pictorial-text: #add2ff;
+
+  --line-abstract: #b79cff;
+  --line-abstract-solid: #b79cff;
+  --line-abstract-subtle: rgba(183, 156, 255, 0.16);
+  --line-abstract-border: rgba(183, 156, 255, 0.45);
+  --line-abstract-text: #dcd0ff;
+
+  --line-express: #f6b032;
+  --line-express-solid: #f6b032;
+  --line-express-subtle: rgba(246, 176, 50, 0.16);
+  --line-express-border: rgba(246, 176, 50, 0.45);
+  --line-express-text: #fde29b;
+
+  --color-success: #4ade80;
+  --color-success-solid: #4ade80;
+  --color-success-subtle: rgba(74, 222, 128, 0.16);
+  --color-success-border: rgba(74, 222, 128, 0.45);
+  --color-success-text: #9df4b7;
+
+  --color-error: #ff7084;
+  --color-error-solid: #ff7084;
+  --color-error-subtle: rgba(255, 112, 132, 0.16);
+  --color-error-border: rgba(255, 112, 132, 0.46);
+  --color-error-text: #ffbac3;
+
+  --color-warning: #f6b032;
+  --color-warning-subtle: rgba(246, 176, 50, 0.16);
+  --color-warning-border: rgba(246, 176, 50, 0.45);
+  --color-warning-text: #fde29b;
+
+  /* Dark-Mode Kitten Card (calm elevated midnight slate, zero glare) */
+  --color-kitten-card-bg: #182334;
+  --color-kitten-card-border: rgba(96, 168, 255, 0.34);
+  --color-kitten-card-divider: rgba(255, 255, 255, 0.12);
+  --color-kitten-cell-bg: #232f42;
+  --color-kitten-cell-border: #637994;
+
+  --color-counter-black-rim: #94a3b8;
+  --color-counter-black-swatch: #475569;
+  --color-selection-bg: #1d4ed8;
+  --color-selection-text: #ffffff;
+  --station-pulse-ring: rgba(183, 156, 255, 0.38);
+
+  --focus-outline-color: #60a8ff;
+
+  /* AstryX dark elevation relies on lighter surface steps + subtle soft shadows */
+  --shadow-low:
+    0 1px 2px rgba(0, 0, 0, 0.22),
+    0 2px 6px rgba(0, 0, 0, 0.16);
+  --shadow-med:
+    0 2px 6px rgba(0, 0, 0, 0.26),
+    0 10px 22px -6px rgba(0, 0, 0, 0.30);
+  --shadow-high:
+    0 6px 14px rgba(0, 0, 0, 0.34),
+    0 22px 44px -10px rgba(0, 0, 0, 0.42);
 }

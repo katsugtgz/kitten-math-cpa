@@ -8,13 +8,29 @@ export default {
   theme: {
     extend: {
       colors: {
+        body: 'var(--color-background-body)',
+        surface: 'var(--color-background-surface)',
+        card: 'var(--color-background-card)',
+        muted: 'var(--color-background-muted)',
+        subtle: 'var(--color-background-subtle)',
+        ink: {
+          primary: 'var(--color-text-primary)',
+          secondary: 'var(--color-text-secondary)',
+          muted: 'var(--color-text-muted)',
+        },
+        line: {
+          concrete: 'var(--line-concrete)',
+          pictorial: 'var(--line-pictorial)',
+          abstract: 'var(--line-abstract)',
+          express: 'var(--line-express)',
+        },
         game: {
-          bg: '#fdfdfd',
-          'bg-dark': '#121212',
-          surface: '#ffffff',
-          'surface-dark': '#181818',
-          card: '#ffffff',
-          'card-dark': '#1e1e1e',
+          bg: 'var(--color-background-body)',
+          'bg-dark': '#0f1216',
+          surface: 'var(--color-background-surface)',
+          'surface-dark': '#242b38',
+          card: 'var(--color-background-card)',
+          'card-dark': '#1c212b',
         },
         counter: {
           red: {
@@ -31,9 +47,9 @@ export default {
           },
         },
         cpa: {
-          concrete: '#10b981',
-          pictorial: '#3b82f6',
-          abstract: '#8b5cf6',
+          concrete: 'var(--line-concrete)',
+          pictorial: 'var(--line-pictorial)',
+          abstract: 'var(--line-abstract)',
         },
         kitten: {
           orange: '#f97316',
@@ -44,10 +60,21 @@ export default {
         },
       },
       fontFamily: {
-        sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
-        mono: ['"Roboto Mono"', 'monospace'],
+        sans: ['Figtree', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+      },
+      borderRadius: {
+        inner: 'var(--radius-inner)',
+        element: 'var(--radius-element)',
+        container: 'var(--radius-container)',
+        page: 'var(--radius-page)',
+      },
+      boxShadow: {
+        low: 'var(--shadow-low)',
+        med: 'var(--shadow-med)',
+        high: 'var(--shadow-high)',
       },
       transitionTimingFunction: {
+        standard: 'cubic-bezier(0.24, 1, 0.4, 1)',
         'spring-pop': 'cubic-bezier(0.34, 1.45, 0.64, 1)',
         'spring-ease': 'cubic-bezier(0.22, 1, 0.36, 1)',
         'spring-hover': 'cubic-bezier(0.34, 3.85, 0.64, 1)',
@@ -55,7 +82,7 @@ export default {
       },
       keyframes: {
         'pop-in': {
-          '0%': { transform: 'scale(0.8)', opacity: '0' },
+          '0%': { transform: 'scale(0.84)', opacity: '0' },
           '100%': { transform: 'scale(1)', opacity: '1' },
         },
         shake: {
@@ -65,18 +92,18 @@ export default {
         },
         celebrate: {
           '0%, 100%': { transform: 'translateY(0) scale(1)' },
-          '50%': { transform: 'translateY(-12px) scale(1.05)' },
+          '50%': { transform: 'translateY(-10px) scale(1.04)' },
         },
         'counter-clack': {
-          '0%': { transform: 'scale(1.2)' },
+          '0%': { transform: 'scale(1.18)' },
           '100%': { transform: 'scale(1)' },
         },
       },
       animation: {
-        'pop-in': 'pop-in 400ms cubic-bezier(0.34, 1.45, 0.64, 1)',
-        shake: 'shake 280ms cubic-bezier(0.22, 1, 0.36, 1)',
+        'pop-in': 'pop-in 320ms cubic-bezier(0.34, 1.45, 0.64, 1)',
+        shake: 'shake 260ms cubic-bezier(0.22, 1, 0.36, 1)',
         celebrate: 'celebrate 600ms ease-in-out infinite',
-        'counter-clack': 'counter-clack 200ms cubic-bezier(0.22, 1, 0.36, 1)',
+        'counter-clack': 'counter-clack 180ms cubic-bezier(0.24, 1, 0.4, 1)',
       },
     },
   },

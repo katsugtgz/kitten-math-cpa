@@ -39,14 +39,13 @@ export function TactileCounter({
   animated = true,
 }: TactileCounterProps): React.JSX.Element {
   const sizeClass = SIZE_CLASSES[size];
-
   const isRed = color === 'red';
 
   const backgroundGradient = isRed
-    ? 'radial-gradient(circle at 35% 30%, #f87171 0%, #ef4444 35%, #dc2626 70%, #991b1b 100%)'
-    : 'radial-gradient(circle at 35% 30%, #64748b 0%, #334155 35%, #1e293b 70%, #090d16 100%)';
+    ? 'radial-gradient(circle at 34% 28%, #ff9393 0%, #ef4444 40%, #dc2626 74%, #991b1b 100%)'
+    : 'radial-gradient(circle at 34% 28%, #94a3b8 0%, #475569 36%, #1e293b 70%, #0f172a 100%)';
 
-  const borderColor = isRed ? '#b91c1c' : '#0f172a';
+  const borderColor = isRed ? '#b91c1c' : 'var(--color-counter-black-rim)';
 
   return (
     <div
@@ -60,20 +59,24 @@ export function TactileCounter({
       onTouchEnd={onTouchEnd}
       onClick={onClick}
       className={`relative rounded-full select-none ${sizeClass} ${
-        isGhost ? 'opacity-40 border-2 border-dashed border-slate-400' : 'shadow-md'
+        isGhost ? 'opacity-40 border-2 border-dashed' : ''
       } ${
         interactive
-          ? 'cursor-pointer hover:scale-105 active:scale-95 transition-transform'
-          : ''
-      } ${animated ? 'animate-[spring-pop_250ms_var(--ease-spring-pop)]' : ''} ${className}`}
+          ? 'cursor-pointer hover:scale-105 active:scale-95 transition-transform duration-150'
+          : draggable
+            ? 'cursor-grab active:cursor-grabbing'
+            : ''
+      } ${animated ? 'animate-[spring-pop_240ms_var(--ease-spring-pop)]' : ''} ${className}`}
       style={{
         background: backgroundGradient,
-        border: `2px solid ${borderColor}`,
+        border: isGhost
+          ? '2px dashed var(--color-slot-border)'
+          : `2px solid ${borderColor}`,
         boxShadow: isGhost
           ? 'none'
           : isRed
-            ? '0 3px 6px -1px rgba(220, 38, 38, 0.4), inset 0 2px 3px rgba(255, 255, 255, 0.4), inset 0 -2px 3px rgba(0, 0, 0, 0.4)'
-            : '0 3px 6px -1px rgba(15, 23, 42, 0.5), inset 0 2px 3px rgba(255, 255, 255, 0.3), inset 0 -2px 3px rgba(0, 0, 0, 0.6)',
+            ? '0 3px 8px -1px rgba(220, 38, 38, 0.34), inset 0 2px 3px rgba(255, 255, 255, 0.45), inset 0 -2px 4px rgba(0, 0, 0, 0.32)'
+            : '0 3px 8px -1px rgba(10, 19, 23, 0.36), inset 0 2px 3px rgba(255, 255, 255, 0.34), inset 0 -2px 4px rgba(0, 0, 0, 0.5)',
       }}
       tabIndex={interactive ? 0 : undefined}
       onKeyDown={(e) => {
@@ -83,10 +86,15 @@ export function TactileCounter({
         }
       }}
     >
-      {/* 3D Specular Highlight Sheen */}
+      {/* Crisp concentric transit-token ring */}
       <span
         aria-hidden="true"
-        className="absolute top-[18%] left-[22%] w-[28%] h-[20%] rounded-full bg-white/60 blur-[0.6px] pointer-events-none transform -rotate-12"
+        className="absolute inset-[16%] rounded-full border border-white/25 pointer-events-none"
+      />
+      {/* Subtle specular sheen */}
+      <span
+        aria-hidden="true"
+        className="absolute top-[16%] left-[21%] w-[28%] h-[18%] rounded-full bg-white/55 blur-[0.5px] pointer-events-none -rotate-12"
       />
     </div>
   );

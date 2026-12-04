@@ -51,41 +51,55 @@ export function InstallBanner(): React.JSX.Element | null {
   };
 
   return (
-    <aside
-      role="banner"
+    <section
       aria-label="PWA Installation Prompt"
       data-testid="pwa-install-banner"
-      className="w-full max-w-4xl mx-auto bg-gradient-to-r from-sky-500 to-indigo-600 text-white rounded-2xl p-3.5 shadow-md flex items-center justify-between gap-3 animate-fade-in"
+      className="w-full bg-[var(--color-background-inverted)] text-[var(--color-text-on-inverted)] rounded-[16px] px-4 py-2.5 shadow-med flex items-center justify-between gap-3 animate-fade-in"
+      style={
+        {
+          '--focus-outline-color': 'var(--color-text-on-inverted)',
+        } as React.CSSProperties
+      }
     >
-      <div className="flex items-center gap-3">
-        <div className="w-10 h-10 rounded-xl bg-white/20 flex items-center justify-center flex-shrink-0">
-          <Download className="w-5 h-5 text-white" />
+      <div className="flex items-center gap-3 min-w-0">
+        <div
+          className="w-9 h-9 rounded-[10px] flex items-center justify-center shrink-0"
+          style={{
+            backgroundColor: 'var(--line-pictorial-solid)',
+            color: 'var(--color-on-solid)',
+          }}
+        >
+          <Download className="w-4 h-4" aria-hidden="true" />
         </div>
-        <div>
-          <h2 className="text-sm font-extrabold leading-tight">Install Kitten Math</h2>
-          <p className="text-xs text-sky-100">
+        <div className="min-w-0">
+          <h2 className="text-sm font-bold leading-tight truncate">Install Kitten Math</h2>
+          <p className="text-xs opacity-85 truncate">
             Play offline anytime with fast access from your home screen!
           </p>
         </div>
       </div>
 
-      <div className="flex items-center gap-2">
+      <div className="flex items-center gap-1.5 shrink-0">
         <button
           type="button"
           onClick={handleInstallClick}
-          className="px-3.5 py-1.5 bg-white text-indigo-700 hover:bg-sky-50 font-bold text-xs rounded-xl shadow-sm transition-transform active:scale-95 cursor-pointer"
+          className="min-h-[44px] px-4 py-2 rounded-full text-xs font-bold shadow-low transition-opacity duration-150 hover:opacity-90 active:scale-95 cursor-pointer"
+          style={{
+            backgroundColor: 'var(--line-pictorial-solid)',
+            color: 'var(--color-on-solid)',
+          }}
         >
-          Install App
+          Install app
         </button>
         <button
           type="button"
           onClick={handleDismiss}
           aria-label="Dismiss Install Banner"
-          className="p-1.5 rounded-lg text-white/80 hover:text-white hover:bg-white/10 transition-colors"
+          className="w-11 h-11 rounded-[10px] inline-flex items-center justify-center opacity-80 hover:opacity-100 transition-opacity"
         >
-          <X className="w-4 h-4" />
+          <X className="w-4 h-4" aria-hidden="true" />
         </button>
       </div>
-    </aside>
+    </section>
   );
 }

@@ -42,6 +42,28 @@ describe('Pictorial Presentation Components', () => {
 
       expect(screen.getByLabelText('Card cell 11: red')).toBeInTheDocument();
       expect(screen.getByLabelText('Card cell 1: black')).toBeInTheDocument();
+      expect(screen.getByText('20-frame')).not.toHaveAttribute('aria-hidden');
+    });
+
+    it('exposes the visible card header context to screen readers while keeping the dot decorative', () => {
+      const mockGrid: DomainTenFrameGrid = {
+        capacity: 10,
+        cells: Array(10).fill('empty'),
+        redCount: 0,
+        blackCount: 0,
+        totalCount: 0,
+      };
+
+      render(<KittenCard grid={mockGrid} />);
+
+      const card = screen.getByTestId('kitten-card');
+      const headerLabel = screen.getByText('Line P · Flash card');
+      expect(headerLabel.closest('[aria-hidden="true"]')).toBeNull();
+      expect(screen.getByText('Ten-frame').closest('[aria-hidden="true"]')).toBeNull();
+
+      const dot = headerLabel.querySelector('span[aria-hidden="true"]');
+      expect(dot).not.toBeNull();
+      expect(card).toContainElement(dot as HTMLElement);
     });
   });
 
@@ -50,10 +72,15 @@ describe('Pictorial Presentation Components', () => {
       const state = createInitialState({ mode: 'pictorial', stage: 1 });
       const mockDispatch = vi.fn();
 
-      render(<PictorialModeView state={state} dispatch={mockDispatch} />);
+      const { container } = render(<PictorialModeView state={state} dispatch={mockDispatch} />);
 
       expect(screen.getByTestId('pictorial-mode-view')).toBeInTheDocument();
       expect(screen.getByText(/How many counters does the kitten see\?/i)).toBeInTheDocument();
+
+      // Two-column layout uses lg breakpoint and reserves full mobile feedback height
+      expect(container.querySelector('.lg\\:flex-row')).not.toBeNull();
+      expect(container.querySelector('.md\\:flex-row')).toBeNull();
+      expect(container.querySelector('.min-h-\\[180px\\]')).not.toBeNull();
 
       // Find an option button and click it
       const optionButtons = screen.getAllByRole('button', { name: /Select \d+ counters/i });
