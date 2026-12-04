@@ -111,7 +111,7 @@ export function generateSubitizeProblem(
   const distractorCount = Math.max(1, optionCount - 1);
 
   const minOpt = layout === 'single' ? 1 : 10;
-  const maxOpt = layout === 'single' ? 10 : 20;
+  const maxOpt = range === 'perceptual' ? 5 : layout === 'single' ? 10 : 20;
 
   const choices = generateDistractors(
     count,

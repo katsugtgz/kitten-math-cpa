@@ -10,11 +10,11 @@ describe('App Integration', () => {
   it('renders application header, mode selector, and concrete mode by default', () => {
     render(<App />);
 
-    expect(screen.getByRole('application')).toBeInTheDocument();
+    expect(screen.getByRole('main')).toBeInTheDocument();
     expect(screen.getByText('Kitten Math')).toBeInTheDocument();
     expect(screen.getByRole('tab', { name: /concrete/i })).toBeInTheDocument();
     expect(screen.getByTestId('concrete-mode-view')).toBeInTheDocument();
-    expect(screen.getByText('📦 Paper Tray Manipulatives')).toBeInTheDocument();
+    expect(screen.getByText('Counter tray')).toBeInTheDocument();
   });
 
   it('allows placing and removing counters in Concrete mode', () => {

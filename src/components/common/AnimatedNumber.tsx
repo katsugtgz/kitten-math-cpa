@@ -15,7 +15,7 @@ export function AnimatedNumber({
   return (
     <TextMorph
       as={as}
-      className={`inline-block font-mono tabular-nums ${className}`}
+      className={`inline-block num-tabular ${className}`}
       numbers
     >
       {String(value)}

@@ -1,51 +1,83 @@
 import React, { useState } from 'react';
-import type { GameState, GameAction } from '../../state/types';
+import { AlertCircle, ArrowRight, CheckCircle2, Lightbulb, RotateCcw } from 'lucide-react';
+import type { GameState, GameAction, StageLevel } from '../../state/types';
 import type { SubitizeProblem } from '../../domain/types';
 import { KittenCard } from './KittenCard';
 import { soundService } from '../../services/sound-service';
-import { TypoText } from '../common/TypoText';
-import type { MascotCoat, MascotEmotion, MascotPawState } from '../common/KittenMascot';
+import { ModeStationHeader } from '../common/ModeStationHeader';
+import type { MascotEmotion, MascotPawState } from '../common/KittenMascot';
 
 export interface PictorialModeViewProps {
   readonly state: GameState;
   readonly dispatch: React.Dispatch<GameAction>;
 }
 
-function getOptionStyle(
+function getPictorialHint(stage: StageLevel): string {
+  if (stage === 1) {
+    return 'Hint: Count each counter in the top row — how many do you see?';
+  }
+  if (stage === 2) {
+    return 'Hint: Look at the full row of 5, then count on to find the total.';
+  }
+  return 'Hint: Think of making ten! Start with the full ten-frame, then count the extra ones.';
+}
+
+function getOptionAppearance(
   opt: number,
   selectedAnswer: number | null,
   targetCount: number,
   isAnswered: boolean,
   isCorrect: boolean
-): string {
+): { className: string; style?: React.CSSProperties } {
   if (!isAnswered) {
-    return 'bg-white text-slate-800 border-slate-300 hover:border-indigo-400 hover:bg-indigo-50';
+    return {
+      className:
+        'bg-[var(--color-background-surface)] text-[var(--color-text-primary)] border border-[var(--color-border-strong)] hover:border-[var(--line-pictorial-solid)] hover:bg-[var(--line-pictorial-subtle)] shadow-low',
+    };
   }
   if (isCorrect && opt === targetCount) {
-    return 'bg-emerald-500 text-white border-emerald-600 shadow-md ring-2 ring-emerald-300';
+    return {
+      className: 'border-2 shadow-med',
+      style: {
+        backgroundColor: 'var(--color-success-solid)',
+        borderColor: 'var(--color-success-solid)',
+        color: 'var(--color-on-solid)',
+      },
+    };
   }
   if (selectedAnswer === opt && !isCorrect) {
-    return 'bg-rose-500 text-white border-rose-600 shadow-md ring-2 ring-rose-300';
+    // Calm surface + crisp red outline (friendly, AAA contrast, non-alarmist)
+    return {
+      className: 'bg-[var(--color-background-surface)] border-2 shadow-low',
+      style: {
+        borderColor: 'var(--color-error-solid)',
+        color: 'var(--color-error-text)',
+      },
+    };
   }
   if (isCorrect) {
-    return 'bg-slate-100 text-slate-400 border-slate-200 opacity-60';
+    return {
+      className:
+        'bg-[var(--color-background-subtle)] text-[var(--color-text-secondary)] border border-[var(--color-border)]',
+    };
   }
-  return 'bg-white text-slate-800 border-slate-300 hover:border-indigo-400 hover:bg-indigo-50';
+  return {
+    className:
+      'bg-[var(--color-background-surface)] text-[var(--color-text-primary)] border border-[var(--color-border-strong)] hover:border-[var(--line-pictorial-solid)] hover:bg-[var(--line-pictorial-subtle)] shadow-low',
+  };
 }
 
 function getMascotProps(
   isAnswered: boolean,
-  isCorrect: boolean,
-  stage: number
-): { coat: MascotCoat; emotion: MascotEmotion; pawState: MascotPawState; speech: string } {
-  const coat: MascotCoat = stage === 1 ? 'calico' : stage === 2 ? 'tabby' : 'white';
+  isCorrect: boolean
+): { emotion: MascotEmotion; pawState: MascotPawState } {
   if (!isAnswered) {
-    return { coat, emotion: 'peeking', pawState: 'waving', speech: 'Can you tell how many?' };
+    return { emotion: 'peeking', pawState: 'waving' };
   }
   if (isCorrect) {
-    return { coat, emotion: 'cheering', pawState: 'both-raised', speech: 'Purr-fect! You got it!' };
+    return { emotion: 'cheering', pawState: 'both-raised' };
   }
-  return { coat, emotion: 'thinking', pawState: 'resting', speech: 'Nice try! Look closely at the rows!' };
+  return { emotion: 'thinking', pawState: 'resting' };
 }
 
 export function PictorialModeView({
@@ -60,7 +92,8 @@ export function PictorialModeView({
   const isCorrect = state.lastAnswerFeedback === 'correct';
   const isFeedbackVisible = isAnswered && !isRetrying;
 
-  const mascot = getMascotProps(isFeedbackVisible, isCorrect, state.stage);
+  const mascot = getMascotProps(isFeedbackVisible, isCorrect);
+  const stageHint = getPictorialHint(state.stage);
 
   const handleSelectOption = (option: number): void => {
     if (isCorrect) return;
@@ -94,109 +127,147 @@ export function PictorialModeView({
   return (
     <div
       data-testid="pictorial-mode-view"
-      className="flex flex-col items-center gap-6 w-full max-w-2xl mx-auto"
+      className="w-full astryx-card-elevated overflow-hidden"
     >
-      <div className="text-center">
-        <span className="text-xs uppercase tracking-wider font-extrabold text-blue-600 bg-blue-50 px-3 py-1 rounded-full border border-blue-200">
-          👀 Pictorial Mode: Flash Card Challenge
-        </span>
-        <h2 className="text-lg font-bold text-slate-800 mt-2">
-          <TypoText>How many counters does the kitten see?</TypoText>
-        </h2>
-        <p className="text-xs text-slate-500">
-          <TypoText>Recognize the patterns quickly without counting one by one!</TypoText>
-        </p>
-      </div>
+      <ModeStationHeader
+        mode="pictorial"
+        badgeText="Line P · Pictorial flash cards"
+        title="How many counters does the kitten see?"
+        subtitle="Spot the pattern quickly without counting one by one!"
+      />
 
-      {/* Ten-Frame Flash Card Matching asdasd.png */}
-      <div className="transform hover:scale-[1.02] transition-transform">
-        <KittenCard
-          grid={activeProblem?.grid ?? state.grid}
-          coat={mascot.coat}
-          emotion={mascot.emotion}
-          pawState={mascot.pawState}
-          speechBubble={mascot.speech}
-        />
-      </div>
-
-      {/* Dynamic Pedagogical Scaffolding Hint */}
-      {state.scaffoldActive && (
-        <div
-          role="status"
-          className="bg-amber-50 border border-amber-200 text-amber-800 p-3 rounded-2xl text-xs flex items-center gap-2 max-w-md w-full shadow-sm"
-        >
-          <span className="text-xl">💡</span>
-          <span>
-            <TypoText>Hint: Think of making ten! Look at the full row of 5 to count on.</TypoText>
-          </span>
-        </div>
-      )}
-
-      {/* Multiple-Choice Answer Buttons */}
-      {activeProblem && (
-        <div className="w-full max-w-md">
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-            {activeProblem.options.map((opt) => (
-              <button
-                key={`subitize-opt-${opt}`}
-                type="button"
-                aria-label={`Select ${opt} counters`}
-                disabled={isCorrect}
-                onClick={() => handleSelectOption(opt)}
-                className={`py-3.5 sm:py-4 rounded-2xl text-xl sm:text-2xl font-mono font-extrabold border-2 shadow-sm transition-colors active:scale-95 flex items-center justify-center ${getOptionStyle(
-                  opt,
-                  isRetrying ? null : selectedAnswer,
-                  activeProblem.targetCount,
-                  isFeedbackVisible,
-                  isCorrect
-                )}`}
-              >
-                {opt}
-              </button>
-            ))}
+      {/* Symmetrically Centered 2-Column Workspace (Zero CLS across Default, Correct & Wrong+Hint) */}
+      <div className="px-3.5 sm:px-6 py-3.5 sm:py-6">
+        <div className="flex flex-col md:flex-row items-center md:items-start justify-center gap-4 sm:gap-6 md:gap-10">
+          {/* Left: Kitten Flash Card (top-aligned cleanly with answer deck) */}
+          <div className="w-full md:w-[320px] flex justify-center shrink-0">
+            <KittenCard
+              grid={activeProblem?.grid ?? state.grid}
+              coat="calico"
+              emotion={mascot.emotion}
+              pawState={mascot.pawState}
+            />
           </div>
-        </div>
-      )}
 
-      {/* Post-Answer Feedback and Next Button */}
-      {isFeedbackVisible && (
-        <div className="flex flex-col items-center gap-3 animate-fade-in w-full max-w-md">
-          <div
-            role="status"
-            className={`text-sm font-bold px-4 py-2 rounded-xl flex items-center gap-2 ${
-              isCorrect
-                ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
-                : 'bg-rose-50 text-rose-700 border border-rose-200'
-            }`}
-          >
-            {isCorrect ? (
-              <span>✨ Excellent! Count is {activeProblem?.targetCount}!</span>
-            ) : (
-              <span>❌ Not quite! Look closely at the pattern.</span>
+          {/* Right: Top-Aligned Answer Deck with Single Unified Zero-CLS Feedback Slot */}
+          <div className="w-full max-w-[348px] md:w-[348px] flex flex-col gap-3 shrink-0">
+            <div className="flex items-center justify-between">
+              <span className="text-xs sm:text-sm font-bold text-[var(--color-text-primary)]">
+                Choose the count
+              </span>
+              <span className="text-xs font-semibold num-tabular text-[var(--color-text-secondary)]">
+                Stage {state.stage}
+              </span>
+            </div>
+
+            {activeProblem && (
+              <div className="grid grid-cols-2 gap-2.5 sm:gap-3">
+                {activeProblem.options.map((opt) => {
+                  const appearance = getOptionAppearance(
+                    opt,
+                    isRetrying ? null : selectedAnswer,
+                    activeProblem.targetCount,
+                    isFeedbackVisible,
+                    isCorrect
+                  );
+                  return (
+                    <button
+                      key={`subitize-opt-${opt}`}
+                      type="button"
+                      aria-label={`Select ${opt} counters`}
+                      disabled={isCorrect}
+                      onClick={() => handleSelectOption(opt)}
+                      className={`min-h-[60px] sm:min-h-[76px] rounded-[10px] text-2xl sm:text-3xl num-tabular font-extrabold transition-[color,background-color,border-color,transform] duration-150 active:scale-[0.97] flex items-center justify-center ${appearance.className}`}
+                      style={appearance.style}
+                    >
+                      {opt}
+                    </button>
+                  );
+                })}
+              </div>
             )}
-          </div>
 
-          <div className="flex items-center gap-3">
-            {isCorrect ? (
-              <button
-                type="button"
-                onClick={handleNextProblem}
-                className="px-6 py-2.5 bg-indigo-600 hover:bg-indigo-700 active:scale-95 text-white font-bold text-sm rounded-xl shadow-md transition-colors"
-              >
-                Next Flash Card →
-              </button>
-            ) : (
-              <button
-                type="button"
-                onClick={handleRetry}
-                className="px-5 py-2.5 bg-amber-500 hover:bg-amber-600 active:scale-95 text-white font-bold text-sm rounded-xl shadow-md transition-colors"
-              >
-                Try Again 🔄
-              </button>
-            )}
+            {/* Reserved Fixed-Height Feedback & CTA Container (Zero CLS across 03, 07b, 07d) */}
+            <div className="min-h-[40px] sm:min-h-[144px] flex flex-col justify-start gap-2.5">
+              {isFeedbackVisible ? (
+                <div className="flex flex-col gap-2.5 animate-fade-in">
+                  {isCorrect ? (
+                    <>
+                      <div
+                        role="status"
+                        className="text-xs sm:text-sm font-bold px-3.5 py-2.5 rounded-[10px] flex items-center gap-2 border"
+                        style={{
+                          backgroundColor: 'var(--color-success-subtle)',
+                          borderColor: 'var(--color-success-border)',
+                          color: 'var(--color-success-text)',
+                        }}
+                      >
+                        <CheckCircle2 className="w-4 h-4 shrink-0" aria-hidden="true" />
+                        <span>Excellent! Count is {activeProblem?.targetCount}!</span>
+                      </div>
+
+                      <button
+                        type="button"
+                        data-testid="next-problem-btn"
+                        onClick={handleNextProblem}
+                        className="w-full min-h-[46px] py-2.5 px-5 rounded-full font-bold text-sm shadow-med inline-flex items-center justify-center gap-2 transition-opacity duration-150 hover:opacity-90 active:scale-[0.98]"
+                        style={{
+                          backgroundColor: 'var(--line-pictorial-solid)',
+                          color: 'var(--color-on-solid)',
+                        }}
+                      >
+                        <span>Next flash card</span>
+                        <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                      </button>
+                    </>
+                  ) : (
+                    <>
+                      {/* Single Unified Cause-First Error + Stage-Aware Hint Card */}
+                      <div
+                        role="status"
+                        className="px-3 py-2 rounded-[10px] flex flex-col gap-1 border"
+                        style={{
+                          backgroundColor: 'var(--color-error-subtle)',
+                          borderColor: 'var(--color-error-border)',
+                          color: 'var(--color-error-text)',
+                        }}
+                      >
+                        <div className="text-xs sm:text-sm font-bold flex items-center gap-2">
+                          <AlertCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
+                          <span>Not quite! Look closely at the pattern.</span>
+                        </div>
+                        {state.scaffoldActive && (
+                          <div className="text-xs font-semibold flex items-start gap-1.5 pt-1 border-t border-[var(--color-error-border)]">
+                            <Lightbulb className="w-3.5 h-3.5 shrink-0 mt-0.5" aria-hidden="true" />
+                            <span>{stageHint}</span>
+                          </div>
+                        )}
+                      </div>
+
+                      <button
+                        type="button"
+                        onClick={handleRetry}
+                        className="w-full min-h-[46px] py-2.5 px-5 rounded-full font-bold text-sm shadow-low inline-flex items-center justify-center gap-2 transition-opacity duration-150 hover:opacity-90 active:scale-[0.98]"
+                        style={{
+                          backgroundColor: 'var(--line-pictorial-solid)',
+                          color: 'var(--color-on-solid)',
+                        }}
+                      >
+                        <RotateCcw className="w-4 h-4" aria-hidden="true" />
+                        <span>Try again</span>
+                      </button>
+                    </>
+                  )}
+                </div>
+              ) : (
+                <p className="text-xs text-[var(--color-text-secondary)] font-medium pt-1">
+                  Tap the number that matches the counters on the card.
+                </p>
+              )}
+            </div>
           </div>
         </div>
-      )}
+      </div>
     </div>
   );
 }

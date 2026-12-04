@@ -22,8 +22,8 @@ describe('Concrete Manipulative Components', () => {
         />
       );
 
-      expect(screen.getByText('📦 Paper Tray Manipulatives')).toBeInTheDocument();
-      expect(screen.getByText('1-10 Number Track')).toBeInTheDocument();
+      expect(screen.getByText('Counter tray')).toBeInTheDocument();
+      expect(screen.getByText('1–10 number track')).toBeInTheDocument();
 
       // Number 4 should be marked as filled
       expect(screen.getByText('4')).toBeInTheDocument();
@@ -45,7 +45,7 @@ describe('Concrete Manipulative Components', () => {
         />
       );
 
-      expect(screen.getByText('1-20 Number Track')).toBeInTheDocument();
+      expect(screen.getByText('1–20 number track')).toBeInTheDocument();
       expect(screen.getAllByText('20').length).toBeGreaterThan(0);
     });
   });
@@ -81,8 +81,8 @@ describe('Concrete Manipulative Components', () => {
       };
 
       render(<TenFrameGrid grid={mockGrid} />);
-      expect(screen.getByText('Frame 1 (1-10)')).toBeInTheDocument();
-      expect(screen.getByText('Frame 2 (11-20)')).toBeInTheDocument();
+      expect(screen.getByText('Frame 1 (1–10)')).toBeInTheDocument();
+      expect(screen.getByText('Frame 2 (11–20)')).toBeInTheDocument();
       expect(screen.getByLabelText('Slot 20: empty')).toBeInTheDocument();
     });
   });

@@ -15,7 +15,7 @@ test.describe('End-to-End CPA Learning Journey', () => {
     // 2. Concrete Mode Manipulatives
     await expect(page.getByTestId('concrete-mode-view')).toBeVisible();
     await page.getByRole('button', { name: 'Fill 5' }).click();
-    await expect(page.getByText('5 counters placed so far!')).toBeVisible();
+    await expect(page.getByText('Nice! That fills one row of 5!')).toBeVisible();
 
     // 3. Switch to Pictorial Mode
     await page.getByRole('tab', { name: /Pictorial/i }).click();
@@ -71,11 +71,11 @@ test.describe('End-to-End CPA Learning Journey', () => {
     await page.getByRole('button', { name: 'Submit Answer' }).click();
 
     // Success feedback
-    await expect(page.getByText('Bravo! Correct equation!')).toBeVisible();
+    await expect(page.getByText('Bravo! Number bond complete!')).toBeVisible();
 
     // 5. Verify footer
     await expect(
-      page.getByText(/Singapore Concrete-Pictorial-Abstract \(CPA\) Early Mathematics PWA/i)
+      page.getByText(/Singapore Concrete–Pictorial–Abstract \(CPA\) Early Mathematics/i)
     ).toBeVisible();
   });
 });

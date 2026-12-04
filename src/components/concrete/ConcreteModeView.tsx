@@ -1,11 +1,14 @@
-import React, { useState, useRef } from 'react';
+import React from 'react';
 import type { GameState, GameAction, CounterColor } from '../../state/types';
-import { KittenMascot } from '../common/KittenMascot';
+import { KittenMascot, type MascotEmotion, type MascotPawState } from '../common/KittenMascot';
+import { ModeStationHeader } from '../common/ModeStationHeader';
 import { TenFrameGrid } from './TenFrameGrid';
 import { PaperTray } from './PaperTray';
-import { AnimatedNumber } from '../common/AnimatedNumber';
+import { CounterTallyBar } from './CounterTallyBar';
+import { MobileChipBar } from './MobileChipBar';
 import { TactileCounter } from '../common/TactileCounter';
 import { soundService } from '../../services/sound-service';
+import { useTouchCounterDrag } from './useTouchCounterDrag';
 
 export interface ConcreteModeViewProps {
   readonly state: GameState;
@@ -14,22 +17,58 @@ export interface ConcreteModeViewProps {
   readonly onSelectColor: (c: CounterColor) => void;
 }
 
+function getConcreteMascotState(
+  totalCount: number,
+  capacity: number
+): { emotion: MascotEmotion; pawState: MascotPawState; speech: string } {
+  if (totalCount === 0) {
+    return {
+      emotion: 'thinking',
+      pawState: 'resting',
+      speech: 'Tap a slot to place a counter!',
+    };
+  }
+  if (totalCount >= capacity) {
+    return {
+      emotion: 'cheering',
+      pawState: 'both-raised',
+      speech: 'Ten-frame is full! Awesome!',
+    };
+  }
+  return {
+    emotion: 'peeking',
+    pawState: 'waving',
+    speech:
+      totalCount === 5
+        ? 'Nice! That fills one row of 5!'
+        : 'Great pattern! Tap or drag chips.',
+  };
+}
+
+function fillEmptySlots(
+  cells: readonly ('empty' | CounterColor)[],
+  limit: number,
+  color: CounterColor,
+  dispatch: React.Dispatch<GameAction>
+): void {
+  let added = false;
+  for (let i = 0; i < limit; i++) {
+    if (cells[i] === 'empty') {
+      added = true;
+      dispatch({ type: 'PLACE_COUNTER', slotIndex: i, color });
+    }
+  }
+  if (added) {
+    soundService.playCounterPlace(color === 'red');
+  }
+}
+
 export function ConcreteModeView({
   state,
   dispatch,
   selectedColor,
   onSelectColor,
 }: ConcreteModeViewProps): React.JSX.Element {
-  const [touchDrag, setTouchDrag] = useState<{
-    color: CounterColor;
-    x: number;
-    y: number;
-    sourceIndex?: number;
-  } | null>(null);
-  const [touchHoverSlot, setTouchHoverSlot] = useState<number | null>(null);
-  const touchStartPos = useRef<{ x: number; y: number } | null>(null);
-  const isTouchDragging = useRef<boolean>(false);
-
   const handleSlotClick = (index: number): void => {
     const isOccupied = state.grid.cells[index] !== 'empty';
     if (isOccupied) {
@@ -53,76 +92,18 @@ export function ConcreteModeView({
     dispatch({ type: 'MOVE_COUNTER', fromIndex, toIndex });
   };
 
-  const handleTouchStart = (
-    e: React.TouchEvent,
-    _color: CounterColor,
-    _sourceIndex?: number
-  ): void => {
-    const touch = e.touches[0];
-    touchStartPos.current = { x: touch.clientX, y: touch.clientY };
-    isTouchDragging.current = false;
-  };
-
-  const handleTouchMove = (
-    e: React.TouchEvent,
-    color: CounterColor,
-    sourceIndex?: number
-  ): void => {
-    if (!touchStartPos.current) return;
-    const touch = e.touches[0];
-    const dx = touch.clientX - touchStartPos.current.x;
-    const dy = touch.clientY - touchStartPos.current.y;
-
-    if (!isTouchDragging.current && (Math.abs(dx) > 8 || Math.abs(dy) > 8)) {
-      isTouchDragging.current = true;
-    }
-
-    if (isTouchDragging.current) {
-      setTouchDrag({
-        color,
-        x: touch.clientX,
-        y: touch.clientY,
-        sourceIndex,
-      });
-
-      const elem = document.elementFromPoint(touch.clientX, touch.clientY);
-      const slotBtn = elem?.closest('[data-slot-index]');
-      if (slotBtn) {
-        const slotIdx = Number(slotBtn.getAttribute('data-slot-index'));
-        setTouchHoverSlot(slotIdx);
-      } else {
-        setTouchHoverSlot(null);
-      }
-    }
-  };
-
-  const handleTouchEnd = (
-    e: React.TouchEvent,
-    color: CounterColor,
-    sourceIndex?: number
-  ): void => {
-    if (isTouchDragging.current) {
-      const touch = e.changedTouches[0];
-      const elem = document.elementFromPoint(touch.clientX, touch.clientY);
-      const slotBtn = elem?.closest('[data-slot-index]');
-
-      if (slotBtn) {
-        const targetSlot = Number(slotBtn.getAttribute('data-slot-index'));
-        if (sourceIndex !== undefined && sourceIndex !== targetSlot) {
-          handleMoveCounter(sourceIndex, targetSlot);
-        } else {
-          handleDropCounter(targetSlot, color);
-        }
-      } else if (elem?.closest('[data-paper-tray]') && sourceIndex !== undefined) {
-        handleSlotClick(sourceIndex);
-      }
-    }
-
-    setTouchDrag(null);
-    setTouchHoverSlot(null);
-    isTouchDragging.current = false;
-    touchStartPos.current = null;
-  };
+  const {
+    touchDrag,
+    touchHoverSlot,
+    handleTouchStart,
+    handleTouchMove,
+    handleTouchEnd,
+    handleTouchCancel,
+  } = useTouchCounterDrag({
+    onDropCounter: handleDropCounter,
+    onMoveCounter: handleMoveCounter,
+    onRemoveFromTrayDrop: handleSlotClick,
+  });
 
   const handleClear = (): void => {
     soundService.playCounterRemove();
@@ -138,144 +119,149 @@ export function ConcreteModeView({
   };
 
   const handleFillFive = (): void => {
-    soundService.playCounterPlace(selectedColor === 'red');
-    for (let i = 0; i < 5; i++) {
-      if (state.grid.cells[i] === 'empty') {
-        dispatch({ type: 'PLACE_COUNTER', slotIndex: i, color: selectedColor });
-      }
-    }
+    fillEmptySlots(state.grid.cells, 5, selectedColor, dispatch);
   };
 
   const handleFillTen = (): void => {
-    soundService.playCounterPlace(selectedColor === 'red');
-    for (let i = 0; i < 10; i++) {
-      if (state.grid.cells[i] === 'empty') {
-        dispatch({ type: 'PLACE_COUNTER', slotIndex: i, color: selectedColor });
-      }
-    }
+    fillEmptySlots(state.grid.cells, 10, selectedColor, dispatch);
   };
 
-  const mascotEmotion =
-    state.grid.totalCount >= state.grid.capacity
-      ? 'cheering'
-      : state.grid.totalCount > 0
-        ? 'peeking'
-        : 'thinking';
-
-  const mascotPawState =
-    state.grid.totalCount >= state.grid.capacity
-      ? 'both-raised'
-      : state.grid.totalCount > 0
-        ? 'waving'
-        : 'resting';
-
-  const speechMessage =
-    state.grid.totalCount === 0
-      ? 'Place counters in the ten-frame!'
-      : state.grid.totalCount >= state.grid.capacity
-        ? 'Ten-frame is completely full! Awesome!'
-        : `${state.grid.totalCount} counters placed so far!`;
+  const mascot = getConcreteMascotState(state.grid.totalCount, state.grid.capacity);
+  const remainingToFull = state.grid.capacity - state.grid.totalCount;
 
   return (
     <div
       data-testid="concrete-mode-view"
-      className="flex flex-col items-center gap-6 w-full max-w-4xl mx-auto"
+      className="w-full grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5 items-stretch"
     >
-      {/* Top Banner with Kitten Mascot Peeking */}
-      <div className="flex flex-col items-center">
-        <KittenMascot
-          emotion={mascotEmotion}
-          pawState={mascotPawState}
-          coat="calico"
-          size="md"
-          speechBubble={speechMessage}
-          interactive
-          onMascotClick={() => soundService.playButtonClick()}
+      {/* Left Column: Ten-Frame Transit Platform Card */}
+      <section
+        aria-label="Concrete Ten-Frame Station"
+        className="lg:col-span-7 astryx-card-elevated overflow-hidden flex flex-col justify-between"
+      >
+        <ModeStationHeader
+          mode="concrete"
+          badgeText="Line C · Concrete station"
+          title="Build with ten-frames"
+          rightSlot={
+            <CounterTallyBar
+              redCount={state.grid.redCount}
+              blackCount={state.grid.blackCount}
+              totalCount={state.grid.totalCount}
+              capacity={state.grid.capacity}
+            />
+          }
+        />
+
+        {/* Tightly Coupled Mascot Companion + Mobile Chip Bar + Ten-Frame Grid */}
+        <div className="flex-1 px-4 sm:px-6 py-4 flex flex-col items-center justify-center gap-3.5">
+          <div className="w-full flex flex-col gap-2.5">
+            <div className="flex items-center justify-center gap-3.5">
+              <KittenMascot
+                emotion={mascot.emotion}
+                pawState={mascot.pawState}
+                coat="calico"
+                size="sm"
+                interactive
+                onMascotClick={() => soundService.playButtonClick()}
+              />
+              <div
+                role="status"
+                className="relative px-3.5 py-2 rounded-2xl bg-[var(--color-background-subtle)] border border-[var(--color-border)] text-xs sm:text-sm font-semibold text-[var(--color-text-primary)] leading-snug"
+              >
+                <span
+                  aria-hidden="true"
+                  className="absolute -left-[5px] top-1/2 -translate-y-1/2 w-2.5 h-2.5 rotate-45 bg-[var(--color-background-subtle)] border-l border-b border-[var(--color-border)]"
+                />
+                <span className="relative z-10">{mascot.speech}</span>
+              </div>
+            </div>
+
+            {/* Mobile Quick Chip Switcher (keeps Red/Black selector immediately above Ten-Frame) */}
+            <MobileChipBar
+              selectedColor={selectedColor}
+              onSelectColor={onSelectColor}
+              onClear={handleClear}
+            />
+          </div>
+
+          <TenFrameGrid
+            grid={state.grid}
+            selectedColor={selectedColor}
+            onSlotClick={handleSlotClick}
+            onDropCounter={handleDropCounter}
+            onMoveCounter={handleMoveCounter}
+            externalDragOverIndex={touchHoverSlot}
+            onTouchStartCounter={handleTouchStart}
+            onTouchMoveCounter={handleTouchMove}
+            onTouchEndCounter={handleTouchEnd}
+            onTouchCancelCounter={handleTouchCancel}
+          />
+        </div>
+
+        {/* Live Singapore CPA Decomposition Footer Strip */}
+        <div className="px-4 sm:px-6 py-3 bg-[var(--color-background-subtle)] border-t border-[var(--color-border)] flex flex-wrap items-center justify-between gap-2 text-xs font-semibold text-[var(--color-text-secondary)]">
+          <div className="inline-flex items-center gap-1.5 num-tabular">
+            <span className="text-[var(--color-error-text)] font-bold">
+              {state.grid.redCount} red
+            </span>
+            <span>+</span>
+            <span className="text-[var(--color-text-primary)] font-bold">
+              {state.grid.blackCount} black
+            </span>
+            <span>=</span>
+            <span
+              className="font-extrabold px-2 py-0.5 rounded-full"
+              style={{
+                backgroundColor: 'var(--line-concrete-subtle)',
+                color: 'var(--line-concrete-text)',
+              }}
+            >
+              {state.grid.totalCount}
+            </span>
+          </div>
+          <span className="num-tabular text-[var(--color-text-secondary)]">
+            {remainingToFull === 0
+              ? `Full ${state.grid.capacity}-frame reached!`
+              : `${remainingToFull} more to make ${state.grid.capacity}`}
+          </span>
+        </div>
+      </section>
+
+      {/* Right Column: Equal-Height Counter Tray & Number Track */}
+      <div className="lg:col-span-5 w-full flex flex-col">
+        <PaperTray
+          selectedColor={selectedColor}
+          onSelectColor={onSelectColor}
+          currentCount={state.grid.totalCount}
+          capacity={state.grid.capacity}
+          onAddCounter={(color) => {
+            const firstEmpty = state.grid.cells.findIndex((c) => c === 'empty');
+            if (firstEmpty !== -1) {
+              soundService.playCounterPlace(color === 'red');
+              dispatch({ type: 'PLACE_COUNTER', slotIndex: firstEmpty, color });
+            }
+          }}
+          onRemoveCounter={(slotIndex) => {
+            soundService.playCounterRemove();
+            dispatch({ type: 'REMOVE_COUNTER', slotIndex });
+          }}
+          onClearFrame={handleClear}
+          onFillFive={handleFillFive}
+          onFillTen={handleFillTen}
+          onToggleCapacity={handleToggleCapacity}
+          onTouchStartCounter={handleTouchStart}
+          onTouchMoveCounter={handleTouchMove}
+          onTouchEndCounter={handleTouchEnd}
+          onTouchCancelCounter={handleTouchCancel}
         />
       </div>
-
-      {/* Real-time Counter Tally Bar */}
-      <div className="w-full max-w-2xl bg-white border border-slate-200 rounded-2xl p-3 shadow-sm flex items-center justify-around">
-        <div className="flex items-center gap-2">
-          <span className="w-4 h-4 rounded-full bg-rose-500 shadow-sm" />
-          <span className="text-xs font-bold text-slate-600">
-            Red:{' '}
-            <strong className="text-rose-600 font-mono text-sm">
-              <AnimatedNumber value={state.grid.redCount} />
-            </strong>
-          </span>
-        </div>
-
-        <div className="h-4 w-[1px] bg-slate-200" />
-
-        <div className="flex items-center gap-2">
-          <span className="w-4 h-4 rounded-full bg-slate-800 shadow-sm" />
-          <span className="text-xs font-bold text-slate-600">
-            Black:{' '}
-            <strong className="text-slate-800 font-mono text-sm">
-              <AnimatedNumber value={state.grid.blackCount} />
-            </strong>
-          </span>
-        </div>
-
-        <div className="h-4 w-[1px] bg-slate-200" />
-
-        <div className="flex items-center gap-2">
-          <span className="text-xs font-bold text-slate-600">
-            Total:{' '}
-            <strong className="text-indigo-600 font-mono text-base">
-              <AnimatedNumber value={state.grid.totalCount} />
-            </strong>{' '}
-            / {state.grid.capacity}
-          </span>
-        </div>
-      </div>
-
-      {/* Main Manipulative Ten-Frame Grid */}
-      <TenFrameGrid
-        grid={state.grid}
-        selectedColor={selectedColor}
-        onSlotClick={handleSlotClick}
-        onDropCounter={handleDropCounter}
-        onMoveCounter={handleMoveCounter}
-        externalDragOverIndex={touchHoverSlot}
-        onTouchStartCounter={handleTouchStart}
-        onTouchMoveCounter={handleTouchMove}
-        onTouchEndCounter={handleTouchEnd}
-      />
-
-      {/* Origami Paper Tray with Loose Counters & Number Track Strip */}
-      <PaperTray
-        selectedColor={selectedColor}
-        onSelectColor={onSelectColor}
-        currentCount={state.grid.totalCount}
-        capacity={state.grid.capacity}
-        onAddCounter={(color) => {
-          // Find first empty slot and place counter
-          const firstEmpty = state.grid.cells.findIndex((c) => c === 'empty');
-          if (firstEmpty !== -1) {
-            soundService.playCounterPlace(color === 'red');
-            dispatch({ type: 'PLACE_COUNTER', slotIndex: firstEmpty, color });
-          }
-        }}
-        onRemoveCounter={(slotIndex) => {
-          soundService.playCounterRemove();
-          dispatch({ type: 'REMOVE_COUNTER', slotIndex });
-        }}
-        onClearFrame={handleClear}
-        onFillFive={handleFillFive}
-        onFillTen={handleFillTen}
-        onToggleCapacity={handleToggleCapacity}
-        onTouchStartCounter={handleTouchStart}
-        onTouchMoveCounter={handleTouchMove}
-        onTouchEndCounter={handleTouchEnd}
-      />
 
       {/* Touch Drag Floating Counter Preview */}
       {touchDrag && (
         <div
           data-testid="floating-touch-chip"
-          className="fixed pointer-events-none transform -translate-x-1/2 -translate-y-1/2 z-50 transition-none scale-110 shadow-2xl"
+          className="fixed pointer-events-none -translate-x-1/2 -translate-y-1/2 z-50 scale-110 drop-shadow-xl"
           style={{
             left: `${touchDrag.x}px`,
             top: `${touchDrag.y}px`,

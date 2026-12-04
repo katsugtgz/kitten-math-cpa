@@ -11,7 +11,7 @@ test.describe('Pictorial Mode: Visual Subitizing & Kitten Flash Cards', () => {
     const pictorialView = page.getByTestId('pictorial-mode-view');
     await expect(pictorialView).toBeVisible();
 
-    await expect(page.getByText('Pictorial Mode: Flash Card Challenge')).toBeVisible();
+    await expect(page.getByText('Line P · Pictorial flash cards')).toBeVisible();
     await expect(page.getByText('How many counters does the kitten see?')).toBeVisible();
 
     // Kitten card is rendered

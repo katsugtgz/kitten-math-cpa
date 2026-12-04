@@ -28,90 +28,142 @@ export function NumberBondTree({
     return currentInput !== '' ? currentInput : '?';
   };
 
-  const getBorderColor = (isMissing: boolean): string => {
-    if (!isMissing) return 'border-slate-700 bg-white text-slate-800';
-    if (isCorrect === true) return 'border-emerald-500 bg-emerald-50 text-emerald-700 ring-4 ring-emerald-300';
-    if (isCorrect === false) return 'border-rose-500 bg-rose-50 text-rose-700 ring-4 ring-rose-300';
-    return 'border-purple-600 bg-purple-50 text-purple-700 ring-4 ring-purple-200 animate-pulse';
+  const getNodeStyle = (
+    isMissing: boolean,
+    isWhole: boolean
+  ): { className: string; style?: React.CSSProperties } => {
+    if (!isMissing) {
+      return {
+        className:
+          'bg-[var(--color-background-surface)] text-[var(--color-text-primary)] shadow-low',
+        style: {
+          borderColor: isWhole ? 'var(--line-abstract-solid)' : 'var(--color-border-strong)',
+        },
+      };
+    }
+    if (isCorrect === true) {
+      return {
+        className: 'shadow-med',
+        style: {
+          backgroundColor: 'var(--color-success-subtle)',
+          borderColor: 'var(--color-success-solid)',
+          color: 'var(--color-success-text)',
+          boxShadow: '0 0 0 4px var(--color-success-border)',
+        },
+      };
+    }
+    if (isCorrect === false) {
+      return {
+        className: 'shadow-med',
+        style: {
+          backgroundColor: 'var(--color-error-subtle)',
+          borderColor: 'var(--color-error-solid)',
+          color: 'var(--color-error-text)',
+          boxShadow: '0 0 0 4px var(--color-error-border)',
+        },
+      };
+    }
+    return {
+      className: 'animate-station-pulse shadow-med',
+      style: {
+        backgroundColor: 'var(--line-abstract-subtle)',
+        borderColor: 'var(--line-abstract-solid)',
+        color: 'var(--line-abstract-text)',
+      },
+    };
   };
+
+  const wholeStyle = getNodeStyle(isWholeMissing, true);
+  const partAStyle = getNodeStyle(isPartAMissing, false);
+  const partBStyle = getNodeStyle(isPartBMissing, false);
 
   return (
     <div
       role="region"
       aria-label="Singapore Number Bond Tree"
       data-testid="number-bond-tree"
-      className={`relative flex flex-col items-center select-none w-full max-w-sm mx-auto p-4 ${className}`}
+      className={`astryx-well relative flex flex-col items-center justify-center select-none w-full max-w-[340px] md:h-[314px] mx-auto py-2 sm:py-5 px-3 sm:px-4 ${className}`}
     >
-      {/* Whole Node at Top */}
+      {/* Whole Hub Station */}
       <div className="flex flex-col items-center z-10">
-        <span className="text-xs font-extrabold uppercase tracking-wider text-purple-700 mb-1">
+        <span
+          className="text-xs font-bold px-2.5 py-0.5 rounded-full border mb-1 sm:mb-2"
+          style={{
+            backgroundColor: 'var(--line-abstract-subtle)',
+            borderColor: 'var(--line-abstract-border)',
+            color: 'var(--line-abstract-text)',
+          }}
+        >
           Whole
         </span>
         <div
+          role={isWholeMissing ? 'status' : 'group'}
+          aria-live={isWholeMissing ? 'polite' : undefined}
           aria-label={`Whole circle: ${getNodeContent(isWholeMissing, whole)}`}
-          className={`w-20 h-20 sm:w-22 sm:h-22 rounded-full border-4 flex items-center justify-center font-mono font-black text-2xl sm:text-3xl shadow-lg transition-colors ${getBorderColor(
-            isWholeMissing
-          )}`}
+          className={`w-[64px] h-[64px] sm:w-[84px] sm:h-[84px] rounded-full border-[3px] flex items-center justify-center num-tabular font-extrabold text-2xl sm:text-3xl transition-[color,background-color,border-color,box-shadow] duration-150 ${wholeStyle.className}`}
+          style={wholeStyle.style}
         >
           {getNodeContent(isWholeMissing, whole)}
         </div>
       </div>
 
-      {/* Connecting SVG Branches */}
+      {/* Vignelli Octilinear 45-degree/90-degree Unified Line-A Transit Rails (exact 1/6 & 5/6 lock on all widths) */}
       <svg
-        className="w-64 h-16 pointer-events-none -my-1 z-0 overflow-visible"
-        viewBox="0 0 256 64"
+        className="w-[228px] sm:w-[264px] h-[30px] sm:h-[48px] pointer-events-none z-0 overflow-visible"
+        viewBox="0 0 264 48"
+        preserveAspectRatio="none"
         aria-hidden="true"
       >
         <path
-          d="M 128 0 C 128 32, 54 32, 54 64"
+          d="M 132 0 L 132 16 L 62 16 L 44 34 L 44 48"
           fill="none"
-          stroke="#94a3b8"
-          strokeWidth="4"
+          stroke="var(--line-abstract-solid)"
+          strokeWidth="3.5"
           strokeLinecap="round"
+          strokeLinejoin="round"
+          vectorEffect="non-scaling-stroke"
         />
         <path
-          d="M 128 0 C 128 32, 202 32, 202 64"
+          d="M 132 0 L 132 16 L 202 16 L 220 34 L 220 48"
           fill="none"
-          stroke="#94a3b8"
-          strokeWidth="4"
+          stroke="var(--line-abstract-solid)"
+          strokeWidth="3.5"
           strokeLinecap="round"
+          strokeLinejoin="round"
+          vectorEffect="non-scaling-stroke"
         />
       </svg>
 
-      {/* Part Nodes at Bottom */}
-      <div className="flex items-center justify-between w-full max-w-[280px] z-10">
-        {/* Part A (Left) */}
-        <div className="flex flex-col items-center">
-          <span className="text-xs font-extrabold uppercase tracking-wider text-emerald-700 mb-1">
-            Part A
-          </span>
+      {/* Part A & Part B Stations (Pure Singapore Number-Bond Notation) */}
+      <div className="flex items-start justify-between w-[228px] sm:w-[264px] z-10">
+        <div className="w-[76px] sm:w-[88px] flex flex-col items-center gap-1 sm:gap-2">
           <div
+            role={isPartAMissing ? 'status' : 'group'}
+            aria-live={isPartAMissing ? 'polite' : undefined}
             aria-label={`Part A circle: ${getNodeContent(isPartAMissing, partA)}`}
-            className={`w-18 h-18 sm:w-20 sm:h-20 rounded-full border-4 flex items-center justify-center font-mono font-black text-2xl shadow-lg transition-colors ${getBorderColor(
-              isPartAMissing
-            )}`}
+            className={`w-[58px] h-[58px] sm:w-[76px] sm:h-[76px] rounded-full border-[2.5px] flex items-center justify-center num-tabular font-extrabold text-xl sm:text-2xl transition-[color,background-color,border-color,box-shadow] duration-150 ${partAStyle.className}`}
+            style={partAStyle.style}
           >
             {getNodeContent(isPartAMissing, partA)}
           </div>
+          <span className="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-[var(--color-background-surface)] border border-[var(--color-border)] text-[var(--color-text-secondary)]">
+            Part A
+          </span>
         </div>
 
-        {/* Plus Symbol in Center */}
-        <div className="text-2xl font-black text-slate-400 font-mono select-none">+</div>
-
-        {/* Part B (Right) */}
-        <div className="flex flex-col items-center">
-          <span className="text-xs font-extrabold uppercase tracking-wider text-amber-700 mb-1">
-            Part B
-          </span>
+        <div className="w-[76px] sm:w-[88px] flex flex-col items-center gap-1 sm:gap-2">
           <div
+            role={isPartBMissing ? 'status' : 'group'}
+            aria-live={isPartBMissing ? 'polite' : undefined}
             aria-label={`Part B circle: ${getNodeContent(isPartBMissing, partB)}`}
-            className={`w-18 h-18 sm:w-20 sm:h-20 rounded-full border-4 flex items-center justify-center font-mono font-black text-2xl shadow-lg transition-colors ${getBorderColor(
-              isPartBMissing
-            )}`}
+            className={`w-[58px] h-[58px] sm:w-[76px] sm:h-[76px] rounded-full border-[2.5px] flex items-center justify-center num-tabular font-extrabold text-xl sm:text-2xl transition-[color,background-color,border-color,box-shadow] duration-150 ${partBStyle.className}`}
+            style={partBStyle.style}
           >
             {getNodeContent(isPartBMissing, partB)}
           </div>
+          <span className="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-[var(--color-background-surface)] border border-[var(--color-border)] text-[var(--color-text-secondary)]">
+            Part B
+          </span>
         </div>
       </div>
     </div>

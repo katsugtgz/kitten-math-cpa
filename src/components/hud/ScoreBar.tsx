@@ -1,56 +1,109 @@
 import React from 'react';
+import type { GameMode } from '../../state/types';
 import { AnimatedNumber } from '../common/AnimatedNumber';
+import { TRANSIT_LINE_BY_MODE } from '../common/transit-theme';
 
 export interface ScoreBarProps {
   readonly score: number;
   readonly streak: number;
   readonly bestStreak: number;
+  readonly mode?: GameMode;
+  readonly isCelebrating?: boolean;
+  readonly celebrationMilestone?: 3 | 5 | 10 | null;
 }
 
 export function ScoreBar({
-  score,
   streak,
   bestStreak,
+  mode = 'concrete',
+  isCelebrating = false,
+  celebrationMilestone = null,
 }: ScoreBarProps): React.JSX.Element {
-  // Next milestone target: 3, 5, or 10
-  const nextMilestone = streak < 3 ? 3 : streak < 5 ? 5 : 10;
-  const progressPercent = Math.min(100, Math.round((streak / nextMilestone) * 100));
+  const safeStreak = Number.isFinite(streak) ? Math.max(0, streak) : 0;
+  const nextMilestone =
+    isCelebrating && celebrationMilestone !== null
+      ? celebrationMilestone
+      : safeStreak < 3
+        ? 3
+        : safeStreak < 5
+          ? 5
+          : 10;
+  const progressPercent = Number.isFinite(streak)
+    ? isCelebrating
+      ? 100
+      : Math.min(100, Math.max(0, Math.round((safeStreak / nextMilestone) * 100)))
+    : 0;
+
+  const activeLine = TRANSIT_LINE_BY_MODE[mode];
+  const stopTicks = Array.from({ length: nextMilestone }, (_, i) => i + 1);
 
   return (
     <div
       role="region"
       aria-label="Player Progress and Streak Meter"
-      className="w-full max-w-4xl mx-auto bg-white/70 backdrop-blur border border-slate-200 rounded-2xl p-2.5 sm:p-3 shadow-sm flex items-center justify-between gap-4 flex-wrap"
+      className="astryx-card px-3 py-1.5 sm:px-4 sm:py-2 w-full flex flex-row items-center justify-between gap-2.5 sm:gap-4"
     >
-      {/* Streak Progress Meter */}
-      <div className="flex-1 min-w-[200px]">
-        <div className="flex items-center justify-between text-xs font-bold text-slate-500 mb-1">
-          <span>Streak Goal: {nextMilestone} in a row</span>
-          <span className="font-mono text-indigo-600 font-extrabold">{progressPercent}%</span>
-        </div>
-        <div className="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden border border-slate-200">
-          <div
-            className="h-full bg-gradient-to-r from-amber-400 via-orange-500 to-rose-500 transition-[width] duration-300 rounded-full"
-            style={{ width: `${progressPercent}%` }}
+      {/* Slim Express Streak Track (single-row on both mobile and desktop) */}
+      <div className="flex-1 flex items-center gap-2 sm:gap-3 min-w-0">
+        <div className="flex items-center gap-1.5 text-xs font-semibold text-[var(--color-text-secondary)] shrink-0">
+          <span
+            aria-hidden="true"
+            className="w-2 h-2 rounded-full shrink-0"
+            style={{ backgroundColor: activeLine.solidVar }}
           />
+          <span>
+            Streak goal: {nextMilestone}
+            <span className="hidden sm:inline"> in a row</span>
+          </span>
         </div>
+
+        <div
+          role="progressbar"
+          aria-label="Streak goal progress"
+          aria-valuemin={0}
+          aria-valuemax={100}
+          aria-valuenow={progressPercent}
+          className="relative flex-1 h-2.5 rounded-full bg-[var(--color-background-muted)] border border-[var(--color-border-strong)] overflow-hidden min-w-[44px]"
+        >
+          <div
+            className="h-full rounded-full transition-[width,background-color] duration-300 ease-standard"
+            style={{
+              width: `${progressPercent}%`,
+              backgroundColor: activeLine.solidVar,
+            }}
+          />
+          <div aria-hidden="true" className="pointer-events-none absolute inset-0">
+            {stopTicks.slice(0, -1).map((tick) => (
+              <span
+                key={`milestone-tick-${tick}`}
+                className="absolute top-0 bottom-0 w-px bg-[var(--color-background-surface)] opacity-80"
+                style={{ left: `${(tick / nextMilestone) * 100}%` }}
+              />
+            ))}
+          </div>
+        </div>
+
+        <span
+          className="num-tabular text-xs font-bold shrink-0 min-w-[4.5ch] text-right"
+          style={{ color: activeLine.textVar }}
+        >
+          {progressPercent}%
+        </span>
       </div>
 
-      {/* Stats summary */}
-      <div className="flex items-center gap-4 text-xs font-bold text-slate-600">
-        <div>
-          Best Streak:{' '}
-          <strong className="text-amber-600 font-mono">
-            <AnimatedNumber value={bestStreak} />
-          </strong>
-        </div>
-        <div className="h-4 w-[1px] bg-slate-200" />
-        <div>
-          Total Points:{' '}
-          <strong className="text-indigo-600 font-mono">
-            <AnimatedNumber value={score} />
-          </strong>
-        </div>
+      <div aria-hidden="true" className="h-3.5 w-px bg-[var(--color-border)] shrink-0" />
+
+      {/* Best Streak (Score already lives in Header — no duplicate score chrome) */}
+      <div className="inline-flex items-center gap-1 sm:gap-1.5 text-xs font-semibold text-[var(--color-text-secondary)] shrink-0">
+        <span>
+          Best<span className="hidden sm:inline"> streak</span>:
+        </span>
+        <strong
+          className="num-tabular text-xs font-extrabold"
+          style={{ color: 'var(--line-express-text)' }}
+        >
+          <AnimatedNumber value={bestStreak} />
+        </strong>
       </div>
     </div>
   );

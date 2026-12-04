@@ -54,10 +54,9 @@ describe('HUD and PWA Components', () => {
   });
 
   describe('ScoreBar', () => {
-    it('renders streak goal meter and point stats', () => {
+    it('renders streak goal meter and best streak stats', () => {
       render(<ScoreBar score={100} streak={2} bestStreak={5} />);
-      expect(screen.getByText(/Streak Goal: 3 in a row/i)).toBeInTheDocument();
-      expect(screen.getAllByText('100').length).toBeGreaterThan(0);
+      expect(screen.getByText(/Streak goal: 3/i)).toBeInTheDocument();
       expect(screen.getAllByText('5').length).toBeGreaterThan(0);
     });
   });
@@ -87,7 +86,7 @@ describe('HUD and PWA Components', () => {
       );
 
       expect(screen.getByTestId('celebration-modal')).toBeInTheDocument();
-      expect(screen.getByText(/Super Math Star! 5-in-a-Row!/i)).toBeInTheDocument();
+      expect(screen.getByText(/Super math star! 5 in a row!/i)).toBeInTheDocument();
 
       const continueBtn = screen.getByRole('button', { name: /continue playing/i });
       fireEvent.click(continueBtn);

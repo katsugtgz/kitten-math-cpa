@@ -1,4 +1,5 @@
 import React from 'react';
+import { Check, Delete } from 'lucide-react';
 import { soundService } from '../../services/sound-service';
 
 export interface VirtualKeypadProps {
@@ -42,10 +43,10 @@ export function VirtualKeypad({
       role="group"
       aria-label="Virtual Number Keypad"
       data-testid="virtual-keypad"
-      className={`w-full max-w-xs mx-auto flex flex-col gap-2.5 p-3 bg-slate-100 border-2 border-slate-300 rounded-3xl shadow-sm ${className}`}
+      className={`w-full max-w-[340px] md:max-w-[300px] mx-auto flex flex-col justify-center gap-1.5 sm:gap-2 p-2 sm:p-2.5 bg-[var(--color-background-subtle)] border border-[var(--color-border)] rounded-[18px] sm:rounded-[20px] ${className}`}
     >
-      {/* 3x3 Grid for Digits 1-9 */}
-      <div className="grid grid-cols-3 gap-2">
+      {/* Unified 4x3 Keypad Grid (uniform row spacing, Concentric: 18px=10+8 mobile, 20px=10+10 desktop) */}
+      <div className="grid grid-cols-3 gap-1.5 sm:gap-2">
         {digits.map((digit) => (
           <button
             key={`keypad-${digit}`}
@@ -53,23 +54,22 @@ export function VirtualKeypad({
             disabled={disabled}
             onClick={() => handleDigit(digit)}
             aria-label={`Digit ${digit}`}
-            className="h-14 sm:h-16 rounded-2xl bg-white hover:bg-indigo-50 active:bg-indigo-100 border-2 border-slate-200 hover:border-indigo-400 font-mono font-black text-2xl text-slate-800 shadow-sm transition-colors active:scale-95 disabled:opacity-50"
+            className="h-11 sm:h-[60px] rounded-[10px] bg-[var(--color-background-surface)] hover:bg-[var(--line-abstract-subtle)] active:bg-[var(--color-overlay-pressed)] border border-[var(--color-border-strong)] hover:border-[var(--line-abstract-solid)] num-tabular font-extrabold text-xl sm:text-2xl text-[var(--color-text-primary)] shadow-low transition-[color,background-color,border-color,opacity,transform] duration-150 active:scale-95 disabled:opacity-50"
           >
             {digit}
           </button>
         ))}
-      </div>
 
-      {/* Bottom Row: Delete, 0, Submit */}
-      <div className="grid grid-cols-3 gap-2">
+        {/* Bottom Row: Delete, 0, Submit */}
         <button
           type="button"
           disabled={disabled}
           onClick={handleDelete}
           aria-label="Delete last digit"
-          className="h-14 sm:h-16 rounded-2xl bg-rose-50 hover:bg-rose-100 active:bg-rose-200 border-2 border-rose-200 font-bold text-rose-700 shadow-sm transition-colors active:scale-95 disabled:opacity-50 flex items-center justify-center text-sm"
+          className="h-11 sm:h-[60px] rounded-[10px] bg-[var(--color-error-subtle)] hover:opacity-90 border border-[var(--color-error-border)] font-bold text-[var(--color-error-text)] shadow-low transition-[color,background-color,border-color,opacity,transform] duration-150 active:scale-95 disabled:opacity-50 inline-flex items-center justify-center gap-1.5 text-sm"
         >
-          ⌫ Del
+          <Delete className="w-4 h-4 shrink-0" aria-hidden="true" />
+          <span>Del</span>
         </button>
 
         <button
@@ -77,7 +77,7 @@ export function VirtualKeypad({
           disabled={disabled}
           onClick={() => handleDigit(0)}
           aria-label="Digit 0"
-          className="h-14 sm:h-16 rounded-2xl bg-white hover:bg-indigo-50 active:bg-indigo-100 border-2 border-slate-200 hover:border-indigo-400 font-mono font-black text-2xl text-slate-800 shadow-sm transition-colors active:scale-95 disabled:opacity-50"
+          className="h-11 sm:h-[60px] rounded-[10px] bg-[var(--color-background-surface)] hover:bg-[var(--line-abstract-subtle)] active:bg-[var(--color-overlay-pressed)] border border-[var(--color-border-strong)] hover:border-[var(--line-abstract-solid)] num-tabular font-extrabold text-xl sm:text-2xl text-[var(--color-text-primary)] shadow-low transition-[color,background-color,border-color,opacity,transform] duration-150 active:scale-95 disabled:opacity-50"
         >
           0
         </button>
@@ -87,11 +87,20 @@ export function VirtualKeypad({
           disabled={disabled}
           onClick={handleSubmit}
           aria-label="Submit Answer"
-          className="h-14 sm:h-16 rounded-2xl bg-emerald-500 hover:bg-emerald-600 active:bg-emerald-700 border-2 border-emerald-600 font-black text-white shadow-md transition-colors active:scale-95 disabled:opacity-50 flex items-center justify-center text-base"
+          className="h-11 sm:h-[60px] rounded-[10px] font-extrabold shadow-med transition-[color,background-color,border-color,opacity,transform] duration-150 hover:opacity-90 active:scale-95 disabled:opacity-50 inline-flex items-center justify-center gap-1 text-xs sm:text-sm"
+          style={{
+            backgroundColor: 'var(--color-success-solid)',
+            color: 'var(--color-on-solid)',
+          }}
         >
-          ✓ OK
+          <Check className="w-4 h-4 stroke-[2.75] shrink-0" aria-hidden="true" />
+          <span>Submit</span>
         </button>
       </div>
+
+      <p className="hidden sm:block text-center text-xs font-medium text-[var(--color-text-secondary)] pt-0.5 num-tabular">
+        Keys: 0–9 · Backspace · Enter
+      </p>
     </div>
   );
 }

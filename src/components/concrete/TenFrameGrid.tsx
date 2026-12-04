@@ -14,6 +14,7 @@ export interface TenFrameGridProps {
   readonly onTouchStartCounter?: (e: React.TouchEvent, color: CounterColor, slotIndex: number) => void;
   readonly onTouchMoveCounter?: (e: React.TouchEvent, color: CounterColor, slotIndex: number) => void;
   readonly onTouchEndCounter?: (e: React.TouchEvent, color: CounterColor, slotIndex: number) => void;
+  readonly onTouchCancelCounter?: () => void;
 }
 
 export function TenFrameGrid({
@@ -28,6 +29,7 @@ export function TenFrameGrid({
   onTouchStartCounter,
   onTouchMoveCounter,
   onTouchEndCounter,
+  onTouchCancelCounter,
 }: TenFrameGridProps): React.JSX.Element {
   const [dragOverIndex, setDragOverIndex] = useState<number | null>(null);
   const justDroppedIndexRef = useRef<number | null>(null);
@@ -101,108 +103,169 @@ export function TenFrameGrid({
     }
   };
 
-  const renderFrame = (indices: number[], frameTitle: string): React.JSX.Element => (
-    <div className="flex flex-col gap-1.5 w-full max-w-lg">
-      <div className="flex items-center justify-between px-1">
-        <span className="text-[11px] font-extrabold uppercase tracking-wider text-slate-500">
-          {frameTitle}
-        </span>
-        <span className="text-[11px] font-mono text-slate-400">
-          {indices.filter((i) => grid.cells[i] !== 'empty').length} / 10
-        </span>
-      </div>
+  const renderSlotButton = (slotId: number): React.JSX.Element => {
+    const cellState = grid.cells[slotId];
+    const isOccupied = cellState !== 'empty';
+    const isHovered = activeHoverIndex === slotId;
 
-      <div
-        className="bg-white border-4 border-slate-700 rounded-2xl p-2 sm:p-3 shadow-md"
-        style={{
-          boxShadow: '0 6px 12px -2px rgba(15, 23, 42, 0.1), inset 0 2px 4px rgba(0, 0, 0, 0.05)',
+    return (
+      <button
+        key={`slot-bay-${slotId}`}
+        type="button"
+        data-slot-index={slotId}
+        aria-label={`Slot ${slotId + 1}: ${cellState}`}
+        disabled={!interactive}
+        onClick={() => {
+          if (justDroppedIndexRef.current === slotId) return;
+          if (isDraggingSlotRef.current === slotId) return;
+          onSlotClick?.(slotId);
         }}
+        onDragOver={(e) => handleDragOver(e, slotId)}
+        onDragLeave={() => handleDragLeave(slotId)}
+        onDrop={(e) => handleDrop(e, slotId)}
+        className={`relative aspect-square w-full min-w-[44px] sm:min-w-[68px] rounded-[10px] flex items-center justify-center transition-[color,background-color,border-color,transform] duration-150 ${
+          isOccupied
+            ? 'bg-[var(--color-background-elevated)] border border-[var(--color-border-strong)] shadow-low'
+            : 'bg-[var(--color-background-surface)] border border-dashed border-[var(--color-slot-border)] hover:border-[var(--line-concrete-solid)] hover:bg-[var(--line-concrete-subtle)]'
+        } ${
+          isHovered
+            ? 'ring-2 ring-[var(--line-concrete-solid)] bg-[var(--line-concrete-subtle)] scale-[1.03]'
+            : ''
+        } ${interactive ? 'cursor-pointer active:scale-95' : 'cursor-default'}`}
       >
-        <div className="grid grid-cols-5 gap-2 sm:gap-3 bg-slate-100 p-2 rounded-xl border border-slate-200">
-          {indices.map((index) => {
-            const cellState = grid.cells[index];
-            const isOccupied = cellState !== 'empty';
-            const isHovered = activeHoverIndex === index;
+        {!isOccupied && (
+          <span className="text-xs sm:text-sm num-tabular font-bold text-[var(--color-text-secondary)] select-none">
+            {slotId + 1}
+          </span>
+        )}
 
-            return (
-              <button
-                key={`grid-slot-${index}`}
-                type="button"
-                data-slot-index={index}
-                aria-label={`Slot ${index + 1}: ${cellState}`}
-                disabled={!interactive}
-                onClick={() => {
-                  if (justDroppedIndexRef.current === index) return;
-                  if (isDraggingSlotRef.current === index) return;
-                  onSlotClick?.(index);
-                }}
-                onDragOver={(e) => handleDragOver(e, index)}
-                onDragLeave={() => handleDragLeave(index)}
-                onDrop={(e) => handleDrop(e, index)}
-                className={`relative aspect-square w-12 sm:w-16 rounded-xl flex items-center justify-center transition-colors ${
-                  isOccupied
-                    ? 'bg-white shadow-sm'
-                    : 'bg-white/80 border-2 border-dashed border-slate-300 hover:border-indigo-400 hover:bg-indigo-50/40'
-                } ${isHovered ? 'ring-2 ring-indigo-500 bg-indigo-50 scale-105' : ''} ${
-                  interactive ? 'cursor-pointer active:scale-95' : 'cursor-default'
-                }`}
-              >
-                {/* Slot index watermark */}
-                {!isOccupied && (
-                  <span className="absolute text-[10px] sm:text-xs font-mono font-bold text-slate-300 select-none">
-                    {index + 1}
-                  </span>
-                )}
+        {isOccupied && (
+          <div
+            className="touch-none flex items-center justify-center"
+            onTouchStart={(e) =>
+              onTouchStartCounter?.(e, cellState as CounterColor, slotId)
+            }
+            onTouchMove={(e) =>
+              onTouchMoveCounter?.(e, cellState as CounterColor, slotId)
+            }
+            onTouchEnd={(e) =>
+              onTouchEndCounter?.(e, cellState as CounterColor, slotId)
+            }
+            onTouchCancel={() => onTouchCancelCounter?.()}
+          >
+            <TactileCounter
+              color={cellState as CounterColor}
+              size="md"
+              interactive={false}
+              draggable={interactive}
+              onDragStart={(e) => {
+                e.stopPropagation();
+                isDraggingSlotRef.current = slotId;
+                e.dataTransfer.setData('text/plain', `counter:${cellState}:${slotId}`);
+                e.dataTransfer.setData('source-index', String(slotId));
+                e.dataTransfer.effectAllowed = 'all';
+              }}
+              onDragEnd={() => {
+                setTimeout(() => {
+                  if (isDraggingSlotRef.current === slotId) {
+                    isDraggingSlotRef.current = null;
+                  }
+                }, 150);
+              }}
+              animated
+            />
+          </div>
+        )}
+      </button>
+    );
+  };
 
-                {/* Tactile Counter if occupied */}
-                {isOccupied && (
-                  <TactileCounter
-                    color={cellState as CounterColor}
-                    size="md"
-                    interactive
-                    draggable={interactive}
-                    onDragStart={(e) => {
-                      e.stopPropagation();
-                      isDraggingSlotRef.current = index;
-                      e.dataTransfer.setData('text/plain', `counter:${cellState}:${index}`);
-                      e.dataTransfer.setData('source-index', String(index));
-                      e.dataTransfer.effectAllowed = 'all';
-                    }}
-                    onDragEnd={() => {
-                      setTimeout(() => {
-                        if (isDraggingSlotRef.current === index) {
-                          isDraggingSlotRef.current = null;
-                        }
-                      }, 150);
-                    }}
-                    onTouchStart={(e) =>
-                      onTouchStartCounter?.(e, cellState as CounterColor, index)
-                    }
-                    onTouchMove={(e) =>
-                      onTouchMoveCounter?.(e, cellState as CounterColor, index)
-                    }
-                    onTouchEnd={(e) =>
-                      onTouchEndCounter?.(e, cellState as CounterColor, index)
-                    }
-                    animated
-                  />
-                )}
-              </button>
-            );
-          })}
+  const renderFrame = (indices: number[], frameTitle: string): React.JSX.Element => {
+    const filledCount = indices.filter((i) => grid.cells[i] !== 'empty').length;
+    const isFrameFull = filledCount === 10;
+
+    return (
+      <div className="flex flex-col gap-2 w-full max-w-[492px]">
+        <div className="flex items-center justify-between px-0.5">
+          <div className="inline-flex items-center gap-2">
+            <span
+              aria-hidden="true"
+              className="w-2.5 h-2.5 rounded-full"
+              style={{
+                backgroundColor: isFrameFull
+                  ? 'var(--line-concrete-solid)'
+                  : 'var(--color-rail-inactive)',
+              }}
+            />
+            <span className="text-xs sm:text-sm font-bold text-[var(--color-text-primary)]">
+              {frameTitle}
+            </span>
+          </div>
+          <span
+            className="text-xs num-tabular font-bold px-2.5 py-0.5 rounded-full border"
+            style={
+              isFrameFull
+                ? {
+                    backgroundColor: 'var(--line-concrete-subtle)',
+                    borderColor: 'var(--line-concrete-border)',
+                    color: 'var(--line-concrete-text)',
+                  }
+                : {
+                    backgroundColor: 'var(--color-background-subtle)',
+                    borderColor: 'var(--color-border)',
+                    color: 'var(--color-text-secondary)',
+                  }
+            }
+          >
+            {filledCount} / 10
+          </span>
+        </div>
+
+        {/* Concentric AstryX Ten-Frame Container: R_outer (18px) = R_inner (10px) + padding (8px) */}
+        <div className="bg-[var(--color-background-muted)] border border-[var(--color-border-strong)] rounded-[18px] p-2 flex flex-col gap-2">
+          <div className="grid grid-cols-5 gap-2">
+            {indices.slice(0, 5).map((slotId) => renderSlotButton(slotId))}
+          </div>
+
+          <div aria-hidden="true" className="flex items-center gap-2 px-1">
+            <div className="flex-1 h-px bg-[var(--color-border-strong)]" />
+            <span className="text-xs font-semibold text-[var(--color-text-secondary)]">
+              Five-group
+            </span>
+            <div className="flex-1 h-px bg-[var(--color-border-strong)]" />
+          </div>
+
+          <div className="grid grid-cols-5 gap-2">
+            {indices.slice(5, 10).map((slotId) => renderSlotButton(slotId))}
+          </div>
         </div>
       </div>
-    </div>
-  );
+    );
+  };
 
   return (
     <div
       role="region"
       aria-label={`Interactive Ten-Frame Grid, capacity ${grid.capacity}`}
-      className={`flex flex-col items-center gap-4 w-full ${className}`}
+      className={`flex flex-col items-center gap-3 w-full ${className}`}
     >
-      {renderFrame(frame1Indices, grid.capacity === 20 ? 'Frame 1 (1-10)' : 'Ten-Frame (1-10)')}
-      {grid.capacity === 20 && renderFrame(frame2Indices, 'Frame 2 (11-20)')}
+      {renderFrame(frame1Indices, grid.capacity === 20 ? 'Frame 1 (1–10)' : 'Ten-frame (1–10)')}
+
+      {grid.capacity === 20 && (
+        <>
+          <div
+            aria-hidden="true"
+            className="flex items-center gap-2 text-xs font-semibold text-[var(--color-text-secondary)]"
+          >
+            <span className="w-8 h-[2px] rounded-full bg-[var(--color-rail-inactive)]" />
+            <span className="px-2.5 py-0.5 rounded-full bg-[var(--color-background-subtle)] border border-[var(--color-border)] num-tabular">
+              10 + more ones
+            </span>
+            <span className="w-8 h-[2px] rounded-full bg-[var(--color-rail-inactive)]" />
+          </div>
+          {renderFrame(frame2Indices, 'Frame 2 (11–20)')}
+        </>
+      )}
     </div>
   );
 }

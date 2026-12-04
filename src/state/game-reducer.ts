@@ -315,13 +315,16 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
 
     case 'SET_STAGE': {
       const { stage, problem } = action;
+      const newCapacity = getStageCapacity(stage);
+      const concreteNeedsReset =
+        state.mode === 'concrete' &&
+        (state.grid.capacity !== newCapacity || (stage === 1 && state.grid.totalCount > 5));
 
-      // If switching to the exact same stage and no new problem fixture provided
-      if (state.stage === stage && problem === undefined) {
+      // If switching to the exact same stage and no new problem fixture or concrete capacity reset needed
+      if (state.stage === stage && problem === undefined && !concreteNeedsReset) {
         return state;
       }
 
-      const newCapacity = getStageCapacity(stage);
       const newGrid =
         state.grid.capacity === newCapacity
           ? clearGrid(state.grid)

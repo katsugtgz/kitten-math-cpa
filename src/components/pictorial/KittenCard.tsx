@@ -32,59 +32,75 @@ export function KittenCard({
   const frame1Indices = Array.from({ length: 10 }, (_, i) => i);
   const frame2Indices = isDouble ? Array.from({ length: 10 }, (_, i) => i + 10) : [];
 
+  const renderCell = (cellIdx: number): React.JSX.Element => {
+    const cell = grid.cells[cellIdx];
+    const content =
+      cell !== 'empty' ? (
+        <TactileCounter
+          color={cell as CounterColor}
+          size={isDouble ? 'sm' : 'md'}
+          animated={false}
+        />
+      ) : null;
+
+    if (!interactive) {
+      return (
+        <div
+          key={`card-cell-${cellIdx}`}
+          role="group"
+          aria-label={`Card cell ${cellIdx + 1}: ${cell}`}
+          className="aspect-square p-1 flex items-center justify-center bg-[var(--color-kitten-cell-bg)]"
+        >
+          {content}
+        </div>
+      );
+    }
+
+    return (
+      <button
+        key={`card-cell-${cellIdx}`}
+        type="button"
+        onClick={() => onCellClick?.(cellIdx)}
+        aria-label={`Card cell ${cellIdx + 1}: ${cell}`}
+        className="aspect-square p-1 flex items-center justify-center bg-[var(--color-kitten-cell-bg)] cursor-pointer hover:bg-[var(--line-pictorial-subtle)] transition-colors duration-150"
+      >
+        {content}
+      </button>
+    );
+  };
+
   const renderFrameCells = (indices: number[], frameLabel: string): React.JSX.Element => (
     <div className="w-full">
       <div className="sr-only">{frameLabel}</div>
-      <div className="bg-white border-2 border-slate-800 rounded-xl overflow-hidden shadow-sm">
-        <div className="grid grid-cols-5 divide-x-2 divide-slate-800 border-b-2 border-slate-800">
-          {indices.slice(0, 5).map((idx) => {
-            const cell = grid.cells[idx];
-            return (
-              <button
-                key={`card-cell-${idx}`}
-                type="button"
-                disabled={!interactive}
-                onClick={() => onCellClick?.(idx)}
-                aria-label={`Card cell ${idx + 1}: ${cell}`}
-                className={`aspect-square p-1 flex items-center justify-center bg-white ${
-                  interactive ? 'cursor-pointer hover:bg-sky-50' : 'cursor-default'
-                }`}
-              >
-                {cell !== 'empty' && (
-                  <TactileCounter
-                    color={cell as CounterColor}
-                    size={isDouble ? 'sm' : 'md'}
-                    animated={false}
-                  />
-                )}
-              </button>
-            );
-          })}
+      <div
+        className="rounded-[12px] overflow-hidden shadow-low border"
+        style={{
+          backgroundColor: 'var(--color-kitten-cell-bg)',
+          borderColor: 'var(--color-kitten-cell-border)',
+        }}
+      >
+        <div
+          className="grid grid-cols-5 divide-x border-b"
+          style={{ borderColor: 'var(--color-kitten-cell-border)' }}
+        >
+          {indices.slice(0, 5).map((cellIdx) => (
+            <div
+              key={`row1-wrap-${cellIdx}`}
+              style={{ borderColor: 'var(--color-kitten-cell-border)' }}
+            >
+              {renderCell(cellIdx)}
+            </div>
+          ))}
         </div>
-        <div className="grid grid-cols-5 divide-x-2 divide-slate-800">
-          {indices.slice(5, 10).map((idx) => {
-            const cell = grid.cells[idx];
-            return (
-              <button
-                key={`card-cell-${idx}`}
-                type="button"
-                disabled={!interactive}
-                onClick={() => onCellClick?.(idx)}
-                aria-label={`Card cell ${idx + 1}: ${cell}`}
-                className={`aspect-square p-1 flex items-center justify-center bg-white ${
-                  interactive ? 'cursor-pointer hover:bg-sky-50' : 'cursor-default'
-                }`}
-              >
-                {cell !== 'empty' && (
-                  <TactileCounter
-                    color={cell as CounterColor}
-                    size={isDouble ? 'sm' : 'md'}
-                    animated={false}
-                  />
-                )}
-              </button>
-            );
-          })}
+        <div className="grid grid-cols-5 divide-x">
+          {indices.slice(5, 10).map((cellIdx) => (
+            <div
+              key={`row2-wrap-${cellIdx}`}
+              style={{ borderColor: 'var(--color-kitten-cell-border)' }}
+            >
+              {renderCell(cellIdx)}
+            </div>
+          ))}
         </div>
       </div>
     </div>
@@ -94,32 +110,46 @@ export function KittenCard({
     <article
       aria-label={title || `Kitten Ten-Frame Card, count ${grid.totalCount}`}
       data-testid="kitten-card"
-      className={`relative inline-flex flex-col items-center bg-[#bde0fe] border-3 border-slate-800 rounded-3xl p-3 sm:p-4 shadow-lg select-none ${className}`}
+      className={`relative inline-flex flex-col items-center bg-[var(--color-kitten-card-bg)] border border-[var(--color-kitten-card-border)] rounded-[24px] p-3 shadow-med select-none w-full ${className}`}
       style={{
-        width: isDouble ? '320px' : '290px',
-        borderWidth: '3px',
-        borderColor: '#1e293b',
+        maxWidth: isDouble ? '336px' : '320px',
       }}
     >
-      {/* Peeking Mascot positioned directly overlapping top frame border */}
-      <div className="-mb-4 z-10">
+      {/* Subtle Transit Card Header */}
+      <div
+        aria-hidden="true"
+        className="w-full flex items-center justify-between pb-1.5 sm:pb-2 mb-1.5 sm:mb-2 border-b text-xs font-semibold text-[var(--line-pictorial-text)]"
+        style={{ borderColor: 'var(--color-kitten-card-divider)' }}
+      >
+        <span className="inline-flex items-center gap-1.5">
+          <span
+            className="w-2 h-2 rounded-full"
+            style={{ backgroundColor: 'var(--line-pictorial-solid)' }}
+          />
+          Line P · Flash card
+        </span>
+        <span className="num-tabular">{isDouble ? '20-frame' : 'Ten-frame'}</span>
+      </div>
+
+      {/* Mascot positioned cleanly ABOVE the ten-frame so paws never block counters */}
+      <div className="mb-1.5 z-10">
         <KittenMascot
           coat={coat}
           emotion={emotion}
           pawState={pawState}
-          size={isDouble ? 'md' : 'md'}
+          size="sm"
           speechBubble={speechBubble}
         />
       </div>
 
       {/* Ten-Frame Grid Container */}
-      <div className="w-full flex flex-col gap-2 z-0 relative">
+      <div className="w-full flex flex-col gap-2.5 z-0 relative">
         {renderFrameCells(frame1Indices, 'Frame 1')}
         {isDouble && renderFrameCells(frame2Indices, 'Frame 2')}
       </div>
 
       {title && (
-        <div className="mt-2 text-center text-xs font-bold text-slate-800 font-mono">
+        <div className="mt-2.5 text-center text-xs font-bold text-[var(--color-text-primary)] num-tabular">
           {title}
         </div>
       )}

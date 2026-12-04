@@ -29,7 +29,7 @@ describe('Common Presentation Components', () => {
     it('handles interactive clicks', () => {
       const handleClick = vi.fn();
       render(<KittenMascot interactive onMascotClick={handleClick} />);
-      const mascot = screen.getByRole('img');
+      const mascot = screen.getByRole('button', { name: /kitten mascot/i });
       fireEvent.click(mascot);
       expect(handleClick).toHaveBeenCalledTimes(1);
     });

@@ -11,7 +11,7 @@ test.describe('Abstract Mode: Number Bonds & Equations', () => {
     const abstractView = page.getByTestId('abstract-mode-view');
     await expect(abstractView).toBeVisible();
 
-    await expect(page.getByText('Abstract Mode: Symbolic Equations')).toBeVisible();
+    await expect(page.getByText('Line A · Number bonds')).toBeVisible();
 
     // Virtual keypad is present
     const keypad = page.getByTestId('virtual-keypad');
@@ -71,7 +71,7 @@ test.describe('Abstract Mode: Number Bonds & Equations', () => {
     await page.getByRole('button', { name: 'Submit Answer' }).click();
 
     // Verify positive feedback
-    await expect(page.getByText('Bravo! Correct equation!')).toBeVisible();
+    await expect(page.getByText('Bravo! Number bond complete!')).toBeVisible();
 
     // Next problem button appears
     const nextBtn = page.getByRole('button', { name: /Next Problem/i });
@@ -120,7 +120,7 @@ test.describe('Abstract Mode: Number Bonds & Equations', () => {
     }
     await page.getByRole('button', { name: 'Submit Answer' }).click();
 
-    await expect(page.getByText('Bravo! Correct equation!')).toBeVisible();
+    await expect(page.getByText('Bravo! Number bond complete!')).toBeVisible();
   });
 
   test('should support keyboard typing and solve equations in Stage 4', async ({ page }) => {
