@@ -1,0 +1,105 @@
+README.md
+  s_461103380a0229::t_31f9d0f0ca8229 1-79,88,90
+docs/architecture.md
+  s_461103380a0229::t_c11690affd8955 1-63
+e2e/abstract-mode.spec.ts
+  s_461103380a0229::t_c3f65d0ebd1eed 5,14
+e2e/concrete-mode.spec.ts
+  s_461103380a0229::t_138825b26dcc58 5
+e2e/cpa-journey.spec.ts
+  s_461103380a0229::t_c7bc00b46dca13 7
+e2e/landing.spec.ts
+  s_461103380a0229::t_70f09aad782913 1-36
+e2e/pictorial-mode.spec.ts
+  s_461103380a0229::t_1b63c27220efa2 5,14
+e2e/pwa-offline.spec.ts
+  s_461103380a0229::t_0db0d9d91b81d3 11-12,14-15,26,46,71
+index.html
+  s_461103380a0229::t_989a799df7f0eb 6,9,11,19,26-32,35,43,55
+package.json
+  s_461103380a0229::t_1233554ee8c379 23
+play/index.html
+  s_461103380a0229::t_f375a431dd635e 1-50
+src/App.tsx
+  s_461103380a0229::t_f7e48f1ba81bda 55,141
+src/components/__tests__/pictorial-components.test.tsx
+  s_461103380a0229::t_41d6a38d0158e4 60
+src/components/__tests__/theme-and-transit.test.tsx
+  s_461103380a0229::t_ec484200136caf 7-8,85-89,111
+src/components/abstract/AbstractModeView.tsx
+  s_461103380a0229::t_2c9bce5c3d7036 29,37,264,268,285,300,325,348,360
+src/components/abstract/NumberBondTree.tsx
+  s_461103380a0229::t_c6bd49e10236cc 149,164
+src/components/abstract/VirtualKeypad.tsx
+  s_461103380a0229::t_04f79f23dd70c4 46,49,57,69,80,90
+src/components/common/KittenMascot.tsx
+  s_461103380a0229::t_1a0a440c2e04ee 12,22
+src/components/common/ModeStationHeader.tsx
+  s_461103380a0229::t_a0d3c12a10ed0d 24,27,35
+src/components/common/transit-theme.ts
+  s_461103380a0229::t_2ad85d5faa2f1f 8,24,38,52
+src/components/concrete/ConcreteModeView.tsx
+  s_461103380a0229::t_0d4720690f5704 144,164,170,174,203-204
+src/components/concrete/CounterTallyBar.tsx
+  s_461103380a0229::t_b8e21dda359a34 19,33
+src/components/concrete/MobileChipBar.tsx
+  s_461103380a0229::t_c7df35658c408e 20,31,33-34,52,55,73
+src/components/concrete/PaperTray.tsx
+  s_461103380a0229::t_2b7abc8e232cc1 73,77,133,135-136,176,178-179,218-219,224,233,241,252
+src/components/concrete/TenFrameGrid.tsx
+  s_461103380a0229::t_da93101839e0e3 126,128-129,137,215,224-225,231-232,235,261
+src/components/concrete/TransitNumberTrack.tsx
+  s_461103380a0229::t_573896c8724b98 152,160
+src/components/hud/CelebrationModal.tsx
+  s_461103380a0229::t_1bbcef2a9ddab5 118,128,231,264
+src/components/hud/Header.tsx
+  s_461103380a0229::t_311d014160249d 25-26,28-33,43,47,50,57,70,91,93,99,114
+src/components/hud/ScoreBar.tsx
+  s_461103380a0229::t_81805b6b78a2ee 94
+src/components/hud/StageSelector.tsx
+  s_461103380a0229::t_9cedb5b668ade7 67,83,90,96,102-108
+src/components/pictorial/KittenCard.tsx
+  s_461103380a0229::t_fdf2dd962f671f 76,113,120,127,129
+src/components/pictorial/PictorialModeView.tsx
+  s_461103380a0229::t_a9672108effc30 35,61,66,134,180,198,213,228,250,263
+src/components/pwa/InstallBanner.tsx
+  s_461103380a0229::t_656d527f6c9039 66,98
+src/landing/Landing.test.tsx
+  s_461103380a0229::t_7507614468fcf2 1-60
+src/landing/Landing.tsx
+  s_461103380a0229::t_3251c231983e0a 1-281
+src/landing/landing.css
+  s_461103380a0229::t_61994b84098ef4 1-352
+src/landing/main.tsx
+  s_461103380a0229::t_7854bac41e46de 1-18
+src/main.tsx
+  s_461103380a0229::t_5206cdb72a789c 4,7-8
+src/services/register-sw.ts
+  s_461103380a0229::t_cb92d17b3e785e 1-12
+src/services/theme-service.ts
+  s_461103380a0229::t_92ec074c61de40 4
+src/styles/index.css
+  s_461103380a0229::t_c70be657db39b7 49,56,63,67-72,77-92
+src/styles/tokens.css
+  s_461103380a0229::t_c914aa2ccaf204 5,7,11-14,19-21,26-34,37-38,87-90,92,111-113,117,119,121,167-170
+tsconfig.json
+  s_461103380a0229::t_202989b1202356 27-28
+vite.config.ts
+  s_461103380a0229::t_e5b3cbc935a968 12-13,25-26,29-31,89-96
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "01d7db229da293899e4bf15fbebb936c12adf9f9",
+  "prompts": {},
+  "sessions": {
+    "s_461103380a0229": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "72fc4525-d31c-4848-bc5c-356856290bdd",
+        "model": "unknown"
+      },
+      "human_author": "Muhammad Naufal Mahdi <053792227@ecampus.ut.ac.id>"
+    }
+  }
+}
