@@ -3,12 +3,12 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <title>Kitten Math — CPA Ten-Frame Adventure</title>
+    <title>Kitten Math: count it, see it, solve it</title>
     <meta
       name="description"
-      content="Early mathematics Singapore CPA learning game featuring interactive ten-frames, adorable kitten mascots, and number bonds."
+      content="A free game for learning numbers 1 to 20. Children move counters first, then read pictures, then write sums. No account, no ads, works offline."
     />
-    <meta name="theme-color" content="#f1f3f5" />
+    <meta name="theme-color" content="#fff6dc" />
     <script>
       try {
         var storedTheme = window.localStorage.getItem('kitten_math_theme');
@@ -16,16 +16,23 @@
         document.documentElement.setAttribute('data-theme', initialTheme);
         var themeMeta = document.querySelector('meta[name="theme-color"]');
         if (themeMeta) {
-          themeMeta.setAttribute('content', initialTheme === 'dark' ? '#0f1216' : '#f1f3f5');
+          themeMeta.setAttribute('content', initialTheme === 'dark' ? '#0f1216' : '#fff6dc');
         }
       } catch (e) {
         document.documentElement.setAttribute('data-theme', 'light');
       }
     </script>
 
+    <meta property="og:title" content="Kitten Math: count it, see it, solve it" />
+    <meta property="og:description" content="A free game for learning numbers 1 to 20, with counters first and sums last." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://katsugtgz.github.io/kitten-math-cpa/" />
+    <meta property="og:image" content="https://katsugtgz.github.io/kitten-math-cpa/og.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+
     <link rel="icon" type="image/x-icon" href="/favicon.ico" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="manifest" href="./manifest.webmanifest" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
     <meta name="apple-mobile-web-app-title" content="KittenMath" />
@@ -33,7 +40,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800;900&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800;900&family=Fredoka:wght@500;600&display=swap"
       rel="stylesheet"
     />
   </head>
@@ -45,6 +52,6 @@
         <p>Please enable JavaScript to enjoy the Kitten Math CPA Adventure.</p>
       </div>
     </noscript>
-    <script type="module" src="/src/main.tsx"></script>
+    <script type="module" src="/src/landing/main.tsx"></script>
   </body>
 </html>

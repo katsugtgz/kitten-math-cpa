@@ -21,29 +21,18 @@ export function ModeStationHeader({
   const line = TRANSIT_LINE_BY_MODE[mode];
 
   return (
-    <div className="px-3.5 sm:px-6 py-2.5 sm:py-4 border-b border-[var(--color-border)] flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+    <div className="px-3.5 sm:px-6 py-2.5 sm:py-4 border-b border-[var(--color-hairline)] flex flex-col sm:flex-row sm:items-center justify-between gap-2">
       <div className="min-w-0">
         <span
-          className="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full text-xs font-semibold border"
+          className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold"
           style={{
             backgroundColor: line.subtleVar,
-            borderColor: line.borderVar,
             color: line.textVar,
           }}
         >
-          <span
-            aria-hidden="true"
-            className="w-4 h-4 rounded-full inline-flex items-center justify-center num-tabular text-[11px] font-extrabold"
-            style={{
-              backgroundColor: line.solidVar,
-              color: line.onSolidVar,
-            }}
-          >
-            {line.code}
-          </span>
           {badgeText}
         </span>
-        <h2 className="text-base sm:text-xl font-extrabold tracking-[-0.02em] text-[var(--color-text-primary)] mt-1.5 leading-snug">
+        <h2 className="font-display text-xl sm:text-2xl font-semibold text-[var(--color-text-primary)] mt-1.5 leading-snug">
           <TypoText>{title}</TypoText>
         </h2>
         {subtitle && (

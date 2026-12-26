@@ -46,31 +46,50 @@
   /* AstryX Hairline Surface Cards */
   .astryx-card {
     background-color: var(--color-background-card);
-    border: 1px solid var(--color-border);
+    border: 1px solid var(--color-hairline);
     border-radius: var(--radius-container);
     box-shadow: var(--shadow-low);
   }
 
   .astryx-card-elevated {
     background-color: var(--color-background-card);
-    border: 1px solid var(--color-border);
+    border: 1px solid var(--color-hairline);
     border-radius: var(--radius-page);
     box-shadow: var(--shadow-med);
   }
 
   .astryx-well {
     background-color: var(--color-background-subtle);
-    border: 1px solid var(--color-border);
+    border: 1px solid var(--color-hairline);
     border-radius: var(--radius-container);
   }
 
-  /* Child-friendly open-zero tabular figures in Figtree */
+  /* Rounded display face for headings and every number a child reads */
+  .font-display,
   .num-tabular {
-    font-family: 'Figtree', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    font-family: 'Fredoka', 'Figtree', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+
+  .num-tabular {
     font-variant-numeric: tabular-nums lining-nums;
   }
 
-  /* 3-Line Vignelli Transit Micro-Ribbon */
+  /* Chunky press-down control: ink outline with a solid lip, drawn like the kitten */
+  .btn-chunky {
+    border: 2px solid var(--color-ink-line);
+    box-shadow: 0 4px 0 0 var(--color-ink-line);
+    transition:
+      transform 90ms ease-out,
+      box-shadow 90ms ease-out,
+      background-color 150ms ease-out;
+  }
+
+  .btn-chunky:active:not(:disabled) {
+    transform: translateY(3px);
+    box-shadow: 0 1px 0 0 var(--color-ink-line);
+  }
+
+  /* 3-colour strip: one stop per learning step */
   .transit-tri-ribbon {
     background: linear-gradient(
       90deg,

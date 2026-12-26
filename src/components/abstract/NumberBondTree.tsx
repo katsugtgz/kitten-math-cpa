@@ -146,7 +146,7 @@ export function NumberBondTree({
           >
             {getNodeContent(isPartAMissing, partA)}
           </div>
-          <span className="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-[var(--color-background-surface)] border border-[var(--color-border)] text-[var(--color-text-secondary)]">
+          <span className="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-[var(--color-background-surface)] border border-[var(--color-hairline)] text-[var(--color-text-secondary)]">
             Part A
           </span>
         </div>
@@ -161,7 +161,7 @@ export function NumberBondTree({
           >
             {getNodeContent(isPartBMissing, partB)}
           </div>
-          <span className="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-[var(--color-background-surface)] border border-[var(--color-border)] text-[var(--color-text-secondary)]">
+          <span className="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-[var(--color-background-surface)] border border-[var(--color-hairline)] text-[var(--color-text-secondary)]">
             Part B
           </span>
         </div>

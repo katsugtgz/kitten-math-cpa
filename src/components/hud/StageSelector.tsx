@@ -61,13 +61,10 @@ export function StageSelector({
     >
       {/* Connected C — P — A Transit Map Line Switcher (concentric 14px = 10px + 4px) */}
       <div className="flex items-center gap-2.5 w-full lg:w-auto">
-        <span className="hidden xl:inline-block text-xs font-semibold text-[var(--color-text-secondary)]">
-          Lines
-        </span>
         <div
           role="tablist"
           aria-label="Game Modes"
-          className="flex items-center gap-0.5 sm:gap-1 p-1 rounded-[14px] bg-[var(--color-background-muted)] border border-[var(--color-border)] w-full sm:w-auto"
+          className="flex items-center gap-0.5 sm:gap-1 p-1 rounded-[18px] bg-[var(--color-background-muted)] w-full sm:w-auto"
         >
           {TRANSIT_LINES.map((line, idx) => {
             const isActive = mode === line.id;
@@ -83,28 +80,33 @@ export function StageSelector({
                   type="button"
                   onClick={() => handleMode(line.id)}
                   onKeyDown={(e) => handleTabKeyDown(e, idx)}
-                  className={`relative z-10 flex-1 sm:flex-initial min-h-[44px] inline-flex items-center justify-center gap-1.5 sm:gap-2 px-2 sm:px-3.5 py-1.5 sm:py-2 rounded-[10px] text-xs sm:text-sm font-bold transition-[color,background-color,box-shadow] duration-150 ${
+                  className={`relative z-10 flex-1 sm:flex-initial min-h-[44px] inline-flex items-center justify-center gap-1.5 sm:gap-2 px-2 sm:px-4 py-1.5 rounded-element transition-[color,background-color,box-shadow] duration-150 ${
                     isActive
                       ? 'bg-[var(--color-background-surface)] text-[var(--color-text-primary)] shadow-low'
                       : 'text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] hover:bg-[var(--color-overlay-hover)]'
                   }`}
                   style={
                     isActive
-                      ? { boxShadow: `inset 0 0 0 1.5px ${line.borderVar}, var(--shadow-low)` }
+                      ? { boxShadow: `inset 0 0 0 2px ${line.solidVar}` }
                       : undefined
                   }
                 >
                   <span
                     aria-hidden="true"
-                    className="w-5 h-5 sm:w-6 sm:h-6 rounded-full inline-flex items-center justify-center num-tabular text-[11px] sm:text-xs font-extrabold shrink-0"
+                    className="w-6 h-6 sm:w-7 sm:h-7 rounded-full inline-flex items-center justify-center num-tabular text-sm font-semibold shrink-0"
                     style={{
                       backgroundColor: line.solidVar,
                       color: line.onSolidVar,
                     }}
                   >
-                    {line.code}
+                    {idx + 1}
                   </span>
-                  <span className="truncate">{line.label}</span>
+                  <span className="flex flex-col items-start leading-none gap-0.5 min-w-0">
+                    <span className="font-display text-[15px] sm:text-base font-semibold">{line.verb}</span>
+                    <span className="text-[11px] sm:text-xs font-medium text-[var(--color-text-secondary)]">
+                      {line.label}
+                    </span>
+                  </span>
                 </button>
                 {nextLine && (
                   <span
@@ -120,12 +122,6 @@ export function StageSelector({
           })}
         </div>
       </div>
-
-      {/* Hairline Vertical Divider on Large Screens */}
-      <div
-        aria-hidden="true"
-        className="hidden lg:block h-9 w-px bg-[var(--color-border)] shrink-0"
-      />
 
       {/* Interactive 4-Station Transit Route Map */}
       <div className="flex items-center justify-between lg:justify-end gap-2.5 sm:gap-3 w-full lg:w-auto">

@@ -2,7 +2,7 @@ import { test, expect } from '@playwright/test';
 
 test.describe('Pictorial Mode: Visual Subitizing & Kitten Flash Cards', () => {
   test.beforeEach(async ({ page }) => {
-    await page.goto('/');
+    await page.goto('/play/');
     // Switch to Pictorial mode
     await page.getByRole('tab', { name: /Pictorial/i }).click();
   });
@@ -11,7 +11,7 @@ test.describe('Pictorial Mode: Visual Subitizing & Kitten Flash Cards', () => {
     const pictorialView = page.getByTestId('pictorial-mode-view');
     await expect(pictorialView).toBeVisible();
 
-    await expect(page.getByText('Line P · Pictorial flash cards')).toBeVisible();
+    await expect(page.getByText('See · Pictorial')).toBeVisible();
     await expect(page.getByText('How many counters does the kitten see?')).toBeVisible();
 
     // Kitten card is rendered

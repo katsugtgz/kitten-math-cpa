@@ -17,7 +17,7 @@ export function MobileChipBar({
   return (
     <div
       data-paper-tray="true"
-      className="flex lg:hidden items-center justify-between gap-2 p-1.5 rounded-[16px] bg-[var(--color-background-subtle)] border border-[var(--color-border)]"
+      className="flex lg:hidden items-center justify-between gap-2 pb-1"
     >
       <div className="flex items-center gap-1.5 flex-1">
         <button
@@ -28,10 +28,10 @@ export function MobileChipBar({
             soundService.playButtonClick();
             onSelectColor('red');
           }}
-          className={`flex-1 min-h-[44px] px-3 rounded-[10px] text-xs font-bold inline-flex items-center justify-center gap-2 border transition-[background-color,border-color] duration-150 ${
+          className={`flex-1 min-h-[44px] px-3 rounded-element text-sm font-bold inline-flex items-center justify-center gap-2 btn-chunky ${
             selectedColor === 'red'
-              ? 'bg-[var(--color-error-subtle)] border-[var(--color-error-solid)] text-[var(--color-error-text)]'
-              : 'bg-[var(--color-background-surface)] border-[var(--color-border)] text-[var(--color-text-secondary)]'
+              ? 'bg-[var(--color-error-subtle)] text-[var(--color-error-text)]'
+              : 'bg-[var(--color-background-surface)] text-[var(--color-text-secondary)]'
           }`}
         >
           <span
@@ -49,10 +49,10 @@ export function MobileChipBar({
             soundService.playButtonClick();
             onSelectColor('black');
           }}
-          className={`flex-1 min-h-[44px] px-3 rounded-[10px] text-xs font-bold inline-flex items-center justify-center gap-2 border transition-[background-color,border-color] duration-150 ${
+          className={`flex-1 min-h-[44px] px-3 rounded-element text-sm font-bold inline-flex items-center justify-center gap-2 btn-chunky ${
             selectedColor === 'black'
               ? 'bg-[var(--color-background-elevated)] border-[var(--color-counter-black-rim)] text-[var(--color-text-primary)]'
-              : 'bg-[var(--color-background-surface)] border-[var(--color-border)] text-[var(--color-text-secondary)]'
+              : 'bg-[var(--color-background-surface)] text-[var(--color-text-secondary)]'
           }`}
         >
           <span
@@ -70,7 +70,7 @@ export function MobileChipBar({
         type="button"
         aria-label="Clear ten-frame"
         onClick={onClear}
-        className="w-11 h-11 rounded-[10px] bg-[var(--color-error-subtle)] border border-[var(--color-error-border)] text-[var(--color-error-text)] inline-flex items-center justify-center shrink-0"
+        className="w-11 h-11 rounded-element bg-[var(--color-error-subtle)] btn-chunky text-[var(--color-error-text)] inline-flex items-center justify-center shrink-0"
       >
         <RotateCcw className="w-4 h-4" aria-hidden="true" />
       </button>

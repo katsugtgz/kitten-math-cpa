@@ -5,6 +5,7 @@ export interface TransitLineSpec {
   readonly code: 'C' | 'P' | 'A';
   readonly lineName: string;
   readonly label: string;
+  readonly verb: string;
   readonly subtitle: string;
   readonly colorVar: string;
   readonly solidVar: string;
@@ -20,6 +21,7 @@ export const TRANSIT_LINES: readonly TransitLineSpec[] = [
     code: 'C',
     lineName: 'Line C',
     label: 'Concrete',
+    verb: 'Build',
     subtitle: 'Manipulatives',
     colorVar: 'var(--line-concrete)',
     solidVar: 'var(--line-concrete-solid)',
@@ -33,6 +35,7 @@ export const TRANSIT_LINES: readonly TransitLineSpec[] = [
     code: 'P',
     lineName: 'Line P',
     label: 'Pictorial',
+    verb: 'See',
     subtitle: 'Flash Cards',
     colorVar: 'var(--line-pictorial)',
     solidVar: 'var(--line-pictorial-solid)',
@@ -46,6 +49,7 @@ export const TRANSIT_LINES: readonly TransitLineSpec[] = [
     code: 'A',
     lineName: 'Line A',
     label: 'Abstract',
+    verb: 'Solve',
     subtitle: 'Equations',
     colorVar: 'var(--line-abstract)',
     solidVar: 'var(--line-abstract-solid)',

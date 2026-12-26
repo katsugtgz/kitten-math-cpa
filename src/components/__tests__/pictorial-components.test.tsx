@@ -57,7 +57,7 @@ describe('Pictorial Presentation Components', () => {
       render(<KittenCard grid={mockGrid} />);
 
       const card = screen.getByTestId('kitten-card');
-      const headerLabel = screen.getByText('Line P · Flash card');
+      const headerLabel = screen.getByText('Flash card');
       expect(headerLabel.closest('[aria-hidden="true"]')).toBeNull();
       expect(screen.getByText('Ten-frame').closest('[aria-hidden="true"]')).toBeNull();
 

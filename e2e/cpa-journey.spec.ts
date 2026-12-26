@@ -4,7 +4,7 @@ test.describe('End-to-End CPA Learning Journey', () => {
   test('should seamlessly transition through Concrete -> Pictorial -> Abstract with score continuity', async ({
     page,
   }) => {
-    await page.goto('/');
+    await page.goto('/play/');
 
     // 1. Audio Mute Toggle
     const muteBtn = page.getByRole('button', { name: /Mute audio|Unmute audio/i });

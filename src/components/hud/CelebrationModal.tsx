@@ -115,7 +115,7 @@ export function CelebrationModal({
         className="fixed inset-0 w-full h-full bg-transparent cursor-default"
       />
 
-      <div className="relative z-10 bg-[var(--color-background-surface)] border border-[var(--color-border-strong)] rounded-[20px] max-w-md w-full max-h-[calc(100dvh-2rem)] overflow-y-auto shadow-high animate-[spring-pop_300ms_var(--ease-spring-pop)]">
+      <div className="relative z-10 bg-[var(--color-background-surface)] border-[3px] border-[var(--color-ink-line)] rounded-page max-w-md w-full max-h-[calc(100dvh-2rem)] overflow-y-auto shadow-high animate-[spring-pop_300ms_var(--ease-spring-pop)]">
         {/* Visible 44x44px Close Affordance (concentric: R_outer 20px = R_inner 10px + inset 10px) */}
         <button
           ref={closeBtnRef}
@@ -125,7 +125,7 @@ export function CelebrationModal({
             onDismiss();
           }}
           aria-label="Close celebration modal"
-          className="absolute top-2.5 right-2.5 z-20 w-11 h-11 rounded-[10px] bg-[var(--color-background-subtle)] border border-[var(--color-border)] text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] hover:bg-[var(--color-overlay-hover)] inline-flex items-center justify-center transition-colors duration-150"
+          className="absolute top-2.5 right-2.5 z-20 w-11 h-11 rounded-element bg-[var(--color-background-subtle)] border-2 border-[var(--color-ink-line)] text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] hover:bg-[var(--color-overlay-hover)] inline-flex items-center justify-center transition-colors duration-150"
         >
           <X className="w-5 h-5" aria-hidden="true" />
         </button>
@@ -228,7 +228,7 @@ export function CelebrationModal({
           {/* Headline */}
           <h2
             id="celebration-title"
-            className="text-xl sm:text-2xl font-extrabold tracking-[-0.02em] text-[var(--color-text-primary)] leading-snug mt-2"
+            className="font-display text-2xl sm:text-3xl font-semibold text-[var(--color-text-primary)] leading-snug mt-2"
           >
             {milestoneTitle}
           </h2>
@@ -261,7 +261,7 @@ export function CelebrationModal({
               soundService.playButtonClick();
               onDismiss();
             }}
-            className="w-full min-h-[48px] py-3 px-6 rounded-full font-bold text-sm sm:text-base shadow-med transition-[opacity,transform] duration-150 hover:opacity-90 active:scale-[0.98] cursor-pointer"
+            className="w-full min-h-[48px] py-3 px-6 rounded-element font-bold text-base btn-chunky cursor-pointer"
             style={{
               backgroundColor: activeLine.solidVar,
               color: activeLine.onSolidVar,

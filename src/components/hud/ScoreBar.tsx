@@ -91,7 +91,7 @@ export function ScoreBar({
         </span>
       </div>
 
-      <div aria-hidden="true" className="h-3.5 w-px bg-[var(--color-border)] shrink-0" />
+      <div aria-hidden="true" className="h-3.5 w-px bg-[var(--color-hairline)] shrink-0" />
 
       {/* Best Streak (Score already lives in Header — no duplicate score chrome) */}
       <div className="inline-flex items-center gap-1 sm:gap-1.5 text-xs font-semibold text-[var(--color-text-secondary)] shrink-0">

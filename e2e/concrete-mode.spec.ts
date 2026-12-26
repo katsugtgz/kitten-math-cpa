@@ -2,7 +2,7 @@ import { test, expect } from '@playwright/test';
 
 test.describe('Concrete Mode: Physical Manipulatives & Ten-Frames', () => {
   test.beforeEach(async ({ page }) => {
-    await page.goto('/');
+    await page.goto('/play/');
   });
 
   test('should render Concrete mode as the default CPA stage with all manipulatves', async ({ page }) => {

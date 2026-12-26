@@ -24,7 +24,8 @@
     "types": [
       "vitest/globals",
       "@testing-library/jest-dom/vitest",
-      "vite-plugin-pwa/client"
+      "vite-plugin-pwa/client",
+      "vite/client"
     ]
   },
   "include": [
