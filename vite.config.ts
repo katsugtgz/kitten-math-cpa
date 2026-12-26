@@ -9,6 +9,8 @@ export default defineConfig({
     react(),
     VitePWA({
       registerType: 'autoUpdate',
+      // Two pages at different depths: each entry registers sw.js itself
+      injectRegister: false,
       includeAssets: [
         'favicon.ico',
         'apple-touch-icon.png',
@@ -20,12 +22,13 @@ export default defineConfig({
         name: 'Kitten Math: CPA Ten-Frame Adventure',
         short_name: 'KittenMath',
         description: 'Interactive Singapore Math Concrete-Pictorial-Abstract (CPA) ten-frame adventure with cute kitten mascots.',
-        theme_color: '#f1f3f5',
-        background_color: '#f1f3f5',
+        theme_color: '#fff6dc',
+        background_color: '#fff6dc',
         display: 'standalone',
         orientation: 'portrait-primary',
-        scope: '/',
-        start_url: '/',
+        // Relative to the manifest, so an installed app opens under the Pages sub-path
+        scope: './',
+        start_url: './play/',
         icons: [
           {
             src: 'pwa-192x192.png',
@@ -83,6 +86,14 @@ export default defineConfig({
       },
     }),
   ],
+  build: {
+    rolldownOptions: {
+      input: {
+        landing: path.resolve(import.meta.dirname, 'index.html'),
+        play: path.resolve(import.meta.dirname, 'play/index.html'),
+      },
+    },
+  },
   resolve: {
     alias: {
       '@': path.resolve(import.meta.dirname, './src'),

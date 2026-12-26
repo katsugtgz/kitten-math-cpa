@@ -9,7 +9,7 @@ export interface KittenMascotProps {
   readonly coat?: MascotCoat;
   readonly pawState?: MascotPawState;
   readonly className?: string;
-  readonly size?: 'sm' | 'md' | 'lg';
+  readonly size?: 'sm' | 'md' | 'lg' | 'xl';
   readonly speechBubble?: string;
   readonly interactive?: boolean;
   readonly onMascotClick?: () => void;
@@ -19,6 +19,7 @@ const SIZE_CLASSES = {
   sm: 'w-24 h-[72px]',
   md: 'w-32 h-24',
   lg: 'w-44 h-32',
+  xl: 'w-44 h-32 sm:w-72 sm:h-[216px]',
 } as const;
 
 function MascotEyes({ emotion }: { readonly emotion: MascotEmotion }): React.JSX.Element | null {

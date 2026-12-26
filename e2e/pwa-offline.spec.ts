@@ -8,10 +8,11 @@ test.describe('PWA & Offline Readiness', () => {
     const manifest = await response.json();
     expect(manifest.name).toBe('Kitten Math: CPA Ten-Frame Adventure');
     expect(manifest.short_name).toBe('KittenMath');
-    expect(manifest.theme_color).toBe('#f1f3f5');
-    expect(manifest.background_color).toBe('#f1f3f5');
+    expect(manifest.theme_color).toBe('#fff6dc');
+    expect(manifest.background_color).toBe('#fff6dc');
     expect(manifest.display).toBe('standalone');
-    expect(manifest.start_url).toBe('/');
+    expect(manifest.start_url).toBe('./play/');
+    expect(manifest.scope).toBe('./');
     expect(Array.isArray(manifest.icons)).toBe(true);
     expect(manifest.icons.length).toBeGreaterThanOrEqual(2);
 
@@ -22,7 +23,7 @@ test.describe('PWA & Offline Readiness', () => {
   });
 
   test('should link to manifest, favicon, and apple-touch-icon in HTML head', async ({ page }) => {
-    await page.goto('/');
+    await page.goto('/play/');
 
     const manifestLink = page.locator('link[rel="manifest"]').first();
     await expect(manifestLink).toHaveAttribute('href', /manifest\.webmanifest$/);
@@ -42,7 +43,7 @@ test.describe('PWA & Offline Readiness', () => {
   });
 
   test('should register service worker and activate cache in browser', async ({ page }) => {
-    await page.goto('/', { waitUntil: 'load' });
+    await page.goto('/play/', { waitUntil: 'load' });
 
     // Wait for service worker to register and become active
     await page.waitForFunction(
@@ -67,7 +68,7 @@ test.describe('PWA & Offline Readiness', () => {
   });
 
   test('should display Install Banner upon beforeinstallprompt event and allow dismissal', async ({ page }) => {
-    await page.goto('/');
+    await page.goto('/play/');
 
     // Banner is initially hidden (no beforeinstallprompt fired yet)
     await expect(page.getByTestId('pwa-install-banner')).not.toBeVisible();

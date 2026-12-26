@@ -16,7 +16,7 @@ export function CounterTallyBar({
 }: CounterTallyBarProps): React.JSX.Element {
   return (
     <div className="flex items-center gap-1.5 sm:gap-2 flex-wrap">
-      <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[var(--color-background-subtle)] border border-[var(--color-border)] text-xs font-semibold text-[var(--color-text-secondary)]">
+      <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[var(--color-background-subtle)] border border-[var(--color-hairline)] text-xs font-semibold text-[var(--color-text-secondary)]">
         <span
           aria-hidden="true"
           className="w-2.5 h-2.5 rounded-full border border-black/15"
@@ -30,7 +30,7 @@ export function CounterTallyBar({
         </span>
       </div>
 
-      <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[var(--color-background-subtle)] border border-[var(--color-border)] text-xs font-semibold text-[var(--color-text-secondary)]">
+      <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[var(--color-background-subtle)] border border-[var(--color-hairline)] text-xs font-semibold text-[var(--color-text-secondary)]">
         <span
           aria-hidden="true"
           className="w-2.5 h-2.5 rounded-full border-[1.5px]"

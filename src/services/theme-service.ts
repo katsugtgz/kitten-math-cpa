@@ -1,7 +1,7 @@
 export type ThemeMode = 'light' | 'dark';
 
 export const THEME_COLORS: Readonly<Record<ThemeMode, string>> = {
-  light: '#f1f3f5',
+  light: '#fff6dc',
   dark: '#0f1216',
 };
 

@@ -2,7 +2,7 @@ import { test, expect } from '@playwright/test';
 
 test.describe('Abstract Mode: Number Bonds & Equations', () => {
   test.beforeEach(async ({ page }) => {
-    await page.goto('/');
+    await page.goto('/play/');
     // Switch to Abstract mode
     await page.getByRole('tab', { name: /Abstract/i }).click();
   });
@@ -11,7 +11,7 @@ test.describe('Abstract Mode: Number Bonds & Equations', () => {
     const abstractView = page.getByTestId('abstract-mode-view');
     await expect(abstractView).toBeVisible();
 
-    await expect(page.getByText('Line A · Number bonds')).toBeVisible();
+    await expect(page.getByText('Solve · Number bonds')).toBeVisible();
 
     // Virtual keypad is present
     const keypad = page.getByTestId('virtual-keypad');

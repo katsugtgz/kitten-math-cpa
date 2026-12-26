@@ -141,7 +141,7 @@ export function ConcreteModeView({
       >
         <ModeStationHeader
           mode="concrete"
-          badgeText="Line C · Concrete station"
+          badgeText="Build · Concrete"
           title="Build with ten-frames"
           rightSlot={
             <CounterTallyBar
@@ -161,17 +161,17 @@ export function ConcreteModeView({
                 emotion={mascot.emotion}
                 pawState={mascot.pawState}
                 coat="calico"
-                size="sm"
+                size="md"
                 interactive
                 onMascotClick={() => soundService.playButtonClick()}
               />
               <div
                 role="status"
-                className="relative px-3.5 py-2 rounded-2xl bg-[var(--color-background-subtle)] border border-[var(--color-border)] text-xs sm:text-sm font-semibold text-[var(--color-text-primary)] leading-snug"
+                className="relative px-4 py-2.5 rounded-2xl bg-[var(--color-background-subtle)] border-2 border-[var(--color-ink-line)] text-sm sm:text-base font-semibold text-[var(--color-text-primary)] leading-snug"
               >
                 <span
                   aria-hidden="true"
-                  className="absolute -left-[5px] top-1/2 -translate-y-1/2 w-2.5 h-2.5 rotate-45 bg-[var(--color-background-subtle)] border-l border-b border-[var(--color-border)]"
+                  className="absolute -left-[7px] top-1/2 -translate-y-1/2 w-3 h-3 rotate-45 bg-[var(--color-background-subtle)] border-l-2 border-b-2 border-[var(--color-ink-line)]"
                 />
                 <span className="relative z-10">{mascot.speech}</span>
               </div>
@@ -200,8 +200,8 @@ export function ConcreteModeView({
         </div>
 
         {/* Live Singapore CPA Decomposition Footer Strip */}
-        <div className="px-4 sm:px-6 py-3 bg-[var(--color-background-subtle)] border-t border-[var(--color-border)] flex flex-wrap items-center justify-between gap-2 text-xs font-semibold text-[var(--color-text-secondary)]">
-          <div className="inline-flex items-center gap-1.5 num-tabular">
+        <div className="px-4 sm:px-6 py-3 bg-[var(--color-background-subtle)] border-t border-[var(--color-hairline)] flex flex-wrap items-center justify-between gap-2 text-sm font-semibold text-[var(--color-text-secondary)]">
+          <div className="inline-flex items-center gap-1.5 num-tabular text-base sm:text-lg">
             <span className="text-[var(--color-error-text)] font-bold">
               {state.grid.redCount} red
             </span>

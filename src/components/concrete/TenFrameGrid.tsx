@@ -123,10 +123,10 @@ export function TenFrameGrid({
         onDragOver={(e) => handleDragOver(e, slotId)}
         onDragLeave={() => handleDragLeave(slotId)}
         onDrop={(e) => handleDrop(e, slotId)}
-        className={`relative aspect-square w-full min-w-[44px] sm:min-w-[68px] rounded-[10px] flex items-center justify-center transition-[color,background-color,border-color,transform] duration-150 ${
+        className={`relative aspect-square w-full min-w-[44px] sm:min-w-[68px] rounded-element flex items-center justify-center transition-[color,background-color,border-color,transform] duration-150 ${
           isOccupied
-            ? 'bg-[var(--color-background-elevated)] border border-[var(--color-border-strong)] shadow-low'
-            : 'bg-[var(--color-background-surface)] border border-dashed border-[var(--color-slot-border)] hover:border-[var(--line-concrete-solid)] hover:bg-[var(--line-concrete-subtle)]'
+            ? 'bg-[var(--color-background-elevated)] border-2 border-[var(--color-ink-line)]'
+            : 'bg-[var(--color-background-surface)] border-2 border-dashed border-[var(--color-slot-border)] hover:border-[var(--line-concrete-solid)] hover:bg-[var(--line-concrete-subtle)]'
         } ${
           isHovered
             ? 'ring-2 ring-[var(--line-concrete-solid)] bg-[var(--line-concrete-subtle)] scale-[1.03]'
@@ -134,7 +134,7 @@ export function TenFrameGrid({
         } ${interactive ? 'cursor-pointer active:scale-95' : 'cursor-default'}`}
       >
         {!isOccupied && (
-          <span className="text-xs sm:text-sm num-tabular font-bold text-[var(--color-text-secondary)] select-none">
+          <span className="text-sm sm:text-lg num-tabular font-medium text-[var(--color-text-muted)] select-none">
             {slotId + 1}
           </span>
         )}
@@ -212,7 +212,7 @@ export function TenFrameGrid({
                   }
                 : {
                     backgroundColor: 'var(--color-background-subtle)',
-                    borderColor: 'var(--color-border)',
+                    borderColor: 'var(--color-hairline)',
                     color: 'var(--color-text-secondary)',
                   }
             }
@@ -221,18 +221,18 @@ export function TenFrameGrid({
           </span>
         </div>
 
-        {/* Concentric AstryX Ten-Frame Container: R_outer (18px) = R_inner (10px) + padding (8px) */}
-        <div className="bg-[var(--color-background-muted)] border border-[var(--color-border-strong)] rounded-[18px] p-2 flex flex-col gap-2">
+        {/* Concentric ten-frame: outer radius 24px = slot radius 14px + padding 10px */}
+        <div className="bg-[var(--color-frame-bg)] border-[3px] border-[var(--color-ink-line)] rounded-[24px] p-2.5 flex flex-col gap-2">
           <div className="grid grid-cols-5 gap-2">
             {indices.slice(0, 5).map((slotId) => renderSlotButton(slotId))}
           </div>
 
           <div className="flex items-center gap-2 px-1">
-            <div aria-hidden="true" className="flex-1 h-px bg-[var(--color-border-strong)]" />
-            <span className="text-xs font-semibold text-[var(--color-text-secondary)]">
+            <div aria-hidden="true" className="flex-1 h-0.5 rounded-full bg-[var(--color-ink-line)] opacity-30" />
+            <span className="text-xs font-semibold text-[var(--color-text-primary)]">
               Five-group
             </span>
-            <div aria-hidden="true" className="flex-1 h-px bg-[var(--color-border-strong)]" />
+            <div aria-hidden="true" className="flex-1 h-0.5 rounded-full bg-[var(--color-ink-line)] opacity-30" />
           </div>
 
           <div className="grid grid-cols-5 gap-2">
@@ -258,7 +258,7 @@ export function TenFrameGrid({
               aria-hidden="true"
               className="w-8 h-[2px] rounded-full bg-[var(--color-rail-inactive)]"
             />
-            <span className="px-2.5 py-0.5 rounded-full bg-[var(--color-background-subtle)] border border-[var(--color-border)] num-tabular">
+            <span className="px-2.5 py-0.5 rounded-full bg-[var(--color-background-subtle)] border border-[var(--color-hairline)] num-tabular">
               10 + more ones
             </span>
             <span

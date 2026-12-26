@@ -73,7 +73,7 @@ export function KittenCard({
     <div className="w-full">
       <div className="sr-only">{frameLabel}</div>
       <div
-        className="rounded-[12px] overflow-hidden shadow-low border"
+        className="rounded-[14px] overflow-hidden border-2"
         style={{
           backgroundColor: 'var(--color-kitten-cell-bg)',
           borderColor: 'var(--color-kitten-cell-border)',
@@ -110,23 +110,23 @@ export function KittenCard({
     <article
       aria-label={title || `Kitten Ten-Frame Card, count ${grid.totalCount}`}
       data-testid="kitten-card"
-      className={`relative inline-flex flex-col items-center bg-[var(--color-kitten-card-bg)] border border-[var(--color-kitten-card-border)] rounded-[24px] p-3 shadow-med select-none w-full ${className}`}
+      className={`relative inline-flex flex-col items-center bg-[var(--color-kitten-card-bg)] border-[3px] border-[var(--color-kitten-card-border)] rounded-[28px] p-3 shadow-med select-none w-full ${className}`}
       style={{
         maxWidth: isDouble ? '336px' : '320px',
       }}
     >
       {/* Subtle Transit Card Header */}
       <div
-        className="w-full flex items-center justify-between pb-1.5 sm:pb-2 mb-1.5 sm:mb-2 border-b text-xs font-semibold text-[var(--line-pictorial-text)]"
+        className="w-full flex items-center justify-between pb-1.5 sm:pb-2 mb-1.5 sm:mb-2 border-b text-xs font-bold text-[var(--color-text-primary)]"
         style={{ borderColor: 'var(--color-kitten-card-divider)' }}
       >
         <span className="inline-flex items-center gap-1.5">
           <span
             aria-hidden="true"
             className="w-2 h-2 rounded-full"
-            style={{ backgroundColor: 'var(--line-pictorial-solid)' }}
+            style={{ backgroundColor: 'var(--color-kitten-card-border)' }}
           />
-          Line P · Flash card
+          Flash card
         </span>
         <span className="num-tabular">{isDouble ? '20-frame' : 'Ten-frame'}</span>
       </div>

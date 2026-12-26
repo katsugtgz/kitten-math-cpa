@@ -1,7 +1,10 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
 import App from './App';
+import { registerServiceWorker } from './services/register-sw';
 import './styles/index.css';
+
+registerServiceWorker('../sw.js');
 
 const rootElement = document.getElementById('root');
 

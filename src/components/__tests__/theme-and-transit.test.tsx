@@ -4,8 +4,8 @@ import { render, screen, fireEvent } from '@testing-library/react';
 import { readFileSync } from 'node:fs';
 import App from '../../App';
 import { applyTheme, getInitialTheme, THEME_COLORS } from '../../services/theme-service';
-// @ts-expect-error Vite ?raw asset import
-import indexHtmlRaw from '../../../index.html?raw';
+import landingHtmlRaw from '../../../index.html?raw';
+import playHtmlRaw from '../../../play/index.html?raw';
 
 function relativeLuminance(hex: string): number {
   const parts = hex.replace('#', '').match(/\w\w/g);
@@ -82,8 +82,11 @@ describe('AstryX Theme Service & Transit UI Accessibility', () => {
     expect(screen.getByRole('button', { name: /switch to light mode/i })).toBeInTheDocument();
   });
 
-  it('includes a synchronous pre-mount theme bootstrap and #f1f3f5 theme-color in index.html', () => {
-    expect(indexHtmlRaw).toContain('<meta name="theme-color" content="#f1f3f5" />');
+  it.each([
+    ['landing', landingHtmlRaw],
+    ['play', playHtmlRaw],
+  ])('includes a synchronous pre-mount theme bootstrap and theme-color in the %s page', (_name, indexHtmlRaw) => {
+    expect(indexHtmlRaw).toContain('<meta name="theme-color" content="#fff6dc" />');
     expect(indexHtmlRaw).not.toContain('media="(prefers-color-scheme: light)"');
     expect(indexHtmlRaw).toContain("window.localStorage.getItem('kitten_math_theme')");
     expect(indexHtmlRaw).toContain("document.documentElement.setAttribute('data-theme', initialTheme)");
@@ -105,7 +108,7 @@ describe('AstryX Theme Service & Transit UI Accessibility', () => {
 
     const lightBorder = extractToken(lightBlock, '--color-border');
     const lightBorderStrong = extractToken(lightBlock, '--color-border-strong');
-    for (const surface of ['#ffffff', '#f6f8fa', '#f1f3f5', '#e6ebf0']) {
+    for (const surface of ['#ffffff', '#fffaec', '#fff6dc', '#ffedb8']) {
       expect(contrastRatio(lightBorder, surface)).toBeGreaterThanOrEqual(3.0);
       expect(contrastRatio(lightBorderStrong, surface)).toBeGreaterThanOrEqual(3.0);
     }

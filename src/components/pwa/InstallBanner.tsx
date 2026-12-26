@@ -63,7 +63,7 @@ export function InstallBanner(): React.JSX.Element | null {
     >
       <div className="flex items-center gap-3 min-w-0">
         <div
-          className="w-9 h-9 rounded-[10px] flex items-center justify-center shrink-0"
+          className="w-9 h-9 rounded-element flex items-center justify-center shrink-0"
           style={{
             backgroundColor: 'var(--line-pictorial-solid)',
             color: 'var(--color-on-solid)',
@@ -95,7 +95,7 @@ export function InstallBanner(): React.JSX.Element | null {
           type="button"
           onClick={handleDismiss}
           aria-label="Dismiss Install Banner"
-          className="w-11 h-11 rounded-[10px] inline-flex items-center justify-center opacity-80 hover:opacity-100 transition-opacity"
+          className="w-11 h-11 rounded-element inline-flex items-center justify-center opacity-80 hover:opacity-100 transition-opacity"
         >
           <X className="w-4 h-4" aria-hidden="true" />
         </button>

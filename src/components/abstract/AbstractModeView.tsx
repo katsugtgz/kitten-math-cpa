@@ -26,7 +26,7 @@ function getAbstractHeaderCopy(problem: GameState['activeProblem']): {
     const bond = problem as NumberBondProblem;
     const isWholeMissing = bond.missing === 'whole';
     return {
-      badge: 'Line A · Number bonds',
+      badge: 'Solve · Number bonds',
       title: isWholeMissing ? 'Find the missing whole!' : 'Find the missing part!',
       subtitle: 'Two parts join together to make the whole.',
       success: 'Bravo! Number bond complete!',
@@ -34,7 +34,7 @@ function getAbstractHeaderCopy(problem: GameState['activeProblem']): {
     };
   }
   return {
-    badge: 'Line A · Equations',
+    badge: 'Solve · Equations',
     title: 'Solve the equation!',
     subtitle: 'Find the missing number using your ten-frame knowledge.',
     success: 'Bravo! Correct equation!',
@@ -261,11 +261,11 @@ export function AbstractModeView({
             />
             <div
               role="status"
-              className="relative px-3 sm:px-3.5 py-1.5 sm:py-2 rounded-2xl bg-[var(--color-background-subtle)] border border-[var(--color-border)] text-xs sm:text-sm font-semibold text-[var(--color-text-primary)] leading-snug"
+              className="relative px-3 sm:px-3.5 py-1.5 sm:py-2 rounded-2xl bg-[var(--color-background-subtle)] border-2 border-[var(--color-ink-line)] text-sm sm:text-base font-semibold text-[var(--color-text-primary)] leading-snug"
             >
               <span
                 aria-hidden="true"
-                className="absolute -left-[5px] top-1/2 -translate-y-1/2 w-2.5 h-2.5 rotate-45 bg-[var(--color-background-subtle)] border-l border-b border-[var(--color-border)]"
+                className="absolute -left-[7px] top-1/2 -translate-y-1/2 w-3 h-3 rotate-45 bg-[var(--color-background-subtle)] border-l-2 border-b-2 border-[var(--color-ink-line)]"
               />
               <span className="relative z-10">{mascot.speech}</span>
             </div>
@@ -282,7 +282,7 @@ export function AbstractModeView({
               <div className="flex flex-col items-center justify-center gap-4 animate-fade-in w-full min-h-[268px] md:h-[314px] astryx-well p-5 text-center">
                 <div
                   role="status"
-                  className="text-sm font-bold px-4 py-3 rounded-[10px] flex items-center justify-center gap-2 w-full border"
+                  className="text-sm font-bold px-4 py-3 rounded-element flex items-center justify-center gap-2 w-full border"
                   style={{
                     backgroundColor: 'var(--color-success-subtle)',
                     borderColor: 'var(--color-success-border)',
@@ -297,7 +297,7 @@ export function AbstractModeView({
                   type="button"
                   data-testid="next-problem-btn"
                   onClick={handleNextProblem}
-                  className="w-full min-h-[48px] py-3 px-5 rounded-full font-bold text-sm sm:text-base shadow-med inline-flex items-center justify-center gap-2 transition-opacity duration-150 hover:opacity-90 active:scale-[0.98]"
+                  className="w-full min-h-[48px] py-3 px-5 rounded-element font-bold text-base btn-chunky inline-flex items-center justify-center gap-2"
                   style={{
                     backgroundColor: 'var(--line-abstract-solid)',
                     color: 'var(--color-on-solid)',
@@ -322,7 +322,7 @@ export function AbstractModeView({
                   <div className="flex flex-col gap-2 w-full animate-fade-in">
                     <div
                       role="status"
-                      className="px-3 py-2 rounded-[10px] flex flex-col gap-1 border"
+                      className="px-3 py-2 rounded-element flex flex-col gap-1 border"
                       style={{
                         backgroundColor: 'var(--color-error-subtle)',
                         borderColor: 'var(--color-error-border)',
@@ -345,7 +345,7 @@ export function AbstractModeView({
                       <button
                         type="button"
                         onClick={handleRetry}
-                        className="min-h-[44px] py-2 px-3 rounded-full font-bold text-xs shadow-low inline-flex items-center justify-center gap-1.5 transition-opacity hover:opacity-90 active:scale-95"
+                        className="min-h-[44px] py-2 px-3 rounded-element font-bold text-sm btn-chunky inline-flex items-center justify-center gap-1.5"
                         style={{
                           backgroundColor: 'var(--line-express-solid)',
                           color: 'var(--color-on-solid)',
@@ -357,7 +357,7 @@ export function AbstractModeView({
                       <button
                         type="button"
                         onClick={handleNextProblem}
-                        className="min-h-[44px] py-2 px-3 rounded-full font-bold text-xs shadow-low inline-flex items-center justify-center gap-1.5 transition-opacity hover:opacity-90 active:scale-95"
+                        className="min-h-[44px] py-2 px-3 rounded-element font-bold text-sm btn-chunky inline-flex items-center justify-center gap-1.5"
                         style={{
                           backgroundColor: 'var(--line-abstract-solid)',
                           color: 'var(--color-on-solid)',

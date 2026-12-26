@@ -52,7 +52,7 @@ export default function App(): React.JSX.Element {
     >
       <a
         href="#main-workspace"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2.5 focus:rounded-[10px] focus:bg-[var(--color-background-inverted)] focus:text-[var(--color-text-on-inverted)] focus:font-semibold focus:text-sm focus:shadow-med"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2.5 focus:rounded-element focus:bg-[var(--color-background-inverted)] focus:text-[var(--color-text-on-inverted)] focus:font-semibold focus:text-sm focus:shadow-med"
       >
         Skip to math workspace
       </a>
@@ -138,7 +138,7 @@ export default function App(): React.JSX.Element {
         onDismiss={handleDismissCelebration}
       />
 
-      <footer className="border-t border-[var(--color-border)] bg-[var(--color-background-surface)] mt-3">
+      <footer className="border-t border-[var(--color-hairline)] bg-[var(--color-background-surface)] mt-3">
         <div className="max-w-5xl mx-auto px-3 sm:px-6 py-2.5 text-center text-xs font-medium text-[var(--color-text-secondary)]">
           <p>Singapore Concrete–Pictorial–Abstract (CPA) Early Mathematics</p>
         </div>

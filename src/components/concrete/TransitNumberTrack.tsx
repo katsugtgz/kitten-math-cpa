@@ -149,7 +149,7 @@ export function TransitNumberTrack({
             aria-label="Ten-frame place value breakdown"
             className="grid grid-cols-2 gap-2"
           >
-            <div className="rounded-[10px] bg-[var(--color-background-surface)] border border-[var(--color-border)] px-3 py-2 flex items-center justify-between num-tabular">
+            <div className="rounded-element bg-[var(--color-background-surface)] border border-[var(--color-hairline)] px-3 py-2 flex items-center justify-between num-tabular">
               <span className="text-xs font-semibold text-[var(--color-text-secondary)]">
                 First ten
               </span>
@@ -157,7 +157,7 @@ export function TransitNumberTrack({
                 {firstTenCount} / 10
               </span>
             </div>
-            <div className="rounded-[10px] bg-[var(--color-background-surface)] border border-[var(--color-border)] px-3 py-2 flex items-center justify-between num-tabular">
+            <div className="rounded-element bg-[var(--color-background-surface)] border border-[var(--color-hairline)] px-3 py-2 flex items-center justify-between num-tabular">
               <span className="text-xs font-semibold text-[var(--color-text-secondary)]">
                 More ones
               </span>

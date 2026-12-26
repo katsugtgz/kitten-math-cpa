@@ -32,7 +32,7 @@ function getOptionAppearance(
   if (!isAnswered) {
     return {
       className:
-        'bg-[var(--color-background-surface)] text-[var(--color-text-primary)] border border-[var(--color-border-strong)] hover:border-[var(--line-pictorial-solid)] hover:bg-[var(--line-pictorial-subtle)] shadow-low',
+        'bg-[var(--color-background-surface)] text-[var(--color-text-primary)] btn-chunky hover:bg-[var(--line-pictorial-subtle)]',
     };
   }
   if (isCorrect && opt === targetCount) {
@@ -58,12 +58,12 @@ function getOptionAppearance(
   if (isCorrect) {
     return {
       className:
-        'bg-[var(--color-background-subtle)] text-[var(--color-text-secondary)] border border-[var(--color-border)]',
+        'bg-[var(--color-background-subtle)] text-[var(--color-text-secondary)] border border-[var(--color-hairline)]',
     };
   }
   return {
     className:
-      'bg-[var(--color-background-surface)] text-[var(--color-text-primary)] border border-[var(--color-border-strong)] hover:border-[var(--line-pictorial-solid)] hover:bg-[var(--line-pictorial-subtle)] shadow-low',
+      'bg-[var(--color-background-surface)] text-[var(--color-text-primary)] btn-chunky hover:bg-[var(--line-pictorial-subtle)]',
   };
 }
 
@@ -131,7 +131,7 @@ export function PictorialModeView({
     >
       <ModeStationHeader
         mode="pictorial"
-        badgeText="Line P · Pictorial flash cards"
+        badgeText="See · Pictorial"
         title="How many counters does the kitten see?"
         subtitle="Spot the pattern quickly without counting one by one!"
       />
@@ -177,7 +177,7 @@ export function PictorialModeView({
                       aria-label={`Select ${opt} counters`}
                       disabled={isCorrect}
                       onClick={() => handleSelectOption(opt)}
-                      className={`min-h-[60px] sm:min-h-[76px] rounded-[10px] text-2xl sm:text-3xl num-tabular font-extrabold transition-[color,background-color,border-color,transform] duration-150 active:scale-[0.97] flex items-center justify-center ${appearance.className}`}
+                      className={`min-h-[64px] sm:min-h-[80px] rounded-element text-2xl sm:text-3xl num-tabular font-semibold flex items-center justify-center ${appearance.className}`}
                       style={appearance.style}
                     >
                       {opt}
@@ -195,7 +195,7 @@ export function PictorialModeView({
                     <>
                       <div
                         role="status"
-                        className="text-xs sm:text-sm font-bold px-3.5 py-2.5 rounded-[10px] flex items-center gap-2 border"
+                        className="text-xs sm:text-sm font-bold px-3.5 py-2.5 rounded-element flex items-center gap-2 border"
                         style={{
                           backgroundColor: 'var(--color-success-subtle)',
                           borderColor: 'var(--color-success-border)',
@@ -210,7 +210,7 @@ export function PictorialModeView({
                         type="button"
                         data-testid="next-problem-btn"
                         onClick={handleNextProblem}
-                        className="w-full min-h-[46px] py-2.5 px-5 rounded-full font-bold text-sm shadow-med inline-flex items-center justify-center gap-2 transition-opacity duration-150 hover:opacity-90 active:scale-[0.98]"
+                        className="w-full min-h-[46px] py-2.5 px-5 rounded-element font-bold text-base btn-chunky inline-flex items-center justify-center gap-2"
                         style={{
                           backgroundColor: 'var(--line-pictorial-solid)',
                           color: 'var(--color-on-solid)',
@@ -225,7 +225,7 @@ export function PictorialModeView({
                       {/* Single Unified Cause-First Error + Stage-Aware Hint Card */}
                       <div
                         role="status"
-                        className="px-3 py-2 rounded-[10px] flex flex-col gap-1 border"
+                        className="px-3 py-2 rounded-element flex flex-col gap-1 border"
                         style={{
                           backgroundColor: 'var(--color-error-subtle)',
                           borderColor: 'var(--color-error-border)',
@@ -247,7 +247,7 @@ export function PictorialModeView({
                       <button
                         type="button"
                         onClick={handleRetry}
-                        className="w-full min-h-[46px] py-2.5 px-5 rounded-full font-bold text-sm shadow-low inline-flex items-center justify-center gap-2 transition-opacity duration-150 hover:opacity-90 active:scale-[0.98]"
+                        className="w-full min-h-[46px] py-2.5 px-5 rounded-element font-bold text-base btn-chunky inline-flex items-center justify-center gap-2"
                         style={{
                           backgroundColor: 'var(--line-pictorial-solid)',
                           color: 'var(--color-on-solid)',
@@ -260,7 +260,7 @@ export function PictorialModeView({
                   )}
                 </div>
               ) : (
-                <p className="text-xs text-[var(--color-text-secondary)] font-medium pt-1">
+                <p className="text-sm text-[var(--color-text-secondary)] font-medium pt-1">
                   Tap the number that matches the counters on the card.
                 </p>
               )}

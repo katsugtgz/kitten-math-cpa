@@ -70,11 +70,11 @@ export function PaperTray({
     >
       <div className="flex-1 flex flex-col gap-4">
         {/* Crisp Single-Line Header with Vector Icon */}
-        <div className="flex items-center justify-between gap-2 border-b border-[var(--color-border)] pb-3">
+        <div className="flex items-center justify-between gap-2 border-b border-[var(--color-hairline)] pb-3">
           <div className="flex items-center gap-2 min-w-0">
             <span
               aria-hidden="true"
-              className="w-8 h-8 rounded-[10px] bg-[var(--line-concrete-subtle)] border border-[var(--line-concrete-border)] text-[var(--line-concrete-text)] inline-flex items-center justify-center shrink-0"
+              className="w-8 h-8 rounded-element bg-[var(--line-concrete-subtle)] border border-[var(--line-concrete-border)] text-[var(--line-concrete-text)] inline-flex items-center justify-center shrink-0"
             >
               <Package className="w-4 h-4" />
             </span>
@@ -130,10 +130,10 @@ export function PaperTray({
                   onSelectColor('red');
                   onAddCounter?.('red');
                 }}
-                className={`min-h-[92px] flex flex-col items-center justify-center gap-2 py-3 px-2 rounded-[10px] border transition-[background-color,border-color,transform] duration-150 active:scale-[0.98] ${
+                className={`min-h-[92px] flex flex-col items-center justify-center gap-2 py-3 px-2 rounded-element btn-chunky ${
                   selectedColor === 'red'
-                    ? 'bg-[var(--color-error-subtle)] border-[var(--color-error-solid)] shadow-low'
-                    : 'bg-[var(--color-background-surface)] border-[var(--color-border-strong)] hover:border-[var(--color-error-border)]'
+                    ? 'bg-[var(--color-error-subtle)]'
+                    : 'bg-[var(--color-background-surface)] hover:bg-[var(--color-error-subtle)]'
                 }`}
               >
                 <div
@@ -173,10 +173,10 @@ export function PaperTray({
                   onSelectColor('black');
                   onAddCounter?.('black');
                 }}
-                className={`min-h-[92px] flex flex-col items-center justify-center gap-2 py-3 px-2 rounded-[10px] border transition-[background-color,border-color,transform] duration-150 active:scale-[0.98] ${
+                className={`min-h-[92px] flex flex-col items-center justify-center gap-2 py-3 px-2 rounded-element btn-chunky ${
                   selectedColor === 'black'
-                    ? 'bg-[var(--color-background-elevated)] border-[var(--color-counter-black-rim)] shadow-low ring-1 ring-[var(--color-counter-black-rim)]'
-                    : 'bg-[var(--color-background-surface)] border-[var(--color-border-strong)] hover:border-[var(--color-counter-black-rim)]'
+                    ? 'bg-[var(--color-background-muted)]'
+                    : 'bg-[var(--color-background-surface)] hover:bg-[var(--color-background-muted)]'
                 }`}
               >
                 <div
@@ -215,13 +215,13 @@ export function PaperTray({
       </div>
 
       {/* AstryX Action Controls (all >= 44px touch height) */}
-      <div className="flex flex-col gap-2.5 pt-2.5 border-t border-[var(--color-border)]">
-        <div className="grid grid-cols-2 lg:grid-cols-3 gap-2">
+      <div className="flex flex-col gap-3 pt-3.5 pb-1 border-t border-[var(--color-hairline)]">
+        <div className="grid grid-cols-2 lg:grid-cols-3 gap-2.5">
           {onFillFive && (
             <button
               type="button"
               onClick={onFillFive}
-              className="min-h-[44px] py-2 px-3 bg-[var(--color-background-surface)] hover:bg-[var(--color-overlay-hover)] active:scale-95 text-[var(--color-text-primary)] text-xs font-bold rounded-[10px] border border-[var(--color-border-strong)] shadow-low transition-[background-color,transform] duration-150"
+              className="min-h-[44px] py-2 px-3 bg-[var(--color-background-surface)] hover:bg-[var(--color-background-muted)] text-[var(--color-text-primary)] text-sm font-bold rounded-element btn-chunky"
             >
               Fill 5
             </button>
@@ -230,7 +230,7 @@ export function PaperTray({
             <button
               type="button"
               onClick={onFillTen}
-              className="min-h-[44px] py-2 px-3 bg-[var(--color-background-surface)] hover:bg-[var(--color-overlay-hover)] active:scale-95 text-[var(--color-text-primary)] text-xs font-bold rounded-[10px] border border-[var(--color-border-strong)] shadow-low transition-[background-color,transform] duration-150"
+              className="min-h-[44px] py-2 px-3 bg-[var(--color-background-surface)] hover:bg-[var(--color-background-muted)] text-[var(--color-text-primary)] text-sm font-bold rounded-element btn-chunky"
             >
               Fill 10
             </button>
@@ -238,7 +238,7 @@ export function PaperTray({
           <button
             type="button"
             onClick={onClearFrame}
-            className="hidden lg:inline-flex min-h-[44px] py-2 px-3 bg-[var(--color-error-subtle)] hover:opacity-90 active:scale-95 text-[var(--color-error-text)] text-xs font-bold rounded-[10px] border border-[var(--color-error-border)] items-center justify-center gap-1.5 transition-[opacity,transform] duration-150"
+            className="hidden lg:inline-flex min-h-[44px] py-2 px-3 bg-[var(--color-error-subtle)] text-[var(--color-error-text)] text-sm font-bold rounded-element btn-chunky items-center justify-center gap-1.5"
           >
             <RotateCcw className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
             <span>Clear all</span>
@@ -249,10 +249,9 @@ export function PaperTray({
           <button
             type="button"
             onClick={onToggleCapacity}
-            className="w-full min-h-[44px] py-2.5 px-4 rounded-full text-xs sm:text-sm font-bold inline-flex items-center justify-center gap-2 border transition-[opacity,transform] duration-150 hover:opacity-90 active:scale-[0.98]"
+            className="w-full min-h-[44px] py-2.5 px-4 rounded-element text-sm font-bold inline-flex items-center justify-center gap-2 btn-chunky"
             style={{
               backgroundColor: 'var(--line-concrete-subtle)',
-              borderColor: 'var(--line-concrete-border)',
               color: 'var(--line-concrete-text)',
             }}
           >
